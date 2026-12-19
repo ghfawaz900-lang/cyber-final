@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Ops Academy</title>
+<meta name="claude:search" content="A bilingual Arabic and English study game for a cybersecurity course chapter on security operations. Covers cryptography II, the threat landscape, risk management with a lab calculator, access control, firewalls and network segmentation, VPN and PKI, the SOC toolchain of SIEM, EDR and SOAR, and a risk management review with SLE, ARO, ALE, NIST RMF and CVSS, earning XP through quizzes, ordering puzzles, a network attack simulation and boss levels. Dark control-room look with a mission map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#111a30;--panel2:#16213d;--line:#24324f;--ink:#e9eef8;--mute:#9fb0cc;--cy:#35e0cf;--red:#ff4d6d;--amb:#ffc247;--grn:#3ddc84;--blu:#5b8cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Chakra Petch","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0}
+.ar{direction:rtl;text-align:right}
+a{color:var(--cy)}
+button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--cy)}button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+[id]{scroll-margin-top:76px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(10,16,32,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{font-family:"Chakra Petch";font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.logo b{color:var(--cy)}
+.links{display:flex;gap:4px;flex:1;align-items:center;flex-wrap:wrap}
+.dd{position:relative}.dd summary{list-style:none;cursor:pointer;color:var(--mute);padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}.dd summary::-webkit-details-marker{display:none}.dd summary:hover,.dd[open] summary{color:var(--ink);background:var(--panel)}
+.menu{position:absolute;top:calc(100% + 6px);left:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:230px;display:grid;z-index:9}.menu a{padding:10px 12px}
+@media(max-width:600px){.logo{display:none}}
+.links a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.xp{font-family:"Chakra Petch";background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:20px;white-space:nowrap;font-size:14px}
+.xp b{color:var(--amb)}
+</style>
+<nav><div class="wrap">
+<span class="logo">SEC<b>OPS</b> · 3067</span>
+<div class="links">
+<details class="dd"><summary>L4 · Crypto II ▾</summary><div class="menu"><a href="#w4-keys">Key pairs</a><a href="#w4-which">▶ Which key?</a><a href="#w4-sig">Signatures &amp; PKI</a><a href="#w4-quantum">Quantum threat</a><a href="#w4-boss">🏆 Boss</a></div></details>
+<details class="dd"><summary>L5 · Threats ▾</summary><div class="menu"><a href="#w5-domains">Domains &amp; vulnerabilities</a><a href="#w5-se">Social engineering</a><a href="#w5-actors">Malware &amp; actors</a><a href="#w5-kill">Kill Chain &amp; ATT&amp;CK</a><a href="#w5-boss">🏆 Boss</a></div></details>
+<details class="dd"><summary>L6 · Risk ▾</summary><div class="menu"><a href="#w6-learn">Process &amp; strategies</a><a href="#w6-formulas">SLE · ARO · ALE formulas</a><a href="#w6-rmf">NIST RMF · VA/PT · CVSS</a><a href="#w6-blitz">▶ Concept blitz</a><a href="#w6-calc">▶ Calculator challenge</a><a href="#w6-order">▶ Order NIST RMF</a><a href="#w6-boss">🏆 Boss: CVSS 6.5</a><a href="#stage-9">🧮 Lab 4</a></div></details>
+<details class="dd"><summary>L7 · Security Ops ▾</summary><div class="menu"><a href="#stage-1">1 · Access Control</a><a href="#stage-2">2 · Firewalls &amp; Segmentation</a><a href="#fw-speed">⏱️ Firewall speed run</a><a href="#stage-3">3 · VPN &amp; PKI</a><a href="#stage-4">4 · SOC Tools</a></div></details>
+<details class="dd"><summary>L8 · Incident Response ▾</summary><div class="menu"><a href="#w12-learn">Basics &amp; roles</a><a href="#w12-event">▶ Event or incident?</a><a href="#w12-sev">▶ Severity P1–P4</a><a href="#w12-frame">Frameworks</a><a href="#w12-chain">▶ Attack chain</a><a href="#w12-evidence">Evidence &amp; containment</a><a href="#w12-vol">▶ Order of volatility</a><a href="#w12-contain">▶ Containment</a><a href="#w12-boss">🏆 Boss</a><a href="#w12-erad">▶ Eradication</a><a href="#w12-comm">Communication &amp; SITREP</a><a href="#stage-10">📝 Assignment 1</a></div></details>
+<details class="dd"><summary>Exams ▾</summary><div class="menu"><a href="#stage-10">📝 Assignment 1</a><a href="#stage-9">🧮 Lab 4</a><a href="#f26-short">⭐ Final 2026: short answers</a><a href="#f26-calc">⭐ Final 2026: calculations</a><a href="#f-q1">2024 · Q1 Matching</a><a href="#f-q2">2024 · Q2</a><a href="#f-q3">2024 · Q3</a><a href="#f-q4">2024 · Q4</a></div></details>
+<a href="#finish">Finish</a></div>
+<span class="xp">XP <b id="xp">0</b></span>
+</div></nav>
+
+<style>
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-top:36px;padding-bottom:36px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero h1 span{color:var(--cy)}
+.hero .sub{color:var(--mute);margin:12px 0 4px;font-size:17px}
+.hero .sub.ar{font-size:18px;color:var(--ink)}
+.how{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.how span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+.map svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}.node rect{transition:stroke .2s}.node:hover rect{stroke:var(--cy)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<h1>Security Ops <span>Academy</span></h1>
+<p class="sub">CS 3067 · Final exam: Lectures 4–8 + Assignment 1 + Lab 4</p>
+<p class="sub ar">راجع كل مواد الفاينل كلعبة: شرح عربي وإنجليزي، ألعاب، زعماء، وتدريب على نمط الاختبار.</p>
+<div class="how"><span>❤️ 3 قلوب لكل لعبة</span><span>⭐ +10 XP لكل جواب صح</span><span>🏆 زعيم في كل مرحلة</span></div>
+</div>
+<div class="map" aria-label="Mission map with the four stages">
+<svg viewBox="0 0 560 410" role="img"><title>Mission map</title>
+<g stroke="#24324f" stroke-width="3" fill="none"><path d="M120 80 L280 80 L280 250 L440 250"/><path d="M280 80 L440 80"/><path d="M120 80 L120 250 L280 250"/><path d="M280 250 L280 360"/></g>
+<g stroke="#35e0cf" stroke-width="3" fill="none" stroke-dasharray="6 8" opacity=".7"><path d="M120 80 L280 80"/><path d="M280 250 L440 250"/></g>
+<g id="nodes"></g>
+<text x="280" y="170" text-anchor="middle" fill="#9fb0cc" font-size="13" font-family="Chakra Petch">SOC HQ</text>
+<circle cx="280" cy="140" r="14" fill="#0a1020" stroke="#35e0cf" stroke-width="2"/><circle cx="280" cy="140" r="5" fill="#35e0cf"/>
+</svg>
+</div>
+</div></header>
+
+<style>
+section.stage{padding:44px 0;border-bottom:1px solid var(--line)}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.shead small{font-family:"Chakra Petch";color:var(--cy);font-size:15px;display:block;margin-bottom:6px}
+.shead h2{font-size:clamp(30px,4vw,44px)}
+.shead .ar{font-size:20px;color:var(--mute)}
+.badge{font-family:"Chakra Petch";font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
+.badge.on{border-color:var(--grn);color:var(--grn)}
+.story{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.story p{margin:4px 0}
+h3.part{font-size:22px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h3.part i{font-style:normal;color:var(--cy);font-size:14px;border:1px solid var(--cy);border-radius:6px;padding:2px 8px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.term h4{font-family:"Chakra Petch";font-size:19px;margin:0 0 6px;color:var(--cy)}
+.term .en{margin:0;font-size:15px}
+.term .ar{margin:6px 0 0;font-size:16px}
+.term .ex{margin:10px 0 0;font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px}
+.ghud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.gbar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-bottom:14px}.gbar span{display:block;height:100%;background:var(--cy);width:0;transition:width .3s}
+.qbox{background:var(--panel2);border-radius:12px;padding:14px 16px;font-size:17px}
+.qbox .ar{font-size:16px;color:var(--mute);margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+.opts button{text-align:start}
+.ok{background:rgba(61,220,132,.15)!important;border-color:var(--grn)!important;color:var(--grn)!important}
+.bad{background:rgba(255,77,109,.14)!important;border-color:var(--red)!important;color:var(--red)!important}
+.fb{margin:10px 0 0;min-height:1.6em;font-size:15px}
+.fb.g{color:var(--grn)}.fb.r{color:var(--red)}
+.traps{background:rgba(255,194,71,.08);border:1px solid rgba(255,194,71,.35);border-radius:14px;padding:14px 18px;margin-top:22px}
+.traps h4{margin:0 0 6px;color:var(--amb);font-family:"Chakra Petch";font-size:18px}
+.traps ul{margin:0;padding-inline-start:20px}.traps li{margin:4px 0}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.slot{border:1px dashed var(--line);border-radius:10px;min-height:64px;padding:8px;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute)}
+.slot.f{border-style:solid;border-color:var(--grn);color:var(--grn);background:rgba(61,220,132,.08)}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.won{text-align:center;padding:10px}.won .disp{font-size:26px;color:var(--grn)}
+table.log{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+table.log th,table.log td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+table.log th{background:var(--panel2);font-weight:500}
+table.log tr.r{cursor:pointer}table.log tr.r:hover td{background:var(--panel2)}
+</style>
+
+<!-- WEEK 4 -->
+<section class="stage" id="stage-7"><div class="wrap">
+<div class="shead"><div><small>LECTURE 4 · Week 4</small><h2>Cryptography II</h2><div class="ar">التشفير 2: المفتاح العام والخاص، التوقيع الرقمي، الشهادات، وتهديد الكوانتم</div></div><span class="badge" id="b7">Not cleared</span></div>
+<div class="story"><p>🔑 Last week: symmetric encryption is fast, but both sides need the <b>same secret key first</b>, and there is no safe way to send it over the internet. It also cannot prove <b>who</b> sent a message. Asymmetric crypto fixes both.</p><p class="ar">التشفير المتماثل سريع، بس الطرفين يحتاجون نفس المفتاح قبل، وما فيه طريقة آمنة يرسلونه فيها. وكمان ما يثبت مين المرسل. التشفير اللاتماثلي يحل المشكلتين.</p></div>
+<h3 class="part" id="w4-keys"><i>LEARN</i> Key pairs · زوج المفاتيح</h3><div class="terms" id="t7a"></div>
+<h3 class="part" id="w4-which"><i>PLAY</i> Which key? · أي مفتاح؟</h3><div class="game" id="g7k"></div>
+<h3 class="part" id="w4-sig"><i>LEARN</i> Digital signatures &amp; PKI · التوقيع والشهادات</h3><div class="terms" id="t7b"></div>
+<div class="game" id="g7so"></div><div class="game" id="g7co"></div><div class="game" id="g7ho"></div>
+<h3 class="part" id="w4-quantum"><i>LEARN</i> The quantum threat · تهديد الكوانتم</h3><div class="terms" id="t7c"></div>
+<h3 class="part" id="w4-boss"><i>BOSS</i> Crypto II quiz · زعيم المحاضرة</h3><div class="game" id="boss7"></div>
+<div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
+<li><b>السرية = مفتاح المستلم العام.</b> <b>التوقيع = مفتاحي الخاص.</b> والتحقق من التوقيع = مفتاح المرسل العام.</li>
+<li>التوقيع الرقمي = <b>هاش الرسالة</b> مشفّر بالمفتاح الخاص. ويعطي 3 أشياء: <b>Authenticity + Integrity + Non-repudiation</b>.</li>
+<li><b>RSA</b> = صعوبة تحليل حاصل ضرب عددين أوليين كبار. <b>Diffie-Hellman</b> = الاتفاق على سر مشترك بدون ما ينرسل.</li>
+<li><b>Hybrid:</b> اللاتماثلي للثقة وتبادل المفتاح، والمتماثل لتشفير البيانات نفسها (لأنه أسرع).</li>
+<li>سلسلة الثقة: <b>Root ← Intermediate ← Leaf</b>. لو أي حلقة منتهية أو ملغية، يطلع تحذير.</li>
+<li>الإلغاء: <b>CRL</b> أو <b>OCSP</b>. والشهادات قصيرة العمر (90 يوم لسنة) عشان تقل مدة الضرر.</li>
+<li>معايير NIST للكوانتم (أغسطس 2024): <b>ML-KEM</b> (FIPS 203) بدل تبادل المفاتيح، و<b>ML-DSA</b> (FIPS 204) و<b>SLH-DSA</b> (FIPS 205) للتواقيع.</li></ul></div>
+</div></section>
+
+<!-- WEEK 5 -->
+<section class="stage" id="stage-8"><div class="wrap">
+<div class="shead"><div><small>LECTURE 5 · Week 5</small><h2>Threat Landscape</h2><div class="ar">مشهد التهديدات: مين يهاجم، ومن وين يدخل، وكيف</div></div><span class="badge" id="b8">Not cleared</span></div>
+<h3 class="part" id="w5-domains"><i>LEARN</i> Where attackers get in · من وين يدخلون</h3><div class="terms" id="t8a"></div>
+<h3 class="part" id="w5-vuln"><i>PLAY</i> Sort the vulnerability · صنّف الثغرة</h3><div class="game" id="g8v"></div>
+<h3 class="part" id="w5-se"><i>LEARN</i> Social engineering &amp; phishing · الهندسة الاجتماعية</h3><div class="terms" id="t8b"></div>
+<div class="game" id="g8s"></div>
+<h3 class="part" id="w5-actors"><i>LEARN</i> Malware &amp; threat actors · البرامج الخبيثة والمهاجمين</h3><div class="terms" id="t8c"></div>
+<div class="game" id="g8mo"></div><div class="game" id="g8a"></div>
+<h3 class="part" id="w5-kill"><i>LEARN</i> Kill Chain &amp; MITRE ATT&amp;CK</h3><div class="terms" id="t8d"></div>
+<div class="game" id="g8ko"></div>
+<h3 class="part" id="w5-boss"><i>BOSS</i> Log4Shell through the Kill Chain · زعيم المحاضرة</h3><div class="game" id="boss8"></div>
+<div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
+<li><b>الإيميل والرسائل والسوشال</b> = أكثر طريق دخول في الاختراقات الحقيقية.</li>
+<li>المهاجم الداخلي (<b>Insider</b>) غالباً تأثيره <b>الأعلى</b>، لأن صلاحياته شرعية أصلاً. وفيه <b>Malicious</b> (قاصد) و<b>Negligent</b> (مهمل).</li>
+<li>أنواع الثغرات 4: <b>Software · Configuration · Authentication/Access · Process/People</b>.</li>
+<li><b>Spear</b> = موجّه لشخص. <b>Whaling</b> = للمدراء. <b>Vishing</b> = مكالمة. <b>Smishing</b> = SMS. <b>Pharming</b> = تحويل لموقع مزيف <b>بدون</b> إيميل.</li>
+<li><b>Kill Chain خطي</b> (مراحل ثابتة). <b>ATT&amp;CK مصفوفة</b>: Tactic = <b>وش</b> يبغى، Technique = <b>كيف</b>.</li>
+<li>Log4Shell = <b>software flaw</b> + <b>supply-chain</b>، و CVSS <b>10.0</b>.</li></ul></div>
+</div></section>
+
+<!-- STAGE 5 -->
+<style>input.ans{font:inherit;font-size:16px;min-height:44px;width:180px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px}input.ans:focus{outline:2px solid var(--cy)}.crow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}</style>
+<section class="stage" id="stage-5"><div class="wrap">
+<div class="shead"><div><small>LECTURE 6 · Week 6</small><h2>Risk Management</h2><div class="ar">إدارة المخاطر: من الإحساس إلى رقم تقدر تقرر به</div></div><span class="badge" id="b5">Not cleared</span></div>
+<h3 class="part" id="w6-learn"><i>LEARN</i> The process · العملية</h3><div class="terms" id="t5a"></div>
+<h3 class="part" id="w6-formulas"><i>LEARN</i> The money formulas · قوانين الفلوس</h3><div class="terms" id="t5b"></div>
+<div class="story"><p class="ar" style="font-size:17px"><b>القوانين في سطر:</b> SLE = AV × EF · ARO = عدد المرات ÷ عدد السنوات · ALE = SLE × ARO · Saving = ALE before − ALE after · Net = Saving − Cost</p></div>
+<h3 class="part" id="w6-rmf"><i>LEARN</i> NIST RMF, VA vs PT, CVSS</h3><div class="terms" id="t5c"></div>
+<h3 class="part" id="w6-blitz"><i>PLAY</i> Concept blitz · أسئلة سريعة</h3><div class="game" id="g5"></div>
+<h3 class="part" id="w6-calc"><i>PLAY</i> Calculator challenge · تحدي الحسابات</h3><div class="game" id="g5c"></div>
+<h3 class="part" id="w6-order"><i>PLAY</i> Order NIST RMF · رتّب الخطوات الست</h3><div class="game" id="g5o"></div>
+<h3 class="part" id="w6-boss"><i>BOSS</i> CVSS 6.5: patch now or wait? · صلّح الحين ولا انتظر؟</h3><div class="game" id="boss5"></div>
+<div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
+<li>"مرة كل 5 سنوات" = <b>ARO 0.2</b>، مو 5. و"twice a year" = <b>2</b>.</li>
+<li><b>ALE = SLE × ARO</b>، مو AV × ARO. ولو أعطاك ALE وطلب SLE: <b>اقسم</b>.</li>
+<li>قارن تكلفة الحماية بـ <b>التوفير</b> (ALE before − ALE after). الصافي سالب = غالباً <b>Accept</b>.</li>
+<li><b>Transfer</b> (تأمين) ما يلغي الخطر، بس ينقل الخسارة. <b>Avoid</b> يلغي النشاط نفسه.</li>
+<li>تأثير عالي + احتمال منخفض ≠ أعلى أولوية. فوق يمين في المصفوفة = الأعلى.</li>
+<li>CVSS: الحدود <b>4.0 · 7.0 · 9.0</b>. والرقم لحاله ما يعطيك خطر بيئتك أنت.</li>
+<li>RMF أول خطوة <b>Categorize</b>. و<b>Authorize</b> = مسؤول يقبل الخطر المتبقي، مو اختبار.</li></ul></div>
+</div></section>
+
+<!-- LAB 4 -->
+<section class="stage" id="stage-9"><div class="wrap">
+<div class="shead"><div><small>LAB 4 · Risk Analysis &amp; Risk Management</small><h2>Lab 4 calculator</h2><div class="ar">لاب 4: حسابات المخاطر. غالباً منه تجي أسئلة الحسابات</div></div><span class="badge" id="b9">Not cleared</span></div>
+<div class="story"><p class="ar" style="font-size:17px"><b>قواعد اللاب:</b> Asset Value = كل القيم مع بعض (الأجهزة + قيمة البيانات للشركة + السمعة) · EF = تكلفة الضرر ÷ قيمة الأصل · SLE = AV × EF · <b>ARO = 12 ÷ عدد الشهور بين كل مرة</b> · ALE = SLE × ARO</p></div>
+<h3 class="part" id="lab4-p1"><i>PART 1</i> Quantitative · الحسابات</h3><div class="game" id="gl1"></div>
+<h3 class="part" id="lab4-p2"><i>PART 2</i> Qualitative matrix · المصفوفة النوعية</h3>
+<div style="overflow-x:auto"><table class="log" style="max-width:760px"><tr><th>Probability ↓ / Impact →</th><th>Very Low</th><th>Low</th><th>Medium</th><th>High</th><th>Very High</th></tr>
+<tr><td>Highly Probable</td><td>Moderate</td><td>Major</td><td>Major</td><td>Severe</td><td>Severe</td></tr>
+<tr><td>Probable</td><td>Moderate</td><td>Moderate</td><td>Major</td><td>Major</td><td>Severe</td></tr>
+<tr><td>Possible</td><td>Minor</td><td>Moderate</td><td>Moderate</td><td>Moderate</td><td>Major</td></tr>
+<tr><td>Unlikely</td><td>Minor</td><td>Moderate</td><td>Moderate</td><td>Moderate</td><td>Major</td></tr>
+<tr><td>Rare</td><td>Minor</td><td>Minor</td><td>Minor</td><td>Moderate</td><td>Moderate</td></tr></table></div>
+<div class="game" id="gl2"></div>
+<h3 class="part" id="lab4-p3"><i>PART 3</i> The five tables · الجداول الخمسة</h3><div class="game" id="gl3"></div>
+<div class="traps"><h4>⚠️ Lab traps · فخاخ اللاب</h4><ul class="ar">
+<li>"كل 24 شهر" = 12 ÷ 24 = <b>0.5</b>. "كل 30 شهر" = <b>0.4</b>. "كل 18 شهر" = <b>0.66</b>. "مرة في الشهر" = <b>12</b>.</li>
+<li>"كل 8 سنين" = 1 ÷ 8 = <b>0.125</b>. "كل 20 سنة" = <b>0.05</b>.</li>
+<li>Asset Value في Part 1 = 20,000 + 40,000 + 75,000 = <b>135,000</b>، مو 20,000 بس.</li>
+<li>الكميّ (Quantitative) للأصول الملموسة (أجهزة). النوعي (Qualitative) لغير الملموسة (سمعة، ملكية فكرية).</li></ul></div>
+</div></section>
+
+<!-- STAGE 1 -->
+<section class="stage" id="stage-1"><div class="wrap">
+<div class="shead"><div><small>LECTURE 7 · Week 8 · STAGE 1 · Slides 3–8</small><h2>Access Control</h2><div class="ar">التحكم بالوصول: مين يدخل، ومين يطلع، وكيف نتأكد</div></div><span class="badge" id="b1">Not cleared</span></div>
+<div class="story"><p>🏥 A new hospital janitor's badge opens the <b>pharmacy</b>, the <b>ICU server room</b> and the <b>CEO's office</b>, after only one week. Nobody knows who allowed it.</p><p class="ar">عامل نظافة جديد في مستشفى، بطاقته تفتح الصيدلية وغرفة سيرفرات العناية المركزة ومكتب المدير، وله أسبوع بس. وما أحد يعرف مين سمح له. خلّ القصة في بالك، بنحلها في آخر المرحلة.</p></div>
+<h3 class="part"><i>LEARN</i> The 4 mechanisms · الآليات الأربع</h3><div class="terms" id="t1a"></div>
+<h3 class="part"><i>LEARN</i> Authentication factors · عوامل الإثبات</h3><div class="terms" id="t1b"></div>
+<h3 class="part"><i>LEARN</i> Authorization models · نماذج الصلاحيات</h3><div class="terms" id="t1c"></div>
+<h3 class="part"><i>PLAY</i> Hospital guard · حارس المستشفى</h3><div class="game" id="g1"></div>
+<h3 class="part"><i>BOSS</i> The badge that opened everything · البطاقة اللي تفتح كل شي</h3><div class="game" id="boss1"></div>
+<div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
+<li><b>Identification ≠ Authentication</b>: تقول "أنا علي" ما يثبت شي. الإثبات = Authentication.</li>
+<li><b>MFA = نوعين مختلفين</b>. Password + PIN مو MFA، لأن الاثنين KNOW.</li>
+<li><b>ARE</b> (البصمة) دايماً معك، بس ما تقدر تسوي لها reset لو انسرقت.</li>
+<li><b>RBAC</b> الأكثر استخدام في الشركات · <b>MAC</b> للجيش والحكومة · <b>ABAC</b> الأكثر مرونة والأكثر تعقيد · <b>DAC</b> مرن بس فوضوي وصعب تدقيقه.</li>
+<li>الآليات الأربع لازم تشتغل <b>مع بعض</b>. السجلات ما تفيد إذا ما أحد يراجعها.</li></ul></div>
+</div></section>
+
+<!-- STAGE 2 -->
+<section class="stage" id="stage-2"><div class="wrap">
+<div class="shead"><div><small>LECTURE 7 · Week 8 · STAGE 2 · Slides 9–12</small><h2>Firewalls &amp; Segmentation</h2><div class="ar">الجدران النارية وتقسيم الشبكة: مين يكلم مين</div></div><span class="badge" id="b2">Not cleared</span></div>
+<h3 class="part"><i>LEARN</i> Firewall types · أنواع الجدران النارية</h3><div class="terms" id="t2a"></div>
+<h3 class="part" id="fw-speed"><i>SPEED</i> Firewall speed run · سباق الحفظ</h3>
+<style>
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px}
+.hook{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.hook h4{font-family:"Chakra Petch";margin:0 0 4px;font-size:19px}
+.hook .em{font-size:34px;line-height:1}
+.hook ul{margin:8px 0 0;padding-inline-start:18px;font-size:14px}
+.h0 h4{color:var(--blu)}.h1 h4{color:var(--amb)}.h2 h4{color:var(--red)}
+.fact{font-size:22px;font-family:"Chakra Petch","IBM Plex Sans Arabic";text-align:center;padding:22px 12px;background:var(--panel2);border-radius:12px;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:background .15s}
+.fact .ar{text-align:center;font-size:16px;color:var(--mute)}
+.fact.flashg{background:rgba(61,220,132,.22)}.fact.flashr{background:rgba(255,77,109,.22)}
+.fbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.fbtns button{font-family:"Chakra Petch";font-size:16px;padding:14px 8px}
+.fbtns small{display:block;font-size:12px;color:var(--mute);font-family:"IBM Plex Sans Arabic"}
+.tbar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:8px 0}.tbar span{display:block;height:100%;background:var(--amb);width:100%}
+.big{font-family:"Chakra Petch";font-size:22px}
+</style>
+<div class="hooks">
+<div class="hook h0"><div class="em">📮</div><h4>Packet Filtering</h4><p class="ar" style="margin:0">ساعي البريد: يقرأ <b>العنوان على الظرف</b> بس، ما يفتحه، وينسى كل ظرف بعد ما يمر.</p><ul><li>Layer <b>3/4</b> · Network</li><li><b>Fast + cheap</b> · سريع ورخيص</li><li><b>Stateless</b> · ما يتذكر الاتصالات</li><li><b>Easily spoofed</b> · سهل ينخدع</li></ul></div>
+<div class="hook h1"><div class="em">🛃</div><h4>Application Proxy</h4><p class="ar" style="margin:0">موظف الجمارك: <b>يفتح الصندوق</b> ويقرأ اللي داخله. دقيق جداً، بس الطابور طويل.</p><ul><li>Layer <b>7</b> · Application</li><li><b>Deep inspection</b> · فحص عميق</li><li><b>Content filtering</b> · يفلتر المحتوى</li><li><b>Slow + resource-heavy</b> · بطيء وثقيل</li></ul></div>
+<div class="hook h2"><div class="em">🛫</div><h4>NGFW</h4><p class="ar" style="margin:0">أمن المطار: جواز + أشعة + <b>قائمة المطلوبين</b>. كل شي في مكان واحد، بس غالي ومعقد.</p><ul><li><b>Multiple layers</b> · طبقات متعددة</li><li>Filtering + proxy + <b>threat intelligence</b></li><li><b>Comprehensive</b> · شامل</li><li><b>Expensive + complex</b> · غالي ومعقد</li></ul></div>
+</div>
+<div class="game" id="speed"></div>
+<h3 class="part"><i>LEARN</i> Segmentation · تقسيم الشبكة</h3><div class="terms" id="t2b"></div>
+<h3 class="part"><i>PLAY</i> Firewall picker · اختار الجدار</h3><div class="game" id="g2"></div>
+<h3 class="part"><i>BOSS</i> Target 2013: 40 million cards · اختراق Target</h3>
+<div class="story"><p>Hackers stole the password of an <b>HVAC vendor</b> (air-conditioning company). Target's network was <b>flat</b>, so they walked from HVAC all the way to the <b>payment (POS)</b> systems and stole about <b>40 million</b> cards.</p><p class="ar">الهاكرز سرقوا باسورد شركة تكييف تشتغل مع Target. الشبكة كانت مفتوحة على بعض (flat)، فمشوا من نظام التكييف لين وصلوا أنظمة الدفع وسرقوا تقريباً 40 مليون بطاقة. جرّب الهجوم بنفسك مرتين: مرة بدون تقسيم، ومرة مع تقسيم.</p></div>
+<div class="game" id="boss2"></div>
+<div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
+<li><b>Packet filtering</b> = Layer 3/4، سريع ورخيص بس <b>stateless</b> وسهل ينخدع (spoofed).</li>
+<li><b>Application proxy</b> = Layer 7، يقرأ المحتوى بعمق بس <b>بطيء وثقيل</b>.</li>
+<li><b>NGFW</b> = يجمع الكل + threat intelligence، شامل بس <b>غالي ومعقد</b>.</li>
+<li>السيرفر العام (موقع الشركة) مكانه في <b>DMZ</b>، مو الشبكة الداخلية.</li>
+<li>التقسيم (Segmentation) يوقف <b>lateral movement</b>، يعني تنقل الهاكر داخل الشبكة.</li>
+<li>في Target انكسر مبدأ ثاني غير التقسيم: <b>Authorization / Least privilege</b>، لأن حساب شركة التكييف وصل لأشياء ما يحتاجها.</li></ul></div>
+</div></section>
+
+<!-- STAGE 3 -->
+<section class="stage" id="stage-3"><div class="wrap">
+<div class="shead"><div><small>LECTURE 7 · Week 8 · STAGE 3 · Slides 13–15</small><h2>VPNs &amp; PKI in practice</h2><div class="ar">الـ VPN والشهادات الرقمية في الواقع</div></div><span class="badge" id="b3">Not cleared</span></div>
+<h3 class="part"><i>LEARN</i> VPN · النفق السري</h3><div class="terms" id="t3a"></div>
+<h3 class="part"><i>LEARN</i> PKI in practice · الشهادات في الواقع</h3><div class="terms" id="t3b"></div>
+<h3 class="part"><i>PLAY</i> Build the tunnel · ابنِ النفق</h3><div class="game" id="g3o"></div>
+<h3 class="part"><i>BOSS</i> VPN &amp; PKI quiz · زعيم المرحلة</h3><div class="game" id="g3"></div>
+<div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
+<li><b>Symmetric</b> (سريع) يشفّر <b>البيانات نفسها</b> داخل النفق. <b>Asymmetric + certificates</b> تستخدم <b>في البداية</b> بس عشان الثقة وتبادل المفتاح. هذا هو <b>Hybrid</b>.</li>
+<li>VPN يحمي <b>Confidentiality و Integrity</b> للبيانات وهي تتنقل (in transit). مو Availability.</li>
+<li><b>Site-to-site</b> = شبكة كاملة مع شبكة (فرع ↔ مقر). <b>Remote-access</b> = جهاز شخص واحد.</li>
+<li><b>802.1X</b> = ما تدخل الشبكة أصلاً بدون شهادة صالحة.</li>
+<li><b>Code signing</b> يمنع العبث بالبرامج مثل قضية <b>SolarWinds</b>.</li></ul></div>
+</div></section>
+
+<!-- STAGE 4 -->
+<section class="stage" id="stage-4"><div class="wrap">
+<div class="shead"><div><small>LECTURE 7 · Week 8 · STAGE 4 · Slides 16–20</small><h2>The SOC toolchain</h2><div class="ar">أدوات مركز العمليات الأمنية: SIEM و EDR و SOAR</div></div><span class="badge" id="b4">Not cleared</span></div>
+<h3 class="part"><i>LEARN</i> The three tools · الأدوات الثلاث</h3><div class="terms" id="t4a"></div>
+<h3 class="part"><i>PLAY</i> Order the pipeline · رتّب السلسلة</h3><div class="game" id="g4o"></div>
+<h3 class="part"><i>PLAY</i> SOC console · شاشة المراقبة</h3><div class="game" id="g4"></div>
+<h3 class="part"><i>FINAL BOSS</i> Stop Target with the full toolchain · أوقف Target</h3><div class="game" id="boss4"></div>
+<div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
+<li><b>SIEM DETECTS</b> (يكتشف ويربط) ← <b>SOAR DECIDES</b> (يشغّل playbook) ← <b>EDR ACTS</b> (يعزل الجهاز).</li>
+<li>محاولة دخول فاشلة وحدة = عادي. <b>500 محاولة من نفس IP على 10 حسابات</b> = هجوم brute-force. هذا هو الـ <b>correlation</b> في SIEM.</li>
+<li><b>EDR</b> يكتشف بالسلوك (behavioral)، فيمسك برامج خبيثة جديدة ما يعرفها الـ antivirus اللي يعتمد على signatures.</li>
+<li><b>SOAR</b> ينزّل وقت الرد من ساعات لثواني، بس للحوادث <b>المعروفة</b>. الجديدة تحتاج إنسان.</li>
+<li>SIEM هو المكان اللي <b>تُستخدم</b> فيه سجلات Accountability من المرحلة 1 وسجلات الجدار الناري من المرحلة 2.</li></ul></div>
+</div></section>
+
+<!-- WEEK 12 -->
+<section class="stage" id="stage-6"><div class="wrap">
+<div class="shead"><div><small>LECTURE 8 · Week 12</small><h2>Incident Response I</h2><div class="ar">الرد على الحوادث: أول 24 ساعة، فرز وأدلة واحتواء وإزالة</div></div><span class="badge" id="b6">Not cleared</span></div>
+<div class="story"><p>🚚 <b>Najd Logistics</b> (fictional): 800 staff, HQ in Jeddah, warehouses in Jeddah, Riyadh and Dammam. File servers <b>FS01</b> (Finance/HR) and <b>FS02</b> (Operations), ERP database <b>ERP-DB01</b> that warehouses need 24/7. VPN for remote staff, but the <b>helpdesk has no MFA</b>. Backups on a domain-joined NAS. <b>Thursday 02:13</b>: the clock starts.</p><p class="ar">شركة نقل وهمية فيها 800 موظف. عندها سيرفرات ملفات، وقاعدة بيانات ERP تحتاجها المستودعات طول الوقت. نقطة الضعف: <b>الدعم الفني بدون MFA</b>. الساعة 2:13 فجر الخميس بدأت المشكلة، وأنت في فريق الرد.</p></div>
+<h3 class="part" id="w12-learn"><i>LEARN</i> Incident basics · الأساسيات</h3><div class="terms" id="t6a"></div>
+<h3 class="part" id="w12-event"><i>PLAY</i> Event or incident? · حدث ولا حادثة؟</h3><div class="game" id="g6e"></div>
+<h3 class="part" id="w12-sev"><i>PLAY</i> Severity P1–P4 · درجة الخطورة</h3><div class="game" id="g6s"></div>
+<h3 class="part" id="w12-frame"><i>LEARN</i> Frameworks · الأطر الثلاثة</h3><div class="terms" id="t6b"></div>
+<div class="game" id="g6po"></div><div class="game" id="g6f"></div>
+<h3 class="part" id="w12-chain"><i>PLAY</i> Reconstruct the attack chain · ارجع خطوات الهجوم</h3>
+<div class="story"><p class="ar">هذي سجلات الـ 32 دقيقة قبل التشفير. أول شي رتّب خطوات الهاكر، بعدين اربط كل خطوة بكود MITRE ATT&amp;CK.</p></div>
+<div class="game" id="g6co"></div><div class="game" id="g6c"></div>
+<h3 class="part" id="w12-evidence"><i>LEARN</i> Evidence, containment, eradication · الأدلة والاحتواء والإزالة</h3><div class="terms" id="t6c"></div>
+<h3 class="part" id="w12-vol"><i>PLAY</i> Order of volatility · رتّب حسب سرعة الاختفاء</h3><div class="game" id="g6v"></div>
+<h3 class="part" id="w12-contain"><i>PLAY</i> Containment choices · خيارات الاحتواء</h3><div class="game" id="g6k"></div>
+<h3 class="part" id="w12-boss"><i>BOSS</i> Najd, 02:13 to 02:38 · ليلة الهجوم</h3><div class="game" id="boss6"></div>
+<h3 class="part" id="w12-erad"><i>PLAY</i> Eradication · إزالة الهاكر</h3><div class="game" id="g6r"></div>
+<h3 class="part" id="w12-comm"><i>LEARN</i> Communication &amp; SITREP · التواصل والتقرير</h3><div class="terms" id="t6d"></div>
+<div class="game" id="g6mo"></div><div class="game" id="g6so"></div><div class="game" id="g6m"></div>
+<div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
+<li><b>Event ≠ Incident.</b> 300 محاولة فاشلة ولا وحدة نجحت = <b>Event</b>. كتب باسورده في صفحة مزيفة = <b>Incident</b>.</li>
+<li><b>Under-classifying</b> (تقليل الخطورة) هو الغلط المكلف، مو المبالغة.</li>
+<li>SANS = <b>PICERL</b> (6 خطوات). NIST Rev 2 = <b>4 مراحل</b>، والاحتواء والإزالة والاسترجاع كلها في مرحلة وحدة.</li>
+<li><b>RAM قبل الهارديسك.</b> وما تطفي الجهاز: <b>اعزله والكهربا شغالة</b>، لأن الإطفاء يمسح الذاكرة.</li>
+<li>الأولويات: <b>وقف الانتشار ← احمِ النسخ الاحتياطية والأدلة ← حقق</b>.</li>
+<li><b>Rebuild, do not clean</b>. و<b>krbtgt</b> يتغير <b>مرتين</b>. ورجّع <b>البيانات بس</b>، مو حالة النظام من فترة وجود الهاكر.</li>
+<li><b>PDPL / SDAIA = 72 ساعة</b> من لحظة العلم، لو فيه ضرر محتمل.</li>
+<li>السجلات <b>ما تبين البداية</b>. الدخول الحقيقي غالباً قبلها بأيام.</li></ul></div>
+</div></section>
+
+<!-- ASSIGNMENT 1 -->
+<section class="stage" id="stage-10"><div class="wrap">
+<div class="shead"><div><small>ASSIGNMENT 1 · Respond to a Ransomware Alert</small><h2>Assignment 1</h2><div class="ar">الأسايمنت الأول: صيدلية مرجان. داخل في الفاينل</div></div><span class="badge" id="b10">Not cleared</span></div>
+<div class="story"><p>💊 <b>Marjan Pharmacy Group</b> (made-up): 14 pharmacies, 3 open all night. <b>FILE-A</b> = finance file server (<b>critical</b>). <b>PHARM-DB01</b> = prescription database for all pharmacies. <b>RDGW-01</b> = remote gateway open to the internet. Contractor <b>m.haddad</b> left 5 months ago, but his account was never disabled and is a <b>Domain Admin</b>. The gateway has <b>no MFA</b>. Saturday <b>03:40</b>: EDR alert on FILE-A.</p><p class="ar">مقاول ترك الشغل من 5 شهور وحسابه ما انقفل، وعنده صلاحيات مدير النطاق، والبوابة بدون MFA. الساعة 3:40 فجر السبت جا تنبيه على سيرفر المالية.</p></div>
+<h3 class="part" id="a1-a1"><i>A1</i> Event or incident? (4 marks)</h3><div class="game" id="ga1"></div>
+<h3 class="part" id="a1-a2"><i>A2</i> Read the log (8 marks)</h3>
+<div style="overflow-x:auto"><table class="log"><tr><th>Time</th><th>Host</th><th>Log entry</th></tr>
+<tr><td>03:02</td><td>RDGW-01</td><td>Gateway logon succeeded: m.haddad, from 198.51.100.23, no MFA</td></tr>
+<tr><td>03:11</td><td>FILE-A</td><td>Event 5145: \\FILE-A\ADMIN$ opened by m.haddad from 10.30.5.20</td></tr>
+<tr><td>03:16</td><td>FILE-A</td><td>Event 7045: service WinUpdSvc created, runs C:\Windows\Temp\wu.exe</td></tr>
+<tr><td>03:24</td><td>FILE-A</td><td>Event 4688: vssadmin delete shadows /all /quiet</td></tr>
+<tr><td>03:27</td><td>FILE-A</td><td>Event 1102: Security log cleared by m.haddad</td></tr>
+<tr><td>03:40</td><td>FILE-A</td><td>EDR alert: 2,100 files renamed to *.mrj-locked in 60 seconds</td></tr></table></div>
+<div class="game" id="ga2"></div><div id="ga2w"></div>
+<h3 class="part" id="a1-a3"><i>A3–A4</i> Severity &amp; evidence order (6 marks)</h3><div class="game" id="ga3"></div><div class="game" id="ga4"></div>
+<h3 class="part" id="a1-a5"><i>A5</i> Reporting deadline (2 marks)</h3><div class="game" id="ga5"></div>
+<h3 class="part" id="a1-b"><i>B1–B2</i> Contain &amp; clean up (12 marks)</h3><div class="game" id="gab"></div><div id="gabw"></div>
+<h3 class="part" id="a1-c"><i>C</i> Report to management (8 marks)</h3><div class="game" id="gac"></div><div id="gacw"></div>
+<div class="traps"><h4>⚠️ What to remember · احفظ هذي</h4><ul class="ar">
+<li>A1: <b>Event, Event, Incident, Incident</b>. الرفض أو التبليغ بدون ضغط = Event.</li>
+<li>A2: <b>T1078 ← T1021.002 ← T1569.002 ← T1490 ← T1070.001 ← T1486</b>. والثغرتين: <b>حساب قديم ما انقفل (Domain Admin)</b> + <b>بوابة بدون MFA</b>.</li>
+<li>A3: <b>P1 Critical</b>، لأن FILE-A نظام حساس + الهجوم ينتشر. خلال <b>15 دقيقة</b>.</li>
+<li>A5: السبت 09:30 + 72 ساعة = <b>الثلاثاء 09:30</b>.</li>
+<li>B1: <b>الخيار 2</b> (عزل بالـ EDR والجهاز شغّال) + تعطيل الحساب. وغطِّ: <b>Evidence · Business · Undo</b> + مين تبلّغ.</li>
+<li>C: العناوين بالترتيب: <b>Situation · Impact · Actions · Decisions needed · Next update</b>، و120 كلمة بالكثير.</li></ul></div>
+</div></section>
+
+<!-- FINAL 2026 -->
+<section class="stage" id="final-2026"><div class="wrap">
+<div class="shead"><div><small>YOUR EXAM · L4–L8 + Assignment 1 + Lab 4</small><h2>Final 2026 practice</h2><div class="ar">تدريب على نمط اختبارك: أسئلة مقالية قصيرة + حسابات. ورقي وبدون كتاب</div></div></div>
+<div class="story"><p class="ar">اكتب جوابك أول في المربع، بعدين اضغط <b>Show model answer</b> وقارن. ركّز إن جوابك فيه <b>الكلمات المفتاحية</b> الخضراء.</p></div>
+<h3 class="part" id="f26-short"><i>SHORT ANSWER</i> Descriptive questions · أسئلة مقالية</h3><div id="f26w"></div>
+<h3 class="part" id="f26-calc"><i>CALCULATION</i> New numbers · حسابات بأرقام جديدة</h3><div class="game" id="f26c"></div>
+</div></section>
+
+<!-- FINAL 2024 -->
+<style>
+.wq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px}
+.wq .tag{font-family:"Chakra Petch";color:var(--amb);font-size:14px}
+.wq .qq{font-size:17px;margin:6px 0 4px}
+.wq textarea{width:100%;min-height:80px;font:inherit;font-size:16px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.model{display:none;margin-top:12px;border:1px solid var(--grn);background:rgba(61,220,132,.07);border-radius:12px;padding:12px 14px}
+.model.on{display:block}
+.model .en{font-size:16px;margin:0 0 4px}
+.model .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.model .keys span{font-size:13px;border:1px solid var(--grn);color:var(--grn);border-radius:20px;padding:2px 10px}
+</style>
+<section class="stage" id="final-2024"><div class="wrap">
+<div class="shead"><div><small>PAST EXAM · Fall 2024 · CS 3067</small><h2>Final 2024</h2><div class="ar">اختبار الفاينل 2024: حل الأسئلة وشوف الجواب النموذجي السهل</div></div></div>
+<div class="story"><p class="ar">4 أسئلة × 10 درجات = 40. السؤال الأول توصيل، والباقي مقالي. في المقالي: حاول تكتب جوابك أول، بعدين اضغط <b>Show model answer</b> وقارن. الجواب النموذجي مكتوب بإنجليزي سهل تقدر تكتبه في الورقة.</p></div>
+<h3 class="part" id="f-q1"><i>Q1</i> Matching · التوصيل</h3><div class="game" id="fq1"></div>
+<h3 class="part" id="f-q2"><i>Q2</i> Attack surface &amp; malware detection</h3><div id="fq2"></div>
+<h3 class="part" id="f-q3"><i>Q3</i> Access control</h3><div id="fq3"></div>
+<h3 class="part" id="f-q4"><i>Q4</i> Hashing, salt &amp; cloud</h3><div id="fq4"></div>
+<h3 class="part"><i>Q4 c-ii</i> Shared responsibility (IaaS) · مين المسؤول؟</h3><div class="game" id="fq4t"></div>
+</div></section>
+
+<style>
+#finish{padding:50px 0 70px;text-align:center}
+#finish h2{font-size:clamp(30px,4vw,44px)}
+.cert{max-width:640px;margin:20px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.cert .big{font-family:"Chakra Petch";font-size:56px;color:var(--amb);line-height:1}
+.chk{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chk span{border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;color:var(--mute)}
+.chk span.on{border-color:var(--grn);color:var(--grn)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 20px 30px}
+</style>
+<section id="finish"><div class="wrap">
+<h2>Mission report</h2><p class="ar" style="text-align:center;color:var(--mute)">تقرير المهمة: خلّص كل المراحل عشان تكون جاهز للفاينل</p>
+<div class="cert"><div class="big" id="xp2">0</div><div class="disp" style="color:var(--mute);margin-top:4px">TOTAL XP</div>
+<div class="chk" id="chk"></div><p id="rank" class="disp" style="font-size:22px;margin:8px 0 14px"></p>
+<button id="reset">Reset progress · ابدأ من جديد</button></div>
+</div></section>
+<footer>CS 3067 · Week 8 study game · Content based on the course slides</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let st={xp:0,done:{}};
+try{const s=JSON.parse(localStorage.getItem("w8game")||"null");if(s&&typeof s.xp==="number")st=s}catch(e){}
+const save=()=>{try{localStorage.setItem("w8game",JSON.stringify(st))}catch(e){}};
+const STAGES=[["Access Control","التحكم بالوصول",120,80],["Firewalls","الجدران النارية",440,80],["VPN & PKI","VPN والشهادات",120,250],["SOC Tools","أدوات SOC",440,250],["Week 6 Risk","إدارة المخاطر",280,360],["Week 12 IR","الرد على الحوادث",0,0],["L4 Crypto II","التشفير 2",0,0],["L5 Threats","التهديدات",0,0],["Lab 4","حسابات المخاطر",0,0],["Assignment 1","الأسايمنت 1",0,0]];
+function paint(){$("xp").textContent=st.xp;$("xp2").textContent=st.xp;
+STAGES.forEach((_,q)=>{const n=q+1;const b=$("b"+n);if(!b)return;const d=st.done[n];b.textContent=d?"✓ Cleared":"Not cleared";b.classList.toggle("on",!!d)});
+[].forEach(n=>{const b=$("b"+n);const d=st.done[n];b.textContent=d?"✓ Cleared":"Not cleared";b.classList.toggle("on",!!d)});
+$("nodes").innerHTML=STAGES.slice(0,5).map((s,i)=>{const d=st.done[i+1];return `<g class="node" data-s="${i+1}"><rect x="${s[2]-78}" y="${s[3]-34}" width="156" height="68" rx="12" fill="${d?"#0f2a26":"#16213d"}" stroke="${d?"#3ddc84":"#24324f"}" stroke-width="2"/><text x="${s[2]}" y="${s[3]-8}" text-anchor="middle" fill="${d?"#3ddc84":"#35e0cf"}" font-size="12" font-family="Chakra Petch">${i===4?"WEEK 6":"W8 · STAGE "+(i+1)}${d?" ✓":""}</text><text x="${s[2]}" y="${s[3]+10}" text-anchor="middle" fill="#e9eef8" font-size="15" font-family="Chakra Petch">${s[0]}</text><text x="${s[2]}" y="${s[3]+27}" text-anchor="middle" fill="#9fb0cc" font-size="12" font-family="IBM Plex Sans Arabic">${s[1]}</text></g>`}).join("");
+document.querySelectorAll(".node").forEach(n=>n.onclick=()=>$("stage-"+n.dataset.s).scrollIntoView({behavior:"smooth"}));
+const c=STAGES.filter((_,q)=>st.done[q+1]).length;
+$("chk").innerHTML=STAGES.map((s,i)=>`<span class="${st.done[i+1]?"on":""}">${st.done[i+1]?"✓":"○"} ${s[0]}</span>`).join("");
+$("rank").textContent=c===STAGES.length?"🏆 SOC Analyst · جاهز للفاينل":c>=3?"🛡️ Junior Defender · كمّل":"🎮 Trainee · ابدأ اللعب"}
+const addXP=n=>{st.xp+=n;save();paint()};
+const clear=n=>{st.done[n]=1;save();paint()};
+const partDone={};
+const part=(stage,key,need)=>{partDone[stage]=partDone[stage]||new Set();partDone[stage].add(key);if(partDone[stage].size>=need)clear(stage)};
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});const d=a.closest("details");if(d)d.open=false}));
+document.querySelectorAll(".dd").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll(".dd").forEach(o=>{if(o!==d)o.open=false})}));
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd").forEach(o=>o.open=false)});
+$("reset").onclick=()=>{st={xp:0,done:{}};save();paint()};
+
+function terms(id,list){$(id).innerHTML=list.map(t=>`<div class="term"><h4>${t[0]}</h4><p class="en">${t[1]}</p><p class="ar">${t[2]}</p>${t[3]?`<p class="ex">${t[3]}</p>`:""}</div>`).join("")}
+
+function quiz(id,rounds,onDone){const el=$(id);let i=0,h=3,score=0;
+function card(){let lock=false;const r=rounds[i];
+el.innerHTML=`<div class="ghud"><span>Question ${i+1} / ${rounds.length}</span><span>${"❤️".repeat(h)}${"🖤".repeat(3-h)}</span><span>+${score} XP</span></div><div class="gbar"><span style="width:${i/rounds.length*100}%"></span></div><div class="qbox"><div>${r.q}</div>${r.ar?`<div class="ar">${r.ar}</div>`:""}</div><div class="opts"></div><p class="fb ar"></p>`;
+const o=el.querySelector(".opts"),fb=el.querySelector(".fb");
+r.o.forEach((t,j)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{if(lock)return;
+if(j===r.a){lock=true;b.classList.add("ok");score+=10;addXP(10);fb.className="fb ar g";fb.textContent="✓ +10 XP · "+r.w;const n=document.createElement("button");n.textContent=i<rounds.length-1?"Next · التالي":"Finish · خلصت";n.style.marginTop="10px";n.onclick=()=>{i++;i<rounds.length?card():end()};el.appendChild(n)}
+else{h--;b.classList.add("bad");b.disabled=true;fb.className="fb ar r";fb.textContent="✗ خسرت قلب. "+(r.hint||"فكر مرة ثانية.");el.querySelector(".ghud span:nth-child(2)").textContent="❤️".repeat(h)+"🖤".repeat(3-h);if(h<=0)lose()}};o.appendChild(b)})}
+function lose(){el.innerHTML=`<div class="won"><div class="disp" style="color:var(--red)">💀 Out of hearts</div><p class="ar" style="text-align:center">خلصت القلوب. راجع التعريفات فوق وجرب مرة ثانية.</p></div>`;const b=document.createElement("button");b.textContent="Retry · من جديد";b.onclick=()=>{i=0;h=3;score=0;card()};el.querySelector(".won").appendChild(b)}
+function end(){el.innerHTML=`<div class="won"><div class="disp">✓ Cleared! +${score} XP</div><p class="ar" style="text-align:center">خلصت هالجزء والقلوب الباقية: ${h}</p></div>`;const b=document.createElement("button");b.textContent="Play again · العب مرة ثانية";b.onclick=()=>{i=0;h=3;score=0;card()};el.querySelector(".won").appendChild(b);onDone&&onDone()}
+card()}
+
+function order(id,steps,prompt,onDone){const el=$(id);let pos=0;
+function draw(){el.innerHTML=`<p class="ar" style="margin:0 0 6px">${prompt}</p><div class="slots">${steps.map((s,k)=>`<div class="slot ${k<pos?"f":""}">${k<pos?(k+1)+". "+s[0]:(k+1)+". ?"}</div>`).join("")}</div><div class="pool"></div><p class="fb ar"></p>`;
+const pool=el.querySelector(".pool"),fb=el.querySelector(".fb");
+steps.map((s,k)=>[s,k]).filter(x=>x[1]>=pos).sort(()=>Math.random()-.5).forEach(([s,k])=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>{if(k===pos){pos++;addXP(10);if(pos===steps.length){draw();const f=el.querySelector(".fb");f.className="fb ar g";f.textContent="✓ ممتاز! الترتيب كامل صح.";const r=document.createElement("button");r.textContent="Again · مرة ثانية";r.onclick=()=>{pos=0;draw()};el.appendChild(r);onDone&&onDone()}else draw()}else{fb.className="fb ar r";fb.textContent="✗ مو هذي. تلميح: "+steps[pos][1]}};pool.appendChild(b)});
+if(pos===steps.length)pool.remove()}
+draw()}
+
+/* ===== STAGE 1 ===== */
+terms("t1a",[
+["Identification","Saying who you are. «I am Alice.»","تقول مين أنت. ادعاء بس، لسا ما أثبتّ.","Example: typing your username."],
+["Authentication","Proving it is really you. «Prove it.»","تثبت إنك أنت فعلاً.","Example: password, phone code, fingerprint."],
+["Authorization","What you are allowed to open. «Here's what you can do.»","وش مسموح لك تدخل أو تفتح.","Example: a nurse opens patient files, not the pharmacy."],
+["Accountability","Everything you do is logged. «We're watching.»","كل شي تسويه ينسجل: مين، وش، متى، ومن وين.","Example: «sara opened file #221 at 3:14 AM»."]]);
+terms("t1b",[
+["Something you KNOW","Password, PIN, security question. Cheap, but you can forget it or get phished.","شي تعرفه. رخيص، بس ممكن تنساه أو ينسرق بالتصيد أو أحد يشوفه من وراك.",""],
+["Something you HAVE","Phone code app, smart card. Safer, but can be lost or stolen.","شي تملكه. أقوى، بس ممكن يضيع أو ينسرق.",""],
+["Something you ARE","Fingerprint, face, iris. Always with you, but can never be reset.","شي فيك. دايماً معك، بس لو انسرق ما تقدر تغيّره.",""],
+["MFA","Use 2 or more DIFFERENT types together.","تستخدم نوعين مختلفين أو أكثر. لو الهاكر سرق باسوردك، لسا يحتاج جوالك.","This one control blocks most account takeovers."]]);
+terms("t1c",[
+["DAC · Discretionary","The owner decides who gets access.","صاحب الملف يقرر. مرن، بس فوضوي وصعب تدقيقه.","Example: sharing your Google Doc."],
+["MAC · Mandatory","A central boss gives fixed labels like «Secret». Users can't change them.","جهة عليا تحط تصنيف ثابت، والمستخدم ما يقدر يغيّر.","Used in military and government."],
+["RBAC · Role-Based","Access by your job role, not by you as a person.","الصلاحية حسب الوظيفة. الأكثر استخدام في الشركات.","All nurses get the «Nurse» access."],
+["ABAC · Attribute-Based","Access by time, device, location.","الصلاحية حسب الوقت والجهاز والمكان. الأكثر مرونة والأكثر تعقيد.","Only 8 AM–5 PM, on a work laptop, inside the hospital."]]);
+const M=["Identification","Authentication","Authorization","Accountability"],F=["KNOW · شي تعرفه","HAVE · شي تملكه","ARE · شي فيك"],AZ=["DAC","MAC","RBAC","ABAC"];
+quiz("g1",[
+{q:"A nurse types her username «sara.nurse».",ar:"ممرضة تكتب اسم المستخدم.",o:M,a:0,w:"كتابة الاسم = ادعاء بدون إثبات = Identification"},
+{q:"She scans her fingerprint to prove it's her.",ar:"تبصم عشان تثبت إنها هي.",o:M,a:1,w:"إثبات = Authentication"},
+{q:"The system opens patient files for her, but NOT the pharmacy.",ar:"النظام يفتح لها ملفات المرضى بس مو الصيدلية.",o:M,a:2,w:"تحديد وش مسموح = Authorization"},
+{q:"A log saves: «sara.nurse opened file #221 at 3:14 AM».",ar:"سجل يحفظ مين فتح وش ومتى.",o:M,a:3,w:"التسجيل = Accountability"},
+{q:"A visitor says «I'm Dr. Khalid» at the gate.",ar:"زائر يقول «أنا الدكتور خالد».",o:M,a:0,w:"فخ! قال بس، ما أثبت = Identification"},
+{q:"Password is which factor type?",ar:"الباسورد من أي نوع؟",o:F,a:0,w:"تحفظه في راسك = KNOW"},
+{q:"A code from an authenticator app on your phone.",ar:"كود من تطبيق في جوالك.",o:F,a:1,w:"الكود يجي من الجوال، والجوال شي تملكه = HAVE"},
+{q:"Face ID.",ar:"بصمة الوجه.",o:F,a:2,w:"وجهك = ARE"},
+{q:"Password + PIN. Is this MFA?",ar:"باسورد + رقم سري. هل هذا MFA؟",o:["Yes, MFA","No, not MFA"],a:1,w:"فخ! الاثنين KNOW. نفس النوع مرتين = مو MFA",hint:"هل النوعين مختلفين؟"},
+{q:"Smart card + fingerprint. Is this MFA?",ar:"بطاقة ذكية + بصمة. هل هذا MFA؟",o:["Yes, MFA","No, not MFA"],a:0,w:"HAVE + ARE = نوعين مختلفين = MFA"},
+{q:"You share your Google Doc with a friend because you own it.",ar:"تشارك ملفك لأنك صاحبه.",o:AZ,a:0,w:"صاحب الملف يقرر = DAC"},
+{q:"Army files labeled «Top Secret». Soldiers can't change access.",ar:"ملفات جيش «سري للغاية» وما أحد يغيّر.",o:AZ,a:1,w:"تصنيفات ثابتة من جهة عليا = MAC"},
+{q:"All nurses get the same access because their job is «Nurse».",ar:"كل الممرضين نفس الصلاحية لأن وظيفتهم ممرض.",o:AZ,a:2,w:"حسب الوظيفة = RBAC، الأشهر في الشركات"},
+{q:"Doctors open records only 8 AM–5 PM, on a hospital laptop, inside the hospital.",ar:"فقط من 8 لـ 5، ومن جهاز المستشفى، وداخل المستشفى.",o:AZ,a:3,w:"وقت + جهاز + مكان = ABAC"},
+{q:"Most flexible, but most complex to manage?",ar:"الأكثر مرونة والأكثر تعقيد؟",o:AZ,a:3,w:"ABAC"}],()=>part(1,"q",2));
+(function(){const el=$("boss1");const LOG=[["07:02","Nurse Sara","Ward 3",0],["07:40","Janitor Fahad (week 1)","Hallway B",0],["08:15","Janitor Fahad (week 1)","Pharmacy",1],["09:00","Dr. Khalid","Surgery room",0],["11:30","Janitor Fahad (week 1)","ICU server room",1],["13:05","Nurse Sara","Pharmacy",0],["14:20","Janitor Fahad (week 1)","CEO office",1],["15:10","Dr. Khalid","Ward 3",0]];
+function start(){let f=0,h=3;el.innerHTML=`<div class="ghud"><span>Review the badge logs (Accountability)</span><span id="bh">❤️❤️❤️</span></div><p class="ar" style="margin:0">أنت تراجع سجلات البطاقات. اضغط على الـ 3 دخولات المشبوهة:</p><table class="log"><tr><th>Time</th><th>Who</th><th>Door</th></tr>${LOG.map((r,k)=>`<tr class="r" data-k="${k}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table><p class="fb ar"></p>`;
+const fb=el.querySelector(".fb");el.querySelectorAll("tr.r").forEach(tr=>tr.onclick=()=>{if(tr.dataset.d)return;tr.dataset.d=1;const r=LOG[tr.dataset.k];
+if(r[3]){f++;addXP(10);tr.classList.add("bad");fb.className="fb ar g";fb.textContent="✓ مشبوه! عامل نظافة وش يسوي في "+r[2]+"؟ ("+f+"/3)";if(f===3)setTimeout(q2,800)}
+else{h--;$("bh").textContent="❤️".repeat(h)+"🖤".repeat(3-h);fb.className="fb ar r";fb.textContent="✗ هذا طبيعي، هذا من شغله.";if(h<=0){fb.textContent="💀 خلصت القلوب.";const b=document.createElement("button");b.textContent="Retry · من جديد";b.onclick=start;el.appendChild(b)}}})}
+function q2(){el.innerHTML=`<div class="qbox"><div>What failed the most?</div><div class="ar">وش أكثر شي غلط في القضية؟</div></div><div class="opts"></div><p class="fb ar"></p>`;const o=el.querySelector(".opts"),fb=el.querySelector(".fb");
+[["Weak passwords · باسوردات ضعيفة",0,"لا، البطاقة شغالة. المشكلة في الصلاحيات."],["Authorization was not tied to his role (no RBAC), and nobody reviewed the logs · الصلاحية ما ارتبطت بوظيفته، وما أحد راجع السجلات",1],["He used MFA · استخدم MFA",0,"MFA ما له علاقة هنا."]].forEach(x=>{const b=document.createElement("button");b.textContent=x[0];b.onclick=()=>{if(x[1]){b.classList.add("ok");addXP(30);win()}else{b.classList.add("bad");b.disabled=true;fb.className="fb ar r";fb.textContent="✗ "+x[2]}};o.appendChild(b)})}
+function win(){el.innerHTML=`<div class="won"><div class="disp">🏆 Boss defeated! +30 XP</div><p class="ar">البطاقة أعطت صلاحيات واسعة بشكل افتراضي، وكانوا معتمدين إن أحد يتذكر يقفلها يدوياً (DAC بإهمال). الحل: <b>RBAC</b> (صلاحية حسب الوظيفة) + <b>مراجعة دورية للسجلات</b>. الإثبات القوي ما يفيد لو الصلاحيات غلط، والصلاحيات الغلط ما تنكشف بدون سجلات ومراجعة.</p></div>`;const b=document.createElement("button");b.textContent="Play again · مرة ثانية";b.onclick=start;el.querySelector(".won").appendChild(b);part(1,"boss",2)}
+start()})();
+
+/* ===== STAGE 2 ===== */
+terms("t2a",[
+["Firewall","A guard that decides which traffic can pass.","حارس يقرر أي بيانات تمر وأي بيانات تنمنع.",""],
+["Packet Filtering · L3/L4","Checks only addresses and ports. Fast and cheap, but stateless and easy to spoof.","يشيك العنوان والمنفذ بس. سريع ورخيص، بس ما يتذكر الاتصالات وسهل ينخدع.","Stateless = doesn't remember connections · ما يتذكر"],
+["Application Proxy · L7","Opens and reads the content. Deep check, but slow and heavy.","يفتح المحتوى ويقرأه. فحص عميق، بس بطيء ويستهلك موارد.","Can filter content, like blocking bad files inside web traffic."],
+["NGFW · Next-Gen","Filtering + proxy + threat intelligence, all in one. Complete, but expensive and complex.","يجمع كل شي مع معلومات عن التهديدات. شامل، بس غالي ومعقد.",""]]);
+terms("t2b",[
+["Network Segmentation","Split the network into separate zones.","تقسيم الشبكة لمناطق منفصلة. لو منطقة انخترقت، الباقي ما يتأثر تلقائياً.","Payments ≠ Guest Wi-Fi ≠ HVAC/IoT"],
+["DMZ","A buffer zone for public servers, away from the inside network.","منطقة عازلة للسيرفرات العامة، بعيدة عن الشبكة الداخلية الحساسة.","Your public website lives here."],
+["Lateral movement","A hacker moving from one machine to another inside your network.","الهاكر يتنقل من جهاز لجهاز داخل شبكتك.","Segmentation is the control that stops it."],
+["Flat network","No zones. Everything can talk to everything.","شبكة بدون تقسيم. كل شي يكلم كل شي.","This is what Target had in 2013."]]);
+const FW=["Packet Filtering","Application Proxy","NGFW"];
+quiz("g2",[
+{q:"Fast and cheap, but can't track connections.",ar:"سريع ورخيص بس ما يتابع الاتصالات.",o:FW,a:0,w:"stateless = Packet filtering"},
+{q:"Reads the content of web traffic deeply, but is slow.",ar:"يقرأ المحتوى بعمق بس بطيء.",o:FW,a:1,w:"Layer 7 = Application proxy"},
+{q:"Combines filtering, proxy and threat intelligence. Expensive.",ar:"يجمع كل شي مع threat intelligence وغالي.",o:FW,a:2,w:"NGFW"},
+{q:"Works at Layer 3/4.",ar:"يشتغل على الطبقة 3 و 4.",o:FW,a:0,w:"Packet filtering = Network layer"},
+{q:"Works at Layer 7.",ar:"يشتغل على الطبقة 7.",o:FW,a:1,w:"Application proxy = Application layer"},
+{q:"Easily spoofed.",ar:"سهل ينخدع بالتزوير.",o:FW,a:0,w:"Packet filtering يشيك العنوان بس، والعنوان ممكن يتزور"},
+{q:"Where should the company's public website server go?",ar:"وين نحط سيرفر الموقع العام؟",o:["Internal network","DMZ","Guest Wi-Fi"],a:1,w:"DMZ = منطقة عازلة للخدمات العامة"},
+{q:"Payment systems separated from guest Wi-Fi is an example of…",ar:"فصل أنظمة الدفع عن واي فاي الضيوف مثال على…",o:["Segmentation","Authentication","VPN"],a:0,w:"تقسيم الشبكة لمناطق = Segmentation"},
+{q:"What does segmentation mainly stop?",ar:"التقسيم وش يوقف بالأساس؟",o:["Phishing","Lateral movement","Weak passwords"],a:1,w:"يمنع الهاكر يتنقل بين المناطق"}],()=>part(2,"q",2));
+(function(){const el=$("boss2");const Z=[["Internet","الإنترنت"],["HVAC","التكييف"],["Office PCs","أجهزة المكتب"],["POS payments","أنظمة الدفع"]];
+function sim(){let seg=false;el.innerHTML=`<div class="ghud"><span>Attack simulation · محاكاة الهجوم</span><span id="mode"></span></div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"><button id="mf">Flat network · بدون تقسيم</button><button id="ms">Segmented + DMZ · مع تقسيم</button></div><div class="slots" id="zones"></div><button id="go">▶ Launch attack with stolen HVAC password · ابدأ الهجوم</button><p class="fb ar" id="sl"></p>`;
+let tried={};const zones=(hit,blockAt)=>{$("zones").innerHTML=Z.map((z,k)=>`<div class="slot ${k<=hit?"f":""}" style="${k===blockAt?"border-color:var(--grn);color:var(--grn)":k<=hit&&k>0?"border-color:var(--red);color:var(--red);background:rgba(255,77,109,.1)":""}">${z[0]}<br>${z[1]}${k===blockAt?"<br>🧱 BLOCKED":k<=hit&&k>0?"<br>☠️":""}</div>`).join("")};
+const setM=s=>{seg=s;$("mode").textContent=s?"Mode: Segmented":"Mode: Flat";$("mf").classList.toggle("ok",!s);$("ms").classList.toggle("ok",s);zones(0,-1);$("sl").textContent=""};
+$("mf").onclick=()=>setM(false);$("ms").onclick=()=>setM(true);setM(false);
+$("go").onclick=()=>{let k=0;const stop=seg?2:99;const tick=()=>{k++;if(k===stop){zones(k-1,k);$("sl").className="fb ar g";$("sl").textContent="🧱 الجدار الناري الداخلي منع HVAC يكلم باقي الشبكة. الهاكر محبوس في منطقة التكييف. هذا هو التقسيم!";tried.s=1;check();return}zones(k,-1);
+$("sl").className="fb ar r";$("sl").textContent=["","☠️ دخل بباسورد شركة التكييف...","☠️ الشبكة flat، فانتقل لأجهزة المكتب (lateral movement)...","☠️ وصل أنظمة الدفع وسرق 40 مليون بطاقة!"][k];if(k<3)setTimeout(tick,900);else{tried.f=1;check()}};tick()};
+function check(){if(tried.f&&tried.s&&!el.querySelector("#q2b")){addXP(20);const b=document.createElement("button");b.id="q2b";b.textContent="Final question · آخر سؤال ↓";b.style.marginTop="10px";b.onclick=q2;el.appendChild(b)}}}
+function q2(){el.innerHTML=`<div class="qbox"><div>Which access control principle was ALSO broken, beyond segmentation?</div><div class="ar">وش مبدأ التحكم بالوصول اللي انكسر بعد، غير التقسيم؟</div></div><div class="opts"></div><p class="fb ar"></p>`;const o=el.querySelector(".opts"),fb=el.querySelector(".fb");
+[["Authorization / least privilege: the vendor had access it never needed · الصلاحيات: الشركة وصلت لأشياء ما تحتاجها",1],["Code signing · توقيع البرامج",0],["Site-to-site VPN",0]].forEach(x=>{const b=document.createElement("button");b.textContent=x[0];b.onclick=()=>{if(x[1]){b.classList.add("ok");addXP(30);el.innerHTML=`<div class="won"><div class="disp">🏆 Boss defeated! +30 XP</div><p class="ar">شركة التكييف ما لها أي سبب تلمس أنظمة الدفع. لو صلاحياتها محصورة بنظام التكييف بس، ولو فيه قاعدة جدار ناري تمنع HVAC يكلم POS، كان الاختراق انحبس في مكانه.</p></div>`;const r=document.createElement("button");r.textContent="Play again · مرة ثانية";r.onclick=sim;el.querySelector(".won").appendChild(r);part(2,"boss",2)}else{b.classList.add("bad");b.disabled=true;fb.className="fb ar r";fb.textContent="✗ فكر: حساب شركة التكييف كان يقدر يوصل لوين؟"}};o.appendChild(b)})}
+sim()})();
+
+/* ===== STAGE 3 ===== */
+terms("t3a",[
+["VPN","A secret encrypted tunnel through the internet.","نفق سري مشفّر عبر الإنترنت. يحمي السرية (C) والسلامة (I) للبيانات وهي تتنقل.","In transit = while moving · وهي تتنقل"],
+["Site-to-site VPN","Connects two whole networks.","يربط شبكتين كاملتين.","Branch office ↔ headquarters · فرع ↔ المقر"],
+["Remote-access VPN","Connects one person's device to the company network.","يربط جهاز شخص واحد بشبكة الشركة.","Working from home · الشغل من البيت"],
+["Symmetric encryption","One shared key. Fast.","مفتاح واحد مشترك. سريع، فيُستخدم لتشفير البيانات نفسها داخل النفق.",""],
+["Asymmetric encryption","Public + private key. Slow.","مفتاح عام ومفتاح خاص. بطيء، فيُستخدم بس في البداية عشان الثقة وتبادل مفتاح الجلسة.",""],
+["Hybrid","Asymmetric to agree on a key, then symmetric for the data.","الاثنين مع بعض: asymmetric في البداية، وبعدها symmetric للبيانات.","The exact pattern from Week 4."]]);
+terms("t3b",[
+["PKI","The system of certificates that proves who is who.","نظام الشهادات الرقمية اللي يثبت مين هو مين.",""],
+["Certificate & CA","Certificate = a digital ID card. CA = the trusted office that signs it.","الشهادة = بطاقة هوية رقمية. الـ CA = الجهة الموثوقة اللي توقّعها.",""],
+["Certificate-based VPN auth","The device shows a certificate instead of a shared password.","الجهاز يقدّم شهادة بدل الباسورد المشترك. أصعب تنسرق أو تنخدع بالتصيد.",""],
+["802.1X","No valid certificate, no network at all.","ما تدخل الشبكة أصلاً بدون شهادة صالحة. هذي سلسلة الثقة على مستوى الشركة كاملة.",""],
+["Code signing","The publisher signs software with a private key; your OS checks it before installing.","الشركة توقّع البرنامج بمفتاحها الخاص، ونظامك يتأكد من التوقيع قبل التثبيت.","Prevents tampering like SolarWinds (Week 1)."]]);
+order("g3o",[["Device shows its certificate","أول شي: الجهاز يقدّم هويته (الشهادة)"],["Server checks the CA signature","بعدها: السيرفر يتأكد إن الشهادة موقّعة من جهة موثوقة"],["Asymmetric crypto agrees on a session key","بعد الثقة: يتفقون على مفتاح جلسة بالتشفير اللاتماثلي"],["Symmetric key encrypts all the traffic","آخر شي: كل البيانات تتشفر بالمفتاح المتماثل السريع"]],"رتّب خطوات بناء نفق الـ VPN من 1 إلى 4:",()=>part(3,"o",2));
+quiz("g3",[
+{q:"A branch office connects to headquarters.",ar:"فرع يتصل بالمقر الرئيسي.",o:["Site-to-site VPN","Remote-access VPN"],a:0,w:"شبكة كاملة مع شبكة = Site-to-site"},
+{q:"An employee connects from home.",ar:"موظف يتصل من البيت.",o:["Site-to-site VPN","Remote-access VPN"],a:1,w:"جهاز شخص واحد = Remote-access"},
+{q:"Which encryption protects the actual data inside the tunnel?",ar:"أي تشفير يحمي البيانات نفسها داخل النفق؟",o:["Symmetric","Asymmetric"],a:0,w:"Symmetric لأنه سريع"},
+{q:"Which is used to set up trust and agree on the session key?",ar:"أي واحد يستخدم لبناء الثقة والاتفاق على المفتاح؟",o:["Symmetric","Asymmetric + certificates"],a:1,w:"Asymmetric + PKI في البداية بس"},
+{q:"A VPN protects which CIA pillars in transit?",ar:"الـ VPN يحمي أي ركائز من CIA؟",o:["Confidentiality & Integrity","Availability only","All three equally"],a:0,w:"السلايد يقول confidentiality and integrity"},
+{q:"Devices must show a valid certificate before joining the network at all.",ar:"لازم شهادة صالحة قبل ما الجهاز يدخل الشبكة أصلاً.",o:["802.1X","Code signing","DMZ"],a:0,w:"802.1X"},
+{q:"Your OS checks a signature chain before trusting an installer.",ar:"نظامك يشيك التوقيع قبل ما يثق بملف التثبيت.",o:["802.1X","Code signing","NGFW"],a:1,w:"Code signing"},
+{q:"Why is a certificate better than a shared VPN password?",ar:"ليش الشهادة أفضل من باسورد مشترك؟",o:["Harder to steal or phish","It's faster","It needs no CA"],a:0,w:"أصعب تنسرق أو تنخدع بالتصيد"},
+{q:"Code signing helps prevent attacks like…",ar:"توقيع البرامج يمنع هجمات مثل…",o:["SolarWinds","Target 2013","Log4Shell"],a:0,w:"SolarWinds = عبث بتحديثات برنامج"}],()=>part(3,"q",2));
+
+/* ===== STAGE 4 ===== */
+terms("t4a",[
+["SOC","Security Operations Center: the team that watches and responds.","مركز العمليات الأمنية: الفريق اللي يراقب ويرد على الهجمات.",""],
+["SIEM","Collects logs from everything in one place and connects the dots.","يجمع السجلات من كل مكان (جدار ناري، سيرفرات، بطاقات دخول) ويربطها ببعض.","SIEM DETECTS · يكتشف"],
+["Correlation","Linking events from many sources to see a pattern.","ربط أحداث من مصادر كثيرة عشان يبان نمط.","1 failed login = nothing. 500 from one IP on 10 accounts = brute force."],
+["EDR","An agent on each laptop/server that watches behavior live.","برنامج على كل جهاز يراقب التصرفات لحظة بلحظة، ويقدر يعزل الجهاز.","EDR ACTS · ينفّذ"],
+["Signature vs Behavior","Signature = matches known malware. Behavior = catches weird actions.","التوقيع يمسك البرامج المعروفة بس. السلوك يمسك أي تصرف غريب حتى لو البرنامج جديد.","A normal process suddenly encrypting hundreds of files = ransomware."],
+["SOAR","Runs automatic playbooks to respond in seconds.","يشغّل خطوات رد جاهزة تلقائياً، فينزّل وقت الرد من ساعات لثواني.","SOAR DECIDES · يقرر"],
+["Playbook","Pre-written steps for a known incident.","خطوات مكتوبة مسبقاً لحادثة معروفة.",""],
+["Isolate endpoint","Cut the infected device off the network.","فصل الجهاز المصاب عن الشبكة.",""]]);
+order("g4o",[["SIEM DETECTS","أول شي: نكتشف ونربط التنبيهات من كل المصادر"],["SOAR DECIDES","بعد الاكتشاف: نشغّل خطة الرد الجاهزة"],["EDR ACTS","آخر شي: ننفّذ على الجهاز (عزل، إيقاف العملية)"]],"رتّب سلسلة الرد في الـ SOC:",()=>part(4,"o",3));
+const T=["SIEM","EDR","SOAR"];
+quiz("g4",[
+{q:"🚨 500 failed logins from one IP across 10 accounts.",ar:"500 محاولة دخول فاشلة من نفس IP على 10 حسابات.",o:T,a:0,w:"ربط أحداث كثيرة = correlation = SIEM"},
+{q:"🚨 A normal-looking process starts encrypting hundreds of files on a laptop.",ar:"برنامج شكله عادي بدأ يشفّر مئات الملفات على لابتوب.",o:T,a:1,w:"مراقبة السلوك على الجهاز = EDR"},
+{q:"⚙️ Run the ransomware playbook automatically in seconds.",ar:"تشغيل خطة رد الفدية تلقائياً في ثواني.",o:T,a:2,w:"Playbook تلقائي = SOAR"},
+{q:"📥 Collect firewall, server and badge logs in one place.",ar:"جمع سجلات الجدار الناري والسيرفرات والبطاقات في مكان واحد.",o:T,a:0,w:"تجميع السجلات = SIEM"},
+{q:"🔌 Cut the infected laptop off the network.",ar:"فصل اللابتوب المصاب عن الشبكة.",o:T,a:1,w:"EDR يقدر يعزل الجهاز"},
+{q:"🧑‍💻 Free human analysts from repetitive known incidents.",ar:"يريّح المحللين من الحوادث المعروفة المتكررة.",o:T,a:2,w:"SOAR، عشان البشر يركزون على التهديدات الجديدة"},
+{q:"🦠 Catches new malware that signature-based antivirus misses.",ar:"يمسك برنامج خبيث جديد ما يعرفه الـ antivirus.",o:T,a:1,w:"Behavioral detection = EDR"}],()=>part(4,"q",3));
+quiz("boss4",[
+{q:"🛑 Access control: what should have limited the HVAC vendor's credentials?",ar:"التحكم بالوصول: وش كان لازم يحدّ من حساب شركة التكييف؟",o:["Least privilege (only HVAC systems) + MFA","A faster firewall","More antivirus"],a:0,w:"صلاحية على نظام التكييف بس + MFA عشان الباسورد المسروق ما يكفي"},
+{q:"🧱 Segmentation: what would an internal firewall rule have blocked?",ar:"التقسيم: وش كانت قاعدة الجدار الناري بتمنع؟",o:["Any traffic from the HVAC zone to the POS zone","Customers visiting the website","Email"],a:0,w:"منطقة التكييف ما تكلم منطقة الدفع أبداً"},
+{q:"🔎 SIEM/EDR: which pattern should have raised an alert?",ar:"SIEM و EDR: وش النمط اللي المفروض يطلّع تنبيه؟",o:["An HVAC vendor account touching payment systems + unknown programs on POS machines","One employee logging in at 9 AM","A normal website visit"],a:0,w:"حساب تكييف يلمس أنظمة الدفع = شذوذ واضح، وبرنامج غريب على أجهزة الدفع = EDR"},
+{q:"⚙️ After SIEM detects it, what does SOAR do?",ar:"بعد ما SIEM يكتشف، وش يسوي SOAR؟",o:["Runs a playbook: disable the vendor account and trigger isolation","Writes a new firewall from scratch","Nothing, it only stores logs"],a:0,w:"SOAR يقرر ويشغّل الـ playbook، و EDR ينفّذ العزل"}],()=>{addXP(30);part(4,"boss",3)});
+
+/* ===== SPEED RUN ===== */
+(function(){const el=$("speed");const N=["Packet Filtering","Application Proxy","NGFW"],AR=["📮 ساعي البريد","🛃 الجمارك","🛫 أمن المطار"];
+const FACTS=[["Layer 3/4","الطبقة 3 و 4",0],["Network layer","طبقة الشبكة",0],["Fast and cheap","سريع ورخيص",0],["Stateless","ما يتذكر الاتصالات",0],["Easily spoofed","سهل ينخدع بالتزوير",0],["Can't track connections","ما يتابع الاتصالات",0],["Checks only address and port","يشيك العنوان والمنفذ بس",0],
+["Layer 7","الطبقة 7",1],["Application layer","طبقة التطبيقات",1],["Deep inspection","فحص عميق",1],["Content filtering","فلترة المحتوى",1],["Slow","بطيء",1],["Resource-heavy","يستهلك موارد كثيرة",1],["Opens and reads the content","يفتح المحتوى ويقرأه",1],
+["Multiple layers","طبقات متعددة",2],["Threat intelligence","معلومات عن التهديدات",2],["Combines filtering + proxy","يجمع الفلترة والبروكسي",2],["Comprehensive","شامل",2],["Expensive","غالي",2],["Complex","معقد",2],["Next-generation","الجيل الجديد",2]];
+let best=0;try{best=+localStorage.getItem("w8speed")||0}catch(e){}
+let t,left,score,streak,miss,cur,last=-1,lock;
+function intro(){el.innerHTML=`<div class="won"><div class="big">⏱️ 60 seconds · 60 ثانية</div><p class="ar" style="text-align:center">تطلع لك صفة، وأنت تضغط الجدار الصح بأسرع ما يمكن. كل 3 صح ورا بعض = <b>كومبو ×2</b>. الغلط ينقّص <b>3 ثواني</b>. على الكمبيوتر تقدر تضغط <b>1 · 2 · 3</b>.</p><p class="disp" style="color:var(--amb)">Best: ${best}</p></div>`;const b=document.createElement("button");b.textContent="▶ Start · ابدأ";b.style.fontSize="18px";b.onclick=go;el.querySelector(".won").appendChild(b)}
+function pick(){let k;do{k=Math.floor(Math.random()*FACTS.length)}while(k===last);last=k;cur=FACTS[k];lock=false;
+el.querySelector(".fact").innerHTML=`<div>${cur[0]}</div><div class="ar">${cur[1]}</div>`;el.querySelector(".fact").className="fact"}
+function hud(){el.querySelector(".s").textContent=score;el.querySelector(".k").textContent=streak>=3?"🔥 ×2 combo":"streak "+streak;el.querySelector(".l").textContent=Math.max(0,Math.ceil(left))+"s";el.querySelector(".tbar span").style.width=Math.max(0,left/60*100)+"%"}
+function ans(j){if(lock||!cur)return;lock=true;const f=el.querySelector(".fact");
+if(j===cur[2]){streak++;const g=streak>=3?2:1;score+=g;f.classList.add("flashg");setTimeout(pick,180)}
+else{streak=0;left-=3;miss.push(cur);f.classList.add("flashr");f.innerHTML=`<div>${cur[0]}</div><div class="ar">✗ الصح: ${N[cur[2]]} ${AR[cur[2]]}</div>`;setTimeout(pick,900)}hud()}
+function go(){left=60;score=0;streak=0;miss=[];
+el.innerHTML=`<div class="ghud"><span class="big">⭐ <span class="s">0</span></span><span class="k">streak 0</span><span class="big l">60s</span></div><div class="tbar"><span></span></div><div class="fact"></div><div class="fbtns">${N.map((n,i)=>`<button data-j="${i}">${i+1} · ${n}<small>${AR[i]}</small></button>`).join("")}</div>`;
+el.querySelectorAll(".fbtns button").forEach(b=>b.onclick=()=>ans(+b.dataset.j));pick();hud();
+clearInterval(t);t=setInterval(()=>{left-=0.1;hud();if(left<=0)end()},100)}
+function end(){clearInterval(t);cur=null;const nb=score>best;if(nb){best=score;try{localStorage.setItem("w8speed",best)}catch(e){}}addXP(score);
+const seen={};const ms=miss.filter(m=>seen[m[0]]?0:(seen[m[0]]=1));
+el.innerHTML=`<div class="won"><div class="disp">${nb?"🏆 New best!":"⏱️ Time!"} ${score} pts · +${score} XP</div><p class="disp" style="color:var(--amb)">Best: ${best}</p>${ms.length?`<p class="ar" style="text-align:center">راجع اللي غلطت فيها:</p><table class="log" style="max-width:560px;margin:0 auto 12px">${ms.map(m=>`<tr><td>${m[0]} · ${m[1]}</td><td>${N[m[2]]}</td></tr>`).join("")}</table>`:`<p class="ar" style="text-align:center">ولا غلطة! 🔥</p>`}</div>`;
+const b=document.createElement("button");b.textContent="▶ Again · مرة ثانية";b.onclick=go;el.querySelector(".won").appendChild(b)}
+document.addEventListener("keydown",e=>{if(cur&&["1","2","3"].includes(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))ans(+e.key-1)});
+intro()})();
+
+/* ===== STAGE 5 (Week 6) ===== */
+terms("t5a",[
+["Risk","The chance you lose something.","احتمال إنك تخسر.","Risk = Likelihood × Impact · الاحتمال × التأثير"],
+["Identification → Assessment → Control","List it → rank it → decide what to do.","تكتب القائمة ← ترتبها (وش الأخطر؟) ← تقرر وش تسوي.",""],
+["Avoid · Mitigate · Transfer · Accept","Stay away · make it smaller · let someone else pay · leave it.","تجنّب · تخفيف · نقل (تأمين) · قبول (علاجه أغلى منه).","Transfer does NOT remove the risk."],
+["Qualitative vs Quantitative","Words (Low/Med/High) vs money ($).","وصفي: سريع بس رأي شخصي (subjective). رقمي: أبطأ بس يقنع الإدارة.","Risk matrix = qualitative tool"],
+["Risk matrix","A grid: likelihood × impact.","جدول تحط فيه كل خطر حسب احتماله وتأثيره. فوق يمين = أعلى أولوية.","Unpatched internet server + payment data = top-right"]]);
+terms("t5b",[
+["AV · Asset Value","What it's worth.","كم يسوى الأصل.",""],
+["EF · Exposure Factor","% lost in one hit.","كم نسبة تضيع في الحادثة الوحدة. 40% = 0.4",""],
+["SLE = AV × EF","Loss from ONE event.","خسارة المرة الوحدة.","$100,000 × 0.4 = $40,000"],
+["ARO = times ÷ years","Times per year.","كم مرة في السنة. البسط = المرات، المقام = السنوات.","Once every 4 years = 1 ÷ 4 = 0.25"],
+["ALE = SLE × ARO","Loss per YEAR.","خسارة السنة. هذا الرقم اللي تقارنه بتكلفة الحماية.","$40,000 × 0.25 = $10,000"],
+["Is the control worth it?","Saving = ALE before − ALE after. Net = Saving − Cost.","لو التوفير أكبر من التكلفة = تستاهل. لو أقل = لا، والأفضل Accept.","DDoS: 125,000 − 62,500 = 62,500 > 40,000 ✓"]]);
+terms("t5c",[
+["NIST RMF","Categorize → Select → Implement → Assess → Authorize → Monitor.","6 خطوات: صنّف ← اختر ← ركّب ← اختبر ← المدير يوافق ← راقب. دورة مستمرة.","Can Smart Interns Always Avoid Mistakes"],
+["Residual risk","Risk that is left after controls.","الخطر اللي يبقى بعد الحماية. الـ Authorize = مسؤول يقبله.",""],
+["Vulnerability Assessment","Find the weak spots. Breadth, automated.","يدوّر على الثغرات في كل شي. وش ممكن يكون غلط.",""],
+["Penetration Testing","Try to break in. Depth, like a real attacker.","يحاول يخترق فعلاً. هل هو فعلاً ينخترق.",""],
+["CVSS","A 0–10 score for how bad a bug is.","رقم من 0 لـ 10. Low 0.1–3.9 · Medium 4.0–6.9 · High 7.0–8.9 · Critical 9.0–10","Log4Shell = 10.0: hackers take over your server."]]);
+const ST5=["Avoid","Mitigate","Transfer","Accept"];
+quiz("g5",[
+{q:"Making a list of all possible threats.",ar:"كتابة قائمة بكل التهديدات الممكنة.",o:["Identification","Assessment","Control"],a:0,w:"قائمة بس = Identification"},
+{q:"Ranking risks: which one do we fix first?",ar:"ترتيب المخاطر: أي واحد نعالج أول؟",o:["Identification","Assessment","Control"],a:1,w:"الترتيب والقياس = Assessment"},
+{q:"Buying cyber insurance.",ar:"شراء تأمين سيبراني.",o:ST5,a:2,w:"طرف ثاني يدفع = Transfer"},
+{q:"Shutting down an unused old FTP service with bugs.",ar:"قفل خدمة FTP قديمة ما أحد يستخدمها.",o:ST5,a:0,w:"ألغيت النشاط = Avoid"},
+{q:"Installing a firewall and patching.",ar:"تركيب جدار ناري وتحديث.",o:ST5,a:1,w:"قللت الخطر = Mitigate"},
+{q:"Fix costs $50k, max loss is $500.",ar:"العلاج أغلى بكثير من الخسارة.",o:ST5,a:3,w:"مو مستاهل = Accept"},
+{q:"«Medium likelihood, High impact» is…",ar:"«احتمال متوسط، تأثير عالي» هذا…",o:["Qualitative","Quantitative"],a:0,w:"كلمات = Qualitative"},
+{q:"Huge impact, almost zero likelihood. The risk is…",ar:"ضرر ضخم واحتمال شبه صفر. الخطر…",o:["High","Low"],a:1,w:"أي رقم × صفر تقريباً = صغير"},
+{q:"Scans everything and reports known weaknesses.",ar:"يفحص كل شي ويطلع تقرير بالثغرات.",o:["Vulnerability Assessment","Penetration Testing"],a:0,w:"Breadth = VA"},
+{q:"Proves a bug is actually exploitable.",ar:"يثبت إن الثغرة فعلاً تنخترق.",o:["Vulnerability Assessment","Penetration Testing"],a:1,w:"Depth = PT"},
+{q:"CVSS 7.0 is…",ar:"CVSS 7.0 درجتها…",o:["Medium","High","Critical"],a:1,w:"High يبدأ من 7.0"},
+{q:"CVSS 3.9 is…",ar:"CVSS 3.9 درجتها…",o:["Low","Medium"],a:0,w:"Medium يبدأ من 4.0"},
+{q:"In NIST RMF, a manager accepts the residual risk in…",ar:"في NIST RMF، المسؤول يقبل الخطر المتبقي في…",o:["Assess","Authorize","Monitor"],a:1,w:"Authorize. فخ: مو Assess"}],()=>part(5,"q",4));
+function calc(id,rounds,onDone){const el=$(id);let i=0,score=0;
+function card(){const r=rounds[i];el.innerHTML=`<div class="ghud"><span>Problem ${i+1} / ${rounds.length}</span><span>+${score} XP</span></div><div class="gbar"><span style="width:${i/rounds.length*100}%"></span></div><div class="qbox"><div>${r.q}</div><div class="ar">${r.ar}</div></div><div class="crow"><input class="ans" inputmode="decimal" placeholder="Answer" aria-label="Answer"><button class="ck">Check · تحقق</button><button class="hn">Hint · تلميح</button></div><p class="fb ar"></p>`;
+const inp=el.querySelector("input"),fb=el.querySelector(".fb");inp.focus();inp.oninput=()=>{fb.textContent=""};
+el.querySelector(".hn").onclick=()=>{fb.className="fb ar";fb.textContent="تلميح: "+r.h};
+const ck=()=>{const v=inp.value.replace(/[$,\s]/g,"");if(v===""||isNaN(+v)){fb.className="fb ar r";fb.textContent="اكتب رقم أول (بدون %)";return}
+if(Math.abs(+v-r.a)<(r.tol||1e-6)){inp.disabled=true;score+=10;addXP(10);fb.className="fb ar g";fb.textContent="✓ +10 XP · "+r.h+" = "+r.a.toLocaleString("en-US");el.querySelector(".ck").remove();el.querySelector(".hn").remove();const n=document.createElement("button");n.textContent=i<rounds.length-1?"Next · التالي":"Finish · خلصت";n.style.marginTop="10px";n.onclick=()=>{i++;i<rounds.length?card():end()};el.appendChild(n)}
+else{let w="✗ غلط. ";if(r.a>0&&r.a<1&&Math.abs(+v-1/r.a)<1e-6)w+="قلبت البسط والمقام! ";else if(r.a<0&&Math.abs(+v+r.a)<1e-6)w+="الرقم صح بس لازم يكون سالب. ";fb.className="fb ar r";fb.textContent=w+"اضغط تلميح لو تبغى."}};
+el.querySelector(".ck").onclick=ck;inp.onkeydown=e=>{if(e.key==="Enter")ck()}}
+function end(){el.innerHTML=`<div class="won"><div class="disp">✓ Calculator cleared! +${score} XP</div></div>`;const b=document.createElement("button");b.textContent="Again · مرة ثانية";b.onclick=()=>{i=0;score=0;card()};el.querySelector(".won").appendChild(b);onDone&&onDone()}
+card()}
+calc("g5c",[
+{q:"AV = $20,000, EF = 50%. SLE = ?",ar:"قيمة الأصل 20,000 ويضيع 50%. كم SLE؟",a:10000,h:"SLE = AV × EF = 20,000 × 0.5"},
+{q:"It happens once every 4 years. ARO = ?",ar:"يصير مرة كل 4 سنوات. كم ARO؟",a:0.25,h:"ARO = 1 ÷ 4"},
+{q:"SLE = $10,000, ARO = 0.25. ALE = ?",ar:"خسارة المرة 10,000 و ARO = 0.25. كم ALE؟",a:2500,h:"ALE = SLE × ARO = 10,000 × 0.25"},
+{q:"Happens twice a year. ARO = ?",ar:"يصير مرتين في السنة. كم ARO؟",a:2,h:"ARO = 2 ÷ 1"},
+{q:"3 times in 10 years. ARO = ?",ar:"3 مرات في 10 سنوات. كم ARO؟",a:0.3,h:"ARO = 3 ÷ 10"},
+{q:"ALE = $6,000, ARO = 0.5. SLE = ?",ar:"مسألة عكسية: ALE = 6,000 و ARO = 0.5. كم SLE؟",a:12000,h:"SLE = ALE ÷ ARO = 6,000 ÷ 0.5"},
+{q:"Quiz style: AV = $15,000, EF = 1.0, once every 5 years. ALE = ?",ar:"نفس الكويز: AV = 15,000، EF = 1.0، مرة كل 5 سنوات. كم ALE؟",a:3000,h:"SLE = 15,000 × 1.0 = 15,000، و ARO = 0.2، و ALE = 15,000 × 0.2"},
+{q:"DDoS: ALE before $125,000, after $62,500, control costs $40,000/year. Net = ?",ar:"الجدار الناري: قبل 125,000، بعد 62,500، والتكلفة 40,000. كم الصافي؟",a:22500,h:"Net = (125,000 − 62,500) − 40,000"},
+{q:"Backup: ALE before $300, after $0, costs $1,000/year. Net = ?",ar:"نسخ احتياطي: قبل 300، بعد 0، والتكلفة 1,000. كم الصافي؟",a:-700,h:"Net = (300 − 0) − 1,000 = سالب، يعني ما تستاهل → Accept"}],()=>part(5,"c",4));
+order("g5o",[["Categorize","أول شي: قد إيش النظام مهم؟"],["Select","بعدها: اختار الحماية المناسبة"],["Implement","ركّب الحماية"],["Assess","اختبر: هل هي شغالة؟"],["Authorize","المدير يوافق ويقبل الخطر المتبقي"],["Monitor","راقب باستمرار، وترجع الدورة"]],"رتّب خطوات NIST RMF من 1 إلى 6:",()=>part(5,"o",4));
+quiz("boss5",[
+{q:"A vendor reports CVSS 6.5. What severity is that?",ar:"ثغرة جديدة درجتها 6.5. وش درجتها؟",o:["Low","Medium","High"],a:1,w:"4.0–6.9 = Medium"},
+{q:"Does «Medium» mean you can always wait to patch?",ar:"هل «Medium» يعني تقدر تنتظر دايماً؟",o:["Yes, the score decides","No, it depends on YOUR environment"],a:1,w:"CVSS يقيس الثغرة، مو بيئتك"},
+{q:"The bug is on a payment server open to the internet. Patch…",ar:"الثغرة على سيرفر دفع مفتوح للإنترنت. نصلّح…",o:["Now · الحين","Later · بعدين"],a:0,w:"احتمال عالي + تأثير عالي = فوق يمين في المصفوفة"},
+{q:"Same bug on an isolated test laptop with no real data. Patch…",ar:"نفس الثغرة على لابتوب تجارب معزول بدون بيانات. نصلّح…",o:["Now · الحين","Can wait · ينتظر"],a:1,w:"احتمال منخفض + تأثير منخفض = تحت يسار"},
+{q:"What tool helps you decide, using your own context?",ar:"وش الأداة اللي تساعدك تقرر حسب بيئتك؟",o:["Risk matrix","Code signing","802.1X"],a:0,w:"حط الاحتمال والتأثير الخاص فيك في Risk Matrix"}],()=>{addXP(30);part(5,"boss",4)});
+/* ===== WEEK 12 ===== */
+terms("t6a",[
+["Event","Something that happens and gets logged. Not always bad.","أي شي يصير وينسجل. مو لازم يكون مشكلة.","300 failed VPN logins, none worked."],
+["Incident","Something that actually or almost harms C, I or A, or breaks security policy (NIST).","شي فعلاً، أو على وشك، يضر السرية أو السلامة أو التوفر، أو يخالف السياسة.","Files renamed *.najd-locked = ransomware."],
+["Severity P1–P4","How bad it is decides who wakes up.","درجة الخطورة تحدد مين يصحى ومتى يبدأ الرد.","P1 Critical · P2 High · P3 Medium · P4 Low"],
+["CSIRT roles","IC decides · TL investigates · CL writes updates · SC logs everything.","قائد الحادثة يقرر · الفني يحقق · مسؤول الاتصالات يكتب التحديثات · الكاتب يسجّل الوقت والقرار.",""],
+["Out-of-band","Talk on a separate channel, like a phone bridge.","تواصلوا بقناة منفصلة (اتصال هاتفي)، لأن الهاكر ممكن يقرأ الإيميل والشات.",""],
+["Dwell time","How long the attacker was inside before you noticed.","المدة اللي قضاها الهاكر داخل قبل ما تكتشفه.","Norsk Hydro: about 3 months."]]);
+terms("t6b",[
+["NIST 800-61 Rev. 2 (2012)","4 phases: Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-Incident Activity.","4 مراحل: استعداد ← اكتشاف وتحليل ← احتواء وإزالة واسترجاع (مرحلة وحدة) ← ما بعد الحادثة.",""],
+["NIST 800-61 Rev. 3 (2025)","Uses CSF 2.0 words: Govern, Identify, Protect, Detect, Respond, Recover.","نفس الشغل بس بكلمات CSF 2.0. الاسترجاع صار ياخذ أسابيع أو شهور، والاستعداد والتحسين شغالين طول الوقت.",""],
+["SANS PICERL","Preparation · Identification · Containment · Eradication · Recovery · Lessons learned.","6 خطوات. احفظها: «Please I Can't Eat Raw Lemons».",""]]);
+terms("t6c",[
+["Order of volatility","Collect what disappears fastest first.","اجمع اللي يختفي أسرع أول: الذاكرة (RAM) قبل الهارديسك.","RFC 3227"],
+["Chain of custody","A record of who had the evidence, when, and its hash at every hand-over.","سجل يثبت مين مسك الدليل ومتى، مع هاش SHA-256 في كل تسليم.",""],
+["Practical rule","Isolate the network, keep power ON, capture memory, then image and hash.","اعزل الجهاز والكهربا شغالة، خذ الذاكرة، بعدها انسخ الهارديسك واحسب الهاش.","WinPmem (memory) · FTK Imager (disk)"],
+["Containment","Stop the spread. Weigh evidence loss, business cost, reversibility.","وقف الانتشار. وازن بين: ضياع الأدلة، وتكلفة الشغل، وإمكانية التراجع.","Usual first move: EDR isolation, power on."],
+["Eradication","Remove the attacker fully before you restore.","شيل الهاكر كامل قبل ما ترجّع الأنظمة.","Find footholds → reset trust → rebuild → close the door"],
+["Priorities","Stop the spread → protect backups and evidence → investigate.","وقف الانتشار ← احمِ النسخ الاحتياطية والأدلة ← بعدين حقق.",""]]);
+terms("t6d",[
+["Notification clocks","T+1h exec, legal, insurer · T+4h CEO, heads, vendors · T+24h customers, regulators · T+72h SDAIA.","ساعة: الإدارة والمحامي والتأمين · 4 ساعات: الرئيس والأقسام · 24 ساعة: العملاء والجهات · 72 ساعة: سدايا.",""],
+["PDPL · SDAIA · 72h","Saudi data law: breach notice within 72 hours if harm is likely.","نظام حماية البيانات: بلّغ سدايا خلال 72 ساعة من لحظة العلم لو فيه ضرر محتمل.",""],
+["Every update says 3 things","What we know · what we are doing · when we will update.","وش نعرف · وش نسوي · متى التحديث الجاي. لا تخمّن السبب، ولا تعد إن ما فيه بيانات ضاعت.",""],
+["SITREP","S Situation · I Impact · A Actions · D Decisions · N Next update.","تقرير الوضع للرئيس: 120 كلمة بالكثير، حقائق ومجهولات، بدون مصطلحات. «Unknown» مقبول، والتخمين لا.",""]]);
+const EI=["E · Event","I · Incident","? · Need more info"];
+quiz("g6e",[
+{q:"300 failed VPN logins from one address in 10 minutes; none succeeded.",ar:"300 محاولة دخول فاشلة، ولا وحدة نجحت.",o:EI,a:0,w:"ما صار ضرر. Event"},
+{q:"An employee reports a phishing email and did not click anything.",ar:"موظف بلّغ عن إيميل تصيد وما ضغط شي.",o:EI,a:0,w:"ما صار ضرر. Event"},
+{q:"EDR quarantines known malware on a laptop before it runs.",ar:"EDR عزل برنامج خبيث قبل ما يشتغل.",o:EI,a:0,w:"انمنع قبل ما يسوي شي. Event"},
+{q:"An employee types their password into a fake Microsoft login page.",ar:"موظف كتب باسورده في صفحة مايكروسوفت مزيفة.",o:EI,a:1,w:"الباسورد انسرق = السرية في خطر. Incident"},
+{q:"Files on the Finance share renamed *.najd-locked at 02:13.",ar:"ملفات المالية تغيرت أسماؤها لـ najd-locked.",o:EI,a:1,w:"تشفير فعلي = Incident (ransomware)"},
+{q:"A vendor emails: «we were breached; your data may be affected».",ar:"مورد يقول: انخترقنا، وبياناتكم ممكن تتأثر.",o:EI,a:2,w:"«may» = ما نعرف للحين. نحتاج معلومات أكثر"}],()=>part(6,"e",5));
+const PS=["P1 Critical","P2 High","P3 Medium","P4 Low"];
+quiz("g6s",[
+{q:"Ransomware on production servers.",ar:"فدية على سيرفرات التشغيل.",o:PS,a:0,w:"أنظمة حساسة واقفة = P1. قائد الحادثة خلال 15 دقيقة"},
+{q:"A Domain Admin account used from an unknown address.",ar:"حساب مدير النطاق يُستخدم من عنوان مجهول.",o:PS,a:1,w:"صلاحيات عالية بدون ضرر حرج للحين = P2. خلال ساعة"},
+{q:"Password typed into a phishing page, then reset.",ar:"باسورد انكتب في صفحة تصيد، وبعدين تغيّر.",o:PS,a:2,w:"مستخدم واحد وانحل = P3. نفس يوم العمل"},
+{q:"A blocked port scan from the internet.",ar:"فحص منافذ من الإنترنت وانمنع.",o:PS,a:3,w:"هجوم انمنع = P4. خلال 3 أيام عمل"},
+{q:"Customer database confirmed stolen.",ar:"قاعدة بيانات العملاء انسرقت فعلاً.",o:PS,a:0,w:"بيانات حساسة انسرقت = P1"},
+{q:"One laptop infected and already isolated.",ar:"لابتوب واحد مصاب وانعزل.",o:PS,a:2,w:"جهاز واحد ومحتوى = P3"},
+{q:"Which error is the costly one?",ar:"أي غلط هو المكلف؟",o:["Under-classifying · تقليل الخطورة","Over-classifying · تكبير الخطورة"],a:0,w:"السلايد: Under-classifying is the costly error"}],()=>part(6,"s",5));
+order("g6po",[["Preparation","أول شي: الاستعداد قبل أي هجوم"],["Identification","بعدها: نكتشف إن فيه حادثة"],["Containment","نوقف الانتشار"],["Eradication","نشيل الهاكر"],["Recovery","نرجّع الأنظمة"],["Lessons learned","آخر شي: وش تعلمنا؟"]],"رتّب SANS PICERL (Please I Can't Eat Raw Lemons):",()=>part(6,"po",5));
+quiz("g6f",[
+{q:"How many phases in NIST 800-61 Rev. 2?",ar:"كم مرحلة في NIST Rev 2؟",o:["4","6","5"],a:0,w:"4 مراحل. الاحتواء والإزالة والاسترجاع في مرحلة وحدة"},
+{q:"«Containment, Eradication & Recovery» is ONE phase in…",ar:"الاحتواء والإزالة والاسترجاع مرحلة وحدة في…",o:["NIST Rev. 2","SANS PICERL"],a:0,w:"في SANS كل وحدة خطوة لحالها"},
+{q:"Which version uses CSF 2.0 words (Govern, Detect, Respond, Recover)?",ar:"أي نسخة تستخدم كلمات CSF 2.0؟",o:["NIST Rev. 3 (2025)","NIST Rev. 2 (2012)","SANS"],a:0,w:"Rev. 3 سنة 2025"},
+{q:"Why did Rev. 3 stop drawing recovery as one small step?",ar:"ليش Rev. 3 غيّر رسم الاسترجاع؟",o:["Recovery now often takes weeks or months","Recovery is no longer needed"],a:0,w:"الاسترجاع صار ياخذ وقت طويل"},
+{q:"«Spot and scope» the incident is called in SANS…",ar:"اكتشاف الحادثة في SANS اسمه…",o:["Identification","Detection & Analysis"],a:0,w:"SANS = Identification. و NIST = Detection & Analysis"}],()=>part(6,"f",5));
+order("g6co",[["VPN login as h.rashid (no MFA)","أول شي: الهاكر دخل من الـ VPN"],["Admin logon on DC01 (Domain Admins)","بعد الدخول: استخدم صلاحيات مدير النطاق"],["PsExec service installed on FS02","بعدها: ثبّت أداة تشغيل عن بعد"],["Shadow copies deleted (vssadmin)","قبل التشفير: مسح النسخ الاحتياطية المحلية"],["Security log cleared (wevtutil)","مسح آثاره من السجل"],["1,400 files encrypted on FS01","آخر شي: التشفير"]],"رتّب خطوات الهاكر من 01:41 إلى 02:13:",()=>part(6,"co",5));
+const AT=["T1078 Valid Accounts","T1021.002 SMB / Admin Shares","T1569.002 Service Execution","T1490 Inhibit System Recovery","T1070.001 Clear Windows Event Logs","T1486 Data Encrypted for Impact"];
+quiz("g6c",[
+{q:"01:41 VPN login OK with h.rashid's real password.",ar:"دخول VPN بباسورد حقيقي.",o:AT,a:0,w:"استخدم حساب صحيح = Valid Accounts"},
+{q:"01:52 Admin logon to DC01 over the network.",ar:"دخول كمدير على DC01 عبر الشبكة.",o:AT,a:1,w:"التنقل عبر SMB ومشاركات الإدارة"},
+{q:"01:58 PSEXESVC service installed.",ar:"تثبيت خدمة PsExec.",o:AT,a:2,w:"تشغيل كود عن طريق خدمة = Service Execution"},
+{q:"02:03 vssadmin delete shadows /all /quiet",ar:"مسح نسخ الظل.",o:AT,a:3,w:"يمنعك ترجّع الملفات = Inhibit System Recovery"},
+{q:"02:07 wevtutil cl Security",ar:"مسح سجل الأمان.",o:AT,a:4,w:"يمسح آثاره = Clear Windows Event Logs"},
+{q:"02:13 1,400 files renamed *.najd-locked",ar:"تشفير 1400 ملف.",o:AT,a:5,w:"التشفير = Data Encrypted for Impact"},
+{q:"Which account is compromised?",ar:"أي حساب انخترق؟",o:["h.rashid","DC01","PSEXESVC"],a:0,w:"h.rashid في كل السطور"},
+{q:"Why was the damage so wide?",ar:"ليش الضرر كان كبير؟",o:["No MFA on VPN + the account was a Domain Admin","The firewall was too fast","The EDR was off"],a:0,w:"الحساب بدون MFA وعنده صلاحيات مدير النطاق، فوصل لكل السيرفرات"},
+{q:"What do these 32 minutes of logs NOT tell you?",ar:"وش اللي السجلات ما تقوله؟",o:["How and when the password was stolen (the real entry, often days earlier)","Which files were encrypted","Which user was used"],a:0,w:"السجلات ما تبين البداية. الدخول الحقيقي غالباً قبلها بأيام"}],()=>part(6,"c",5));
+order("g6v",[["CPU registers and cache","الأسرع اختفاء على الإطلاق"],["Memory, processes, network connections","بعدها: الذاكرة RAM والاتصالات"],["Temporary files and swap","الملفات المؤقتة"],["Disk contents","الهارديسك"],["Remote logs and monitoring data","السجلات البعيدة"],["Physical configuration, network topology","شكل الشبكة والتوصيلات"],["Archival media and backups","آخر شي: الأرشيف والنسخ الاحتياطية"]],"رتّب من الأسرع اختفاءً للأبطأ (RFC 3227):",()=>part(6,"v",5));
+quiz("g6k",[
+{q:"Which action keeps memory and disk evidence AND is one click to undo?",ar:"أي خيار يحفظ الأدلة وتقدر ترجع عنه بضغطة؟",o:["EDR network isolation","Power off the host","Shut down the whole network"],a:0,w:"العزل بالـ EDR: الأدلة باقية، وتراجع بضغطة"},
+{q:"Which action has HIGH evidence cost?",ar:"أي خيار يضيّع الأدلة؟",o:["Power off the host","Block IP at the firewall","Disable the account"],a:0,w:"الإطفاء يمسح الذاكرة RAM"},
+{q:"Which action stops the attacker's current access with low cost?",ar:"أي خيار يوقف دخول الهاكر الحالي بتكلفة قليلة؟",o:["Disable account, revoke sessions","Cut the whole site link","Power off everything"],a:0,w:"تعطيل الحساب وإلغاء الجلسات"},
+{q:"Blocking an IP, domain or hash at the firewall, DNS or EDR costs…",ar:"حظر IP أو دومين تكلفته…",o:["No evidence cost, low business cost","High evidence cost"],a:0,w:"ما يضيّع أدلة وتكلفته قليلة"},
+{q:"Real containment decisions usually…",ar:"قرارات الاحتواء الحقيقية غالباً…",o:["Combine 2–3 actions, cheapest first","Use only one action","Start with shutting down the network"],a:0,w:"تجمع خيارين أو ثلاثة، الأرخص أول"}],()=>part(6,"k",5));
+quiz("boss6",[
+{q:"02:13 EDR alert on FS01. What do you do FIRST?",ar:"تنبيه EDR الساعة 2:13. وش أول شي؟",o:["Confirm it is real with a second source (ransom note, another host, process tree)","Power off FS01 immediately","Email the whole company"],a:0,w:"أول شي تتأكد بمصدر ثاني"},
+{q:"Which channel does the team use?",ar:"الفريق يتواصل بأي قناة؟",o:["Out-of-band phone bridge","Company email","Company Teams chat"],a:0,w:"الهاكر ممكن يقرأ الإيميل والشات"},
+{q:"What severity is this?",ar:"وش درجة الخطورة؟",o:PS,a:0,w:"فدية على سيرفرات حساسة = P1"},
+{q:"What do you protect FIRST?",ar:"وش تحمي أول؟",o:["Backups: disconnect the NAS, lock its credentials","The office printers","The company website"],a:0,w:"الـ NAS مربوط بالنطاق، والهاكر عنده Domain Admin"},
+{q:"Which is a MUST NOT in the first 10 minutes?",ar:"وش الشي الممنوع؟",o:["Log in to FS01 with a Domain Admin account","Start the incident log","Name the incident commander"],a:0,w:"ممنوع تدخل الأجهزة المصابة بحساب عالي الصلاحية، ولا تطفيها"},
+{q:"02:38: ERP-DB01 is next, warehouses working until 06:00. Best choice?",ar:"الساعة 2:38 الـ ERP هو التالي. أفضل قرار؟",o:["A: Isolate ERP-DB01 now, warehouses go to paper (and also disable h.rashid)","B: Keep ERP running, isolate only if encryption starts","C: Only disable h.rashid and block the VPN IP"],a:0,w:"الهاكر عنده Domain Admin، فتعطيل حساب واحد ما يكفي (C)، والانتظار خطير (B). العزل + تعطيل الحساب = نجمع خيارين"},
+{q:"Norsk Hydro survived without paying. What had to exist BEFORE the attack?",ar:"Norsk Hydro نجت بدون دفع. وش كان لازم يكون موجود قبل؟",o:["Good backups + manual paper procedures (BCP)","A bigger firewall","More employees"],a:0,w:"نسخ احتياطية سليمة + خطة شغل يدوي"}],()=>{addXP(30);part(6,"boss",5)});
+quiz("g6r",[
+{q:"A compromised server should be…",ar:"السيرفر المخترق…",o:["Rebuilt from a known-good image","Cleaned with antivirus and reused"],a:0,w:"Rebuild, do not clean. المنظف ممكن يخبي باب خلفي"},
+{q:"krbtgt password reset…",ar:"باسورد krbtgt يتغير…",o:["Twice, with replication time between","Once","Never"],a:0,w:"مرتين، وبينهم وقت"},
+{q:"From backups, restore…",ar:"من النسخ الاحتياطية رجّع…",o:["Data only","System state from the dwell period"],a:0,w:"البيانات بس، لأن حالة النظام ممكن فيها الهاكر"},
+{q:"«Close the door» means fixing first…",ar:"«سكّر الباب» يعني تصلّح أول…",o:["The entry path: VPN MFA and helpdesk privilege","The office Wi-Fi password"],a:0,w:"المدخل اللي دخل منه"},
+{q:"When is eradication done?",ar:"متى تخلص الإزالة؟",o:["After an agreed monitoring period with no attacker activity","As soon as the files are restored"],a:0,w:"بعد فترة مراقبة بدون أي نشاط للهاكر"},
+{q:"In Microsoft 365, which footholds must you check?",ar:"في M365 وش تفحص؟",o:["Mailbox rules and OAuth app consents","Screen brightness"],a:0,w:"قواعد البريد وصلاحيات التطبيقات"}],()=>part(6,"r",5));
+order("g6mo",[["T+1h: exec on-call, legal, insurer","أول ساعة: الإدارة والمحامي وشركة التأمين"],["T+4h: CEO, department heads, key vendors","بعد 4 ساعات: الرئيس ورؤساء الأقسام"],["T+24h: customers and regulators (assessed)","بعد يوم: العملاء والجهات التنظيمية"],["T+72h: SDAIA under the PDPL","آخر شي: سدايا خلال 72 ساعة"]],"رتّب مين يسمع أول:",()=>part(6,"mo",5));
+order("g6so",[["S · Situation","وش يصير، بجملة وحدة"],["I · Impact","وش واقف ومين متأثر"],["A · Actions","وش سوينا ومتى"],["D · Decisions","وش لازم الرئيس يوافق عليه"],["N · Next update","متى التقرير الجاي"]],"رتّب أقسام الـ SITREP:",()=>part(6,"so",5));
+quiz("g6m",[
+{q:"Breach notice to SDAIA under the PDPL within…",ar:"تبليغ سدايا خلال…",o:["72 hours","24 hours","7 days"],a:0,w:"72 ساعة من لحظة العلم، لو فيه ضرر محتمل"},
+{q:"Every update must say…",ar:"كل تحديث لازم يقول…",o:["What we know, what we are doing, when we will update","The attacker's name","That no data was lost"],a:0,w:"3 أشياء. ولا تعد إن ما فيه بيانات ضاعت"},
+{q:"A SITREP to the CEO should be at most…",ar:"تقرير الرئيس بالكثير…",o:["120 words","500 words"],a:0,w:"120 كلمة"},
+{q:"If you don't know something in a SITREP, you write…",ar:"لو ما تعرف شي في التقرير، تكتب…",o:["Unknown","Your best guess"],a:0,w:"«Unknown» مقبول، والتخمين لا"},
+{q:"What must staff NOT do when told about the incident?",ar:"وش ممنوع على الموظفين؟",o:["Post, delete, or try to «fix» things","Report suspicious emails"],a:0,w:"لا ينشرون ولا يحذفون ولا يصلّحون بنفسهم"}],()=>part(6,"m",5));
+
+/* ===== LECTURE 4: CRYPTO II ===== */
+terms("t7a",[
+["Asymmetric crypto","Every person has a key PAIR: a public key anyone can know, and a private key only they keep.","كل شخص عنده زوج مفاتيح: عام يعرفه الكل، وخاص ما يعرفه إلا هو. يحل مشكلة توزيع المفتاح.","Invented in the 1970s."],
+["For confidentiality","Encrypt with the RECIPIENT's public key. Only their private key can decrypt.","للسرية: تشفّر بمفتاح المستلم العام، وما يفكها إلا مفتاحه الخاص.","Alice → Bob: use Bob's public key."],
+["For authenticity","Sign with YOUR OWN private key. Anyone checks it with your public key.","لإثبات المرسل: توقّع بمفتاحك الخاص، والكل يتحقق بمفتاحك العام.","Proves it came from you and was not changed."],
+["RSA","Easy to multiply two big primes, almost impossible to factor the result back.","سهل تضرب عددين أوليين كبار، بس مستحيل تقريباً ترجعهم من الناتج. لذلك حجم المفتاح مهم (2048+ bit).","Security = hardness of factoring."],
+["Diffie-Hellman","Two strangers agree on a shared secret in public without ever sending it.","طرفين يتفقون على سر مشترك عبر قناة عامة بدون ما يرسلون السر نفسه. يصير مفتاح جلسة متماثل.",""],
+["Hybrid crypto","Asymmetric sets up trust and the session key; symmetric encrypts the data.","اللاتماثلي (بطيء) للثقة وتبادل المفتاح، والمتماثل (سريع) يشفّر البيانات. هذا اللي يصير في HTTPS.",""]]);
+const K=["Bob's public key","Bob's private key","Alice's public key","Alice's private key"];
+quiz("g7k",[
+{q:"Alice wants to send Bob a SECRET message. She encrypts with…",ar:"Alice تبغى ترسل لـ Bob رسالة سرية. تشفّر بـ…",o:K,a:0,w:"السرية = مفتاح المستلم العام"},
+{q:"Bob receives it. He decrypts with…",ar:"Bob يفك الرسالة بـ…",o:K,a:1,w:"المستلم يفك بمفتاحه الخاص"},
+{q:"Alice wants to SIGN a message so Bob knows it is from her. She uses…",ar:"Alice توقّع الرسالة. تستخدم…",o:K,a:3,w:"التوقيع = مفتاحي الخاص"},
+{q:"Bob checks Alice's signature with…",ar:"Bob يتحقق من توقيع Alice بـ…",o:K,a:2,w:"التحقق = مفتاح المرسل العام"},
+{q:"Which property does a signature NOT give?",ar:"وش الشي اللي التوقيع ما يعطيه؟",o:["Confidentiality","Authenticity","Integrity","Non-repudiation"],a:0,w:"التوقيع ما يخفي الرسالة. السرية تحتاج تشفير بمفتاح المستلم"}],()=>part(7,"k",4));
+terms("t7b",[
+["Digital signature","Hash the message, then encrypt the hash with the sender's PRIVATE key.","تسوي هاش للرسالة، وتشفّر الهاش بمفتاحك الخاص. المستلم يسوي هاش ويقارن.",""],
+["3 properties","Authenticity · Integrity · Non-repudiation","إثبات المرسل · الرسالة ما تغيرت · المرسل ما يقدر ينكر إنه وقّع.",""],
+["Digital certificate","A trusted third party signs a document saying: this public key belongs to this identity.","جهة موثوقة توقّع إن هالمفتاح العام فعلاً حق هالموقع. لأن المفتاح العام لحاله ما يثبت شي.",""],
+["PKI","The whole system: certificates, the CAs that issue them, and the rules to check them.","النظام كامل: الشهادات، والجهات اللي تصدرها (CA)، وقواعد التحقق.",""],
+["Chain of trust","Root CA → Intermediate CA → Leaf (website) certificate.","الجذر موثوق ومثبّت في جهازك، والوسيط موقّع من الجذر، وشهادة الموقع موقّعة من الوسيط.","Any broken, expired or revoked link → browser warning."],
+["Certificate lifecycle","Issuance → Expiration (90 days–1 year) → Revocation (CRL or OCSP).","إصدار ← انتهاء (قصيرة عشان يقل الضرر) ← إلغاء مبكر لو انسرق المفتاح الخاص.","Self-signed cert = no CA → warning."]]);
+order("g7so",[["Sender hashes the message","أول شي: المرسل يسوي هاش"],["Sender encrypts the hash with HIS private key","بعدها: يشفّر الهاش بمفتاحه الخاص = التوقيع"],["Message + signature are sent","يرسل الرسالة مع التوقيع"],["Receiver hashes the message himself","المستلم يسوي هاش بنفسه"],["Receiver decrypts the signature with the sender's PUBLIC key","يفك التوقيع بمفتاح المرسل العام"],["The two hashes match → valid","آخر شي: يقارن الهاشين"]],"رتّب خطوات التوقيع الرقمي:",()=>part(7,"so",4));
+order("g7co",[["Root CA","الجذر: مثبّت في نظامك ومتصفحك"],["Intermediate CA","الوسيط: موقّع من الجذر"],["Leaf (website) certificate","آخر شي: شهادة الموقع نفسه"]],"رتّب سلسلة الثقة من الأعلى:",null);
+order("g7ho",[["Browser receives the server's certificate","أول شي: يستلم الشهادة"],["Checks it was signed by a trusted CA (walks the chain)","يتأكد من سلسلة الثقة"],["Checks it is not expired or revoked","يتأكد إنها مو منتهية ولا ملغية"],["Uses the public key to agree on a symmetric session key","آخر شي: يتفقون على مفتاح جلسة متماثل"]],"وش يصير ورا القفل 🔒 في HTTPS؟ رتّب:",null);
+terms("t7c",[
+["Harvest now, decrypt later","Steal encrypted data today, decrypt it when quantum computers are ready.","يسرقون البيانات المشفرة الحين، ويفكونها لما يجي كمبيوتر كوانتم قوي. فالبيانات طويلة السرية لازم تنحمى الحين.","Government secrets, medical records, trade secrets"],
+["NIST PQC (Aug 2024)","ML-KEM (FIPS 203) · ML-DSA (FIPS 204) · SLH-DSA (FIPS 205)","ML-KEM بدل تبادل مفاتيح RSA/DH · ML-DSA بدل تواقيع RSA/ECDSA · SLH-DSA توقيع احتياطي مبني على الهاش.",""],
+["Crypto-agility","Being able to change your crypto easily.","القدرة تغيّر التشفير بسهولة. أجهزة IoT والصناعة صعب تتحدث لأن التشفير مثبت فيها.",""]]);
+quiz("boss7",[
+{q:"What two problems does asymmetric crypto solve?",ar:"وش المشكلتين اللي يحلها التشفير اللاتماثلي؟",o:["Key distribution + proving who sent it","Speed + storage","Passwords + backups"],a:0,w:"توزيع المفتاح + إثبات المرسل"},
+{q:"RSA security depends on…",ar:"أمان RSA يعتمد على…",o:["Factoring the product of two large primes is very hard","Long passwords","Hashing"],a:0,w:"صعوبة التحليل لعوامل أولية"},
+{q:"Why not use only asymmetric for everything?",ar:"ليش ما نستخدم اللاتماثلي لكل شي؟",o:["It is too slow for large data","It is not secure","It needs no keys"],a:0,w:"بطيء، فنستخدم المتماثل للبيانات"},
+{q:"A public key alone proves nothing. What fixes this?",ar:"المفتاح العام لحاله ما يثبت شي. وش الحل؟",o:["A digital certificate signed by a CA","A longer key","A firewall"],a:0,w:"شهادة من جهة موثوقة"},
+{q:"A private key is stolen before the certificate expires. The CA uses…",ar:"المفتاح الخاص انسرق قبل انتهاء الشهادة. الـ CA تستخدم…",o:["CRL or OCSP to revoke it","A new hash","Diffie-Hellman"],a:0,w:"الإلغاء المبكر عن طريق CRL أو OCSP"},
+{q:"Why migrate to post-quantum crypto NOW?",ar:"ليش ننتقل للتشفير المقاوم للكوانتم الحين؟",o:["Harvest now, decrypt later","Quantum computers already break RSA today","It is cheaper"],a:0,w:"البيانات تنسرق الحين وتنفك بعدين"},
+{q:"ML-KEM (FIPS 203) replaces…",ar:"ML-KEM يحل محل…",o:["RSA / Diffie-Hellman key exchange","Digital signatures","Hash functions"],a:0,w:"تبادل المفاتيح. والتواقيع لـ ML-DSA"}],()=>{addXP(30);part(7,"boss",4)});
+
+/* ===== LECTURE 5: THREAT LANDSCAPE ===== */
+terms("t8a",[
+["Threat domains","Physical · Wireless · Email/messaging/social · Supply chain · Cloud · Removable media · Deepfakes","طرق الدخول: فيزيائي، لاسلكي، إيميل وسوشال، سلسلة التوريد، السحابة، فلاشات USB، والتزييف العميق.","Email/social = most common initial access."],
+["Internal threats","Malicious insiders (on purpose) and negligent insiders (careless).","من داخل الشركة: قاصد أو مهمل. غالباً تأثيره الأعلى لأن صلاحياته شرعية.",""],
+["External threats","Individuals, hacktivists, cybercrime groups, nation-state APTs.","من برا: لازم يدخل أول، وهذي الخطوة اللي تركّز عليها أغلب الدفاعات.",""],
+["4 vulnerability types","Software · Configuration · Authentication & access · Process & people","برمجية · إعدادات · إثبات وصلاحيات · إجراءات وبشر.",""],
+["Log4Shell (CVE-2021-44228)","A Log4j bug: a logged string lets hackers run code. In thousands of products.","ثغرة برمجية + سلسلة توريد، لأن المكتبة داخل آلاف البرامج. CVSS 10.0.",""]]);
+const VT=["Software flaw","Configuration weakness","Authentication & access","Process & people"];
+quiz("g8v",[
+{q:"Input validation error in a web app.",ar:"خطأ في التحقق من المدخلات.",o:VT,a:0,w:"خطأ في الكود = Software"},
+{q:"A cloud storage bucket left open to the public.",ar:"تخزين سحابي مفتوح للكل.",o:VT,a:1,w:"إعداد غلط = Configuration"},
+{q:"No MFA on the VPN.",ar:"الـ VPN بدون MFA.",o:VT,a:2,w:"Authentication & access"},
+{q:"Patches are installed months late; no security training.",ar:"التحديثات متأخرة وما فيه تدريب.",o:VT,a:3,w:"Process & people"},
+{q:"Overly broad IAM permissions.",ar:"صلاحيات IAM واسعة زيادة.",o:VT,a:1,w:"السلايد يحطها تحت Configuration"},
+{q:"Log4Shell falls under…",ar:"Log4Shell تحت أي نوع؟",o:VT,a:0,w:"خلل في الكود = Software flaw"}],()=>part(8,"v",4));
+terms("t8b",[
+["Pretexting","Inventing a believable story: «I'm from IT, I need your password».","تألّف قصة مقنعة عشان تاخذ معلومات.",""],
+["Baiting","Offering something tempting: a free USB, a free download.","طُعم: شي مغري يخليك تسوي شي خطر.",""],
+["Tailgating","Walking in behind an authorized person through a secure door.","تدخل ورا شخص مصرّح له من باب مقفل.",""],
+["Quid pro quo","Offering a service («free tech support») for access.","خدمة مقابل خدمة: دعم فني مجاني مقابل الباسورد.",""],
+["Phishing variants","Phishing (mass) · Spear (targeted) · Whaling (executives) · Vishing (voice) · Smishing (SMS) · Pharming (redirect, no email)","تصيد جماعي · موجّه · للمدراء · مكالمة · رسالة SMS · تحويل لموقع مزيف بدون إيميل.",""],
+["Deepfake CEO fraud","A fake voice or video of the boss asks for money.","صوت أو فيديو مزيف للمدير. نفس فكرة التصيد بأدوات أقوى. الحل: إجراء تحقق (اتصل بالرقم الرسمي).",""]]);
+const SE=["Pretexting","Baiting","Tailgating","Quid pro quo","Spear phishing","Whaling","Vishing","Smishing","Pharming"];
+quiz("g8s",[
+{q:"«Hi, I'm from IT. I need your password to fix your account.»",ar:"«أنا من الدعم الفني، أحتاج باسوردك».",o:SE.slice(0,4),a:0,w:"قصة مؤلفة = Pretexting"},
+{q:"A USB labeled «Salaries 2026» is left in the parking lot.",ar:"فلاش مكتوب عليه «رواتب 2026» في المواقف.",o:SE.slice(0,4),a:1,w:"طُعم = Baiting"},
+{q:"Someone follows an employee through a badge door.",ar:"شخص يدخل ورا موظف من باب بالبطاقة.",o:SE.slice(0,4),a:2,w:"Tailgating"},
+{q:"«Free tech support! Just give me remote access.»",ar:"«دعم فني مجاني، بس عطني وصول».",o:SE.slice(0,4),a:3,w:"خدمة مقابل وصول = Quid pro quo"},
+{q:"An email to the CFO only, using her real project names.",ar:"إيميل للمديرة المالية فيه أسماء مشاريعها.",o:["Phishing","Spear phishing","Whaling","Pharming"],a:2,w:"يستهدف المدراء = Whaling (وهو نوع من Spear)"},
+{q:"An email to one engineer mentioning his team and manager.",ar:"إيميل لمهندس واحد فيه اسم فريقه ومديره.",o:["Phishing","Spear phishing","Whaling","Pharming"],a:1,w:"موجّه لشخص = Spear phishing"},
+{q:"A fake bank SMS with a link.",ar:"رسالة SMS بنك مزيفة فيها رابط.",o:["Vishing","Smishing","Pharming","Baiting"],a:1,w:"SMS = Smishing"},
+{q:"A phone call pretending to be the bank.",ar:"مكالمة تدّعي إنها البنك.",o:["Vishing","Smishing","Pharming","Whaling"],a:0,w:"Voice = Vishing"},
+{q:"You type the right bank address, but end up on a fake site. No email involved.",ar:"تكتب عنوان البنك الصح وتطلع على موقع مزيف بدون أي إيميل.",o:["Phishing","Pharming","Smishing","Baiting"],a:1,w:"تحويل صامت بدون طُعم = Pharming"}],()=>part(8,"s",4));
+terms("t8c",[
+["Malware","Software made to disrupt, spy, steal or take control.","برنامج خبيث للتخريب أو التجسس أو السرقة أو التحكم. غالباً يجي مع الهندسة الاجتماعية أو ثغرة.",""],
+["Malware lifecycle","Delivery → Execution → Persistence → Command & Control → Action on objectives","يوصل ← يشتغل ← يثبّت نفسه ← يتواصل مع الهاكر ← ينفذ الهدف.",""],
+["Script kiddies","Low skill, use ready-made tools.","مهارة قليلة، يستخدمون أدوات جاهزة.",""],
+["Hacktivists","Political or ideological; want visibility, not money.","دوافع سياسية أو فكرية، يبغون الظهور مو الفلوس.",""],
+["Organized cybercrime","Profit; often ransomware-as-a-service businesses.","يبغون الربح، ويشتغلون كشركات فدية كخدمة.",""],
+["Nation-state / APT","Most resources and patience; long-term spying or disruption.","دول: أكثر موارد وصبر، تجسس طويل.",""]]);
+order("g8mo",[["Delivery","أول شي: يوصل (مثلاً مرفق إيميل)"],["Execution","يشتغل"],["Persistence","يثبّت نفسه عشان يبقى"],["Command & Control","يتواصل مع الهاكر"],["Action on objectives","آخر شي: ينفذ الهدف"]],"رتّب دورة حياة البرنامج الخبيث:",()=>part(8,"mo",4));
+const TA=["Script kiddie","Hacktivist","Organized cybercrime","Nation-state / APT","Insider"];
+quiz("g8a",[
+{q:"A group runs ransomware-as-a-service with affiliates and support staff.",ar:"مجموعة تبيع الفدية كخدمة ولها موظفين دعم.",o:TA,a:2,w:"الربح = Organized cybercrime"},
+{q:"A teenager uses a downloaded tool he doesn't understand.",ar:"مراهق يستخدم أداة جاهزة وما يفهمها.",o:TA,a:0,w:"Script kiddie"},
+{q:"A group defaces a ministry website to protest a policy.",ar:"مجموعة تشوّه موقع وزارة احتجاجاً.",o:TA,a:1,w:"دوافع سياسية = Hacktivist"},
+{q:"Spies quietly inside a defense company network for 2 years.",ar:"جواسيس داخل شبكة شركة دفاع لسنتين.",o:TA,a:3,w:"صبر طويل وتجسس = APT"},
+{q:"An employee copies customer data before leaving the company.",ar:"موظف ينسخ بيانات العملاء قبل ما يستقيل.",o:TA,a:4,w:"صلاحية شرعية = Insider"}],()=>part(8,"a",4));
+terms("t8d",[
+["Cyber Kill Chain","Recon → Weaponization & Delivery → Exploitation & Installation → C2 → Actions on objectives","نموذج خطي: استطلاع ← تجهيز وإرسال ← استغلال وتثبيت ← تحكم عن بعد ← تنفيذ الهدف.","Lockheed Martin"],
+["MITRE ATT&CK","A knowledge base of real attacker behavior: tactic = WHAT, technique = HOW.","قاعدة معرفة لتصرفات المهاجمين. Tactic = وش يبغى، Technique = كيف. مصفوفة مو خطية، المهاجم يقفز بين المراحل.","Shared language for teams"]]);
+order("g8ko",[["Reconnaissance","أول شي: يجمع معلومات عن الهدف"],["Weaponization & Delivery","يجهز الحمولة ويرسلها"],["Exploitation & Installation","يستغل الثغرة ويثبّت البرنامج"],["Command & Control (C2)","الجهاز يتصل بالهاكر"],["Actions on Objectives","آخر شي: سرقة أو تشفير أو تخريب"]],"رتّب Cyber Kill Chain:",()=>part(8,"ko",4));
+quiz("boss8",[
+{q:"Log4Shell: attacker scans for servers running Log4j. Which stage?",ar:"الهاكر يدوّر على سيرفرات فيها Log4j. أي مرحلة؟",o:["Reconnaissance","C2","Actions on objectives"],a:0,w:"البحث عن الهدف = Recon"},
+{q:"He sends a chat message with a malicious string so it gets logged.",ar:"يرسل رسالة فيها نص خبيث عشان ينسجل.",o:["Weaponization & Delivery","Reconnaissance","C2"],a:0,w:"تجهيز وإرسال الحمولة"},
+{q:"Log4j runs his code and he installs a backdoor.",ar:"Log4j يشغّل كوده ويثبّت باب خلفي.",o:["Exploitation & Installation","Delivery","Recon"],a:0,w:"استغلال وتثبيت"},
+{q:"The server connects back to his server for orders.",ar:"السيرفر يتصل بسيرفر الهاكر ياخذ أوامر.",o:["Command & Control","Actions on objectives","Recon"],a:0,w:"C2"},
+{q:"Easiest stage to stop this attack?",ar:"أسهل مرحلة توقف فيها الهجوم؟",o:["Early: patch Log4j / block the malicious string before exploitation","After data is stolen","Never"],a:0,w:"كل ما وقفته أبكر كان أفضل: التحديث يقفل الثغرة قبل الاستغلال"},
+{q:"Why might ATT&CK describe it differently than the Kill Chain?",ar:"ليش ATT&CK يوصفه بشكل مختلف؟",o:["ATT&CK is a matrix of tactics and techniques; attackers can skip around","ATT&CK has only 3 stages","They are the same"],a:0,w:"Kill Chain خطي، و ATT&CK مصفوفة"}],()=>{addXP(30);part(8,"boss",4)});
+
+/* ===== LAB 4 ===== */
+calc("gl1",[
+{q:"Server: hardware $20,000 + organizational value $40,000 + public value $75,000. Total asset value?",ar:"اجمع القيم الثلاث.",a:135000,h:"AV = 20,000 + 40,000 + 75,000"},
+{q:"Flood restoration costs $30,000 on the $135,000 asset. EF? (write as a decimal, e.g. 0.22)",ar:"EF = تكلفة الضرر ÷ قيمة الأصل. اكتبها عشري.",a:0.222,tol:0.005,h:"EF = 30,000 ÷ 135,000 ≈ 0.22 (22%)"},
+{q:"Hard drive failure, EF = 0.5 on $135,000. SLE?",ar:"",a:67500,h:"SLE = 135,000 × 0.5"},
+{q:"Ransomware, EF = 1.0 on $135,000. SLE?",ar:"",a:135000,h:"SLE = 135,000 × 1.0"},
+{q:"Ransomware every 24 months. ARO?",ar:"ARO = 12 ÷ عدد الشهور",a:0.5,h:"ARO = 12 ÷ 24"},
+{q:"Hardware failure every 30 months. ARO?",ar:"",a:0.4,h:"ARO = 12 ÷ 30"},
+{q:"Hardware failure: SLE $5,000, ARO 2.5. ALE?",ar:"",a:12500,h:"ALE = 5,000 × 2.5"},
+{q:"Hacking: SLE $10,000, ARO 0.5. ALE?",ar:"",a:5000,h:"ALE = 10,000 × 0.5"}],()=>part(9,"p1",3));
+const RL=["Minor","Moderate","Major","Severe"];
+quiz("gl2",[
+{q:"Web server hard-drive failure: Possible × Very High",ar:"",o:RL,a:2,w:"Possible + Very High = Major"},
+{q:"DoS/DDoS on the web server: Probable × High",ar:"",o:RL,a:2,w:"Probable + High = Major"},
+{q:"Fire in the server room: Rare × Very High",ar:"",o:RL,a:1,w:"Rare + Very High = Moderate"},
+{q:"Credit card data stolen: Unlikely × Very High",ar:"",o:RL,a:2,w:"Unlikely + Very High = Major"},
+{q:"Tornado: Rare × Low",ar:"",o:RL,a:0,w:"Rare + Low = Minor"},
+{q:"Qualitative analysis suits which assets?",ar:"التحليل النوعي يناسب أي أصول؟",o:["Intangible (reputation, IP)","Tangible (servers, hardware)"],a:0,w:"الكمي للملموس، والنوعي لغير الملموس"}],()=>part(9,"p2",3));
+calc("gl3",[
+{q:"Task 1 (laptop $1,200). Theft: once every 2 years. ARO?",ar:"",a:0.5,h:"1 ÷ 2"},
+{q:"Task 1. Dropping: EF 0.6. SLE?",ar:"",a:720,h:"1,200 × 0.6"},
+{q:"Task 1. Malware: SLE $240, ARO 2. ALE?",ar:"",a:480,h:"240 × 2"},
+{q:"Task 1. Total ALE (600 + 144 + 480)?",ar:"",a:1224,h:"اجمعهم"},
+{q:"Task 2 (SAN $250,000). Drive failure: EF 0.05. SLE?",ar:"",a:12500,h:"250,000 × 0.05"},
+{q:"Task 2. Power outage: once every 8 years. ARO?",ar:"",a:0.125,h:"1 ÷ 8"},
+{q:"Task 2. Power outage ALE (SLE $250,000)?",ar:"",a:31250,h:"250,000 × 0.125"},
+{q:"Task 2. DoS: EF 0.1, once every 2 years. ALE?",ar:"",a:12500,h:"SLE = 25,000، ARO = 0.5"},
+{q:"Task 2. Total ALE (25,000 + 31,250 + 12,500)?",ar:"",a:68750,h:"اجمعهم"},
+{q:"Task 3 (server $20,000). Device failure: EF 0.05. SLE?",ar:"",a:1000,h:"20,000 × 0.05"},
+{q:"Task 3. Power outage: once every 5 years. ARO?",ar:"",a:0.2,h:"1 ÷ 5"},
+{q:"Task 3. DoS: SLE $3,000, ARO 0.25. ALE?",ar:"",a:750,h:"3,000 × 0.25"},
+{q:"Task 3. Theft of information: EF 0.4, once every 2 years. ALE?",ar:"",a:4000,h:"SLE = 8,000، ARO = 0.5"},
+{q:"Task 3. Configuration mistakes: EF 0.01, once a month. ARO?",ar:"",a:12,h:"12 ÷ 1 = 12 مرة في السنة"},
+{q:"Task 3. Configuration mistakes ALE?",ar:"",a:2400,h:"SLE = 200، ARO = 12"},
+{q:"Task 3. Total ALE (666 + 4,000 + 750 + 4,000 + 2,400)?",ar:"",a:11816,h:"اجمعهم"},
+{q:"Task 4 (POS, same as your quiz). Total ALE?",ar:"",a:7500,h:"3,000 + 3,000 + 300 + 1,200"},
+{q:"Task 5 (cloud $1,000,000). Power outage: EF 0.5. SLE?",ar:"",a:500000,h:"1,000,000 × 0.5"},
+{q:"Task 5. DoS: EF 0.4, ALE $200,000. ARO?",ar:"مسألة عكسية",a:0.5,h:"ARO = ALE ÷ SLE = 200,000 ÷ 400,000"},
+{q:"Task 5. Data breach: EF 0.4, once every 10 years. ALE?",ar:"",a:40000,h:"400,000 × 0.1"},
+{q:"Task 5. Flood: EF 1.0, once every 20 years. ALE?",ar:"",a:50000,h:"1,000,000 × 0.05"},
+{q:"Task 5. Total ALE (100,000 + 200,000 + 40,000 + 50,000)?",ar:"",a:390000,h:"اجمعهم"}],()=>part(9,"p3",3));
+
+/* ===== ASSIGNMENT 1 ===== */
+const EI2=["Event","Incident"];
+quiz("ga1",[
+{q:"40 wrong-password tries on the pharmacy web portal, all rejected.",ar:"40 محاولة باسورد غلط، كلها انرفضت.",o:EI2,a:0,w:"انرفضت كلها، ما صار ضرر = Event"},
+{q:"A pharmacist reports a phishing email but did not click it.",ar:"صيدلانية بلّغت عن إيميل تصيد وما ضغطت.",o:EI2,a:0,w:"ما صار ضرر = Event"},
+{q:"A pharmacist types her password into a fake sign-in page.",ar:"صيدلانية كتبت باسوردها في صفحة مزيفة.",o:EI2,a:1,w:"الباسورد انسرق = Incident"},
+{q:"2,100 files on FILE-A are renamed within 60 seconds.",ar:"2100 ملف تغيرت أسماؤها في دقيقة.",o:EI2,a:1,w:"تشفير فدية = Incident"}],()=>part(10,"a1",6));
+const AT2=["T1078 Valid Accounts","T1021.002 SMB/Windows Admin Shares","T1569.002 Service Execution","T1490 Inhibit System Recovery","T1070.001 Clear Windows Event Logs","T1486 Data Encrypted for Impact"];
+quiz("ga2",[
+{q:"03:02 Gateway logon succeeded: m.haddad, no MFA",ar:"",o:AT2,a:0,w:"حساب صحيح = Valid Accounts"},
+{q:"03:11 \\\\FILE-A\\ADMIN$ opened by m.haddad",ar:"",o:AT2,a:1,w:"ADMIN$ = مشاركة إدارية عبر SMB"},
+{q:"03:16 Service WinUpdSvc created, runs wu.exe",ar:"",o:AT2,a:2,w:"خدمة جديدة تشغّل برنامج = Service Execution"},
+{q:"03:24 vssadmin delete shadows /all /quiet",ar:"",o:AT2,a:3,w:"مسح نسخ الظل = Inhibit System Recovery"},
+{q:"03:27 Security log cleared by m.haddad",ar:"",o:AT2,a:4,w:"مسح السجل = Clear Windows Event Logs"},
+{q:"03:40 2,100 files renamed to *.mrj-locked",ar:"",o:AT2,a:5,w:"تشفير = Data Encrypted for Impact"}],()=>part(10,"a2",6));
+written("ga2w",[{tag:"A2 Step 2 · 2 marks",q:"From the story, name two weaknesses that let the attacker in.",ar:"من القصة، اذكر ثغرتين خلّت الهاكر يدخل.",model:["1. The contractor account <b>m.haddad was never disabled</b> after he left 5 months ago, and it was still in <b>Domain Admins</b>.","2. The internet-facing gateway <b>RDGW-01 has no MFA</b>, so the password alone was enough."],arx:"حساب مقاول قديم ما انقفل وعنده صلاحيات عالية + بوابة مفتوحة للإنترنت بدون MFA.",keys:["account never disabled","Domain Admin","no MFA on gateway"]}]);
+quiz("ga3",[
+{q:"A3: What severity level is this?",ar:"وش درجة الخطورة؟",o:["P1 Critical","P2 High","P3 Medium","P4 Low"],a:0,w:"FILE-A نظام حساس + الهجوم ينتشر لـ PHARM-DB01 = P1"},
+{q:"A3: Who is involved and how fast?",ar:"مين يتدخل وبأي سرعة؟",o:["Incident commander, IT director, executive management, within 15 minutes","IT security team, within 4 hours","Service desk, next business day"],a:0,w:"جدول الأسايمنت: P1 = خلال 15 دقيقة"}],()=>part(10,"a3",6));
+order("ga4",[["CPU registers and cache","الأسرع اختفاء"],["Contents of RAM","الذاكرة"],["Temporary files and the swap file","الملفات المؤقتة"],["Documents on FILE-A's hard disk","الهارديسك"],["Logs already copied to a separate log server","السجلات البعيدة"],["Archive tapes stored offsite","آخر شي: الأشرطة"]],"A4: رتّب من الأسرع اختفاءً للأبطأ:",()=>part(10,"a4",6));
+calc("ga5",[{q:"A5: Personal data confirmed leaked Saturday 09:30. 72 hours later is which day? Write 1 = Monday, 2 = Tuesday, 3 = Wednesday.",ar:"72 ساعة من السبت 09:30 = أي يوم؟ (اكتب رقم اليوم)",a:2,h:"Sat 09:30 + 24 = Sun, + 48 = Mon, + 72 = Tuesday 09:30"}]);
+quiz("gab",[
+{q:"B1: At 03:44 PHARM-DB01 gets connections from FILE-A using m.haddad. Nothing encrypted yet; 3 pharmacies need it. Best choice now?",ar:"وش أفضل قرار الحين؟",o:["1. Leave it running and watch it","2. Cut it off with EDR, keep it powered on (+ disable m.haddad)","3. Disable the m.haddad account only","4. Power it off","5. Shut down the whole network"],a:1,w:"العزل يوقف الانتشار ويحفظ الأدلة وسهل التراجع. والحساب لحاله ما يكفي لأن الهاكر عنده Domain Admin",hint:"فكر في الأدلة، والشغل، وسهولة التراجع"},
+{q:"B1: Why not option 4 (power off)?",ar:"ليش ما نطفيه؟",o:["It erases the RAM evidence","It is too slow","It costs money"],a:0,w:"الإطفاء يمسح الذاكرة"},
+{q:"B1: Why not option 3 alone?",ar:"ليش تعطيل الحساب لحاله ما يكفي؟",o:["The attacker has Domain Admin and may have other ways in","Accounts cannot be disabled at night","It deletes evidence"],a:0,w:"عنده صلاحيات عالية وممكن عنده طرق ثانية"}],()=>part(10,"b1",6));
+written("gabw",[
+{tag:"B1 · 8 marks · ≤150 words",q:"Explain your choice. Cover evidence, business and undo. Say who you tell.",ar:"اشرح اختيارك: الأدلة، الشغل، التراجع، ومين تبلّغ.",model:["<b>Choice:</b> Option 2. I isolate PHARM-DB01 with the EDR tool and keep it powered on. I also disable the m.haddad account.","<b>Evidence:</b> the server stays on, so memory, running programs and disk are kept. Powering off would erase memory.","<b>Business:</b> the 3 open pharmacies switch to paper. This is better than losing the database, and much smaller than shutting down the whole network.","<b>Undo:</b> EDR isolation is reversed with one click.","<b>Tell:</b> the incident commander, the IT director, and the pharmacy managers."],arx:"عزل والجهاز شغّال + تعطيل الحساب. الأدلة محفوظة، الصيدليات على الورق، والتراجع بضغطة.",keys:["option 2","evidence kept","pharmacies on paper","one-click undo","who you tell"]},
+{tag:"B2 · 4 marks",q:"List four things you must do before any system goes back into service.",ar:"أربع خطوات قبل ما ترجّع أي نظام.",model:["1. <b>Remove the m.haddad account</b> and review the Domain Admins group.","2. <b>Turn on MFA</b> on the RDGW-01 gateway.","3. <b>Remove the attacker's footholds:</b> the WinUpdSvc service and wu.exe, and sweep all systems for wu.exe and 198.51.100.23.","4. <b>Reset all admin passwords</b>, then <b>rebuild FILE-A from a clean image</b> and restore only data from a clean backup."],arx:"شيل الحساب، فعّل MFA، شيل آثار الهاكر، غيّر الباسوردات وابنِ السيرفر من جديد.",keys:["remove account","MFA","remove WinUpdSvc / wu.exe","reset passwords","rebuild, don't clean"]}]);
+order("gac",[["Situation","وش يصير، بجملة"],["Impact","وش واقف ومين متأثر، ووش اللي ما نعرفه"],["Actions","وش سوينا ومتى"],["Decisions needed","وش لازم المدير يوافق عليه"],["Next update","متى التقرير الجاي"]],"C: رتّب عناوين التقرير:",()=>part(10,"c",6));
+written("gacw",[{tag:"C · 8 marks · ≤120 words",q:"Write the 05:00 report to the IT director using the five headings.",ar:"اكتب التقرير للمدير بالعناوين الخمسة.",model:["<b>Situation:</b> At 03:40 ransomware attacked our finance file server (FILE-A).","<b>Impact:</b> 2,100 files on FILE-A are locked. FILE-A and the prescription database are offline; the 3 open pharmacies work on paper. No locked files on the prescription database. Not known yet: whether data left our network.","<b>Actions:</b> 03:52 FILE-A disconnected. 03:55 attacker's account disabled. 03:56 attacker's address blocked. 03:58 prescription database disconnected. 04:10 evidence copy started.","<b>Decisions needed:</b> Approve keeping the prescription database offline until checked. Approve informing our lawyer now.","<b>Next update:</b> 06:00."],arx:"الحقائق بالأوقات، وافصل اللي ما تعرفه، وبدون مصطلحات تقنية، وتحت 120 كلمة.",keys:["five headings in order","facts with times","unknowns stated","plain language","≤120 words"]}]);
+
+/* ===== FINAL 2026 ===== */
+written("f26w",[
+{tag:"L4 · Crypto II",q:"Explain how asymmetric cryptography solves the key distribution problem.",ar:"كيف التشفير اللاتماثلي يحل مشكلة توزيع المفتاح؟",model:["Each person has a <b>key pair</b>: a <b>public key</b> that anyone can have, and a <b>private key</b> that only they keep.","To send a secret, I encrypt with the <b>receiver's public key</b>. Only the receiver's private key can decrypt it.","So we never need to send a secret key over the network first."],arx:"كل واحد عنده مفتاح عام ومفتاح خاص. أشفّر بالعام حق المستلم، وما يفكها إلا الخاص حقه، فما نحتاج نرسل مفتاح سري.",keys:["public + private key","encrypt with receiver's public key","no shared secret needed"]},
+{tag:"L4 · Crypto II",q:"How does a digital signature provide authenticity, integrity and non-repudiation?",ar:"كيف التوقيع الرقمي يعطي الثلاث خصائص؟",model:["The sender <b>hashes</b> the message and encrypts the hash with his <b>private key</b>. The receiver decrypts it with the sender's <b>public key</b> and compares hashes.","<b>Authenticity:</b> only the private-key owner could make it.","<b>Integrity:</b> any change in the message changes the hash.","<b>Non-repudiation:</b> the sender cannot deny signing it."],arx:"هاش + مفتاح خاص. فقط صاحب المفتاح يقدر يوقّع، وأي تغيير يغيّر الهاش، وما يقدر ينكر.",keys:["hash","private key to sign","public key to verify","authenticity / integrity / non-repudiation"]},
+{tag:"L4 · Crypto II",q:"Why do real systems like HTTPS use hybrid cryptography?",ar:"ليش HTTPS يستخدم التشفير الهجين؟",model:["Asymmetric crypto is <b>slow</b> but solves key exchange and proves identity. Symmetric crypto is <b>fast</b> but needs a shared key.","So HTTPS uses <b>asymmetric + certificates</b> to check the server and agree on a <b>session key</b>, then <b>symmetric</b> encryption for the actual traffic."],arx:"اللاتماثلي للثقة وتبادل المفتاح، والمتماثل السريع للبيانات.",keys:["asymmetric = slow, trust & key exchange","symmetric = fast, bulk data","session key"]},
+{tag:"L4 · Crypto II",q:"What is «harvest now, decrypt later» and why migrate to post-quantum crypto now?",ar:"وش معنى «اسرق الحين وفك بعدين»؟",model:["Attackers <b>steal encrypted data today</b> and keep it until quantum computers can break RSA.","Data that must stay secret for many years (medical, government, trade secrets) is already at risk, so we must move to post-quantum algorithms like <b>ML-KEM</b> now."],arx:"يسرقون الحين ويفكون لما يجي الكوانتم، فالبيانات طويلة السرية لازم تنحمى الحين.",keys:["steal today, decrypt later","quantum breaks RSA","long-term sensitive data","ML-KEM"]},
+{tag:"L5 · Threats",q:"Compare internal and external threats. Which often has higher impact and why?",ar:"قارن بين التهديد الداخلي والخارجي.",model:["<b>Internal:</b> malicious or negligent insiders (employees, contractors).","<b>External:</b> hackers, hacktivists, cybercrime groups, nation-states. They must first get in.","Insiders often have <b>higher impact</b> because their access is <b>already legitimate</b>."],arx:"الداخلي عنده صلاحيات شرعية فتأثيره أعلى غالباً، والخارجي لازم يدخل أول.",keys:["malicious / negligent insider","external must gain access first","legitimate access = higher impact"]},
+{tag:"L5 · Threats",q:"Name the four vulnerability categories with one example each.",ar:"اذكر أنواع الثغرات الأربعة مع مثال.",model:["<b>Software:</b> input validation error (e.g., Log4Shell).","<b>Configuration:</b> open ports or public cloud storage.","<b>Authentication & access:</b> weak passwords, missing MFA.","<b>Process & people:</b> late patching, no security training."],arx:"برمجية، إعدادات، إثبات وصلاحيات، إجراءات وبشر.",keys:["software","configuration","authentication & access","process & people"]},
+{tag:"L5 · Threats",q:"Explain the difference between the Cyber Kill Chain and MITRE ATT&CK.",ar:"الفرق بين Kill Chain و ATT&CK.",model:["The <b>Kill Chain</b> is a <b>linear</b> model with fixed stages: recon, delivery, exploitation, C2, actions.","<b>ATT&CK</b> is a <b>matrix</b> knowledge base of real attacker <b>tactics (what)</b> and <b>techniques (how)</b>. Attackers can skip or repeat steps.","Teams use ATT&CK as a shared language (e.g., T1486 = data encrypted)."],arx:"Kill Chain خطي بمراحل ثابتة، و ATT&CK مصفوفة تكتيكات وتقنيات.",keys:["linear vs matrix","tactic = what, technique = how","shared language"]},
+{tag:"L6 · Risk",q:"Compare qualitative and quantitative risk assessment.",ar:"قارن بين النوعي والكمي.",model:["Both use <b>Risk = Likelihood × Impact</b>.","<b>Qualitative:</b> Low/Medium/High (risk matrix). Fast, but subjective. Good for intangible assets.","<b>Quantitative:</b> money (SLE, ARO, ALE). Slower, but defensible for budgets. Good for tangible assets."],arx:"النوعي كلمات وسريع وشخصي، والكمي فلوس وأبطأ ويقنع الإدارة.",keys:["likelihood × impact","matrix / subjective","SLE ARO ALE / defensible"]},
+{tag:"L6 · Risk",q:"List the four risk control strategies with an example of each.",ar:"اذكر استراتيجيات التحكم الأربع مع مثال.",model:["<b>Avoid:</b> stop the risky activity (shut down an unused service).","<b>Mitigate:</b> reduce it (firewall, patching, MFA).","<b>Transfer:</b> move the loss to others (cyber insurance).","<b>Accept:</b> keep it because fixing costs more than the loss."],arx:"تجنّب، تخفيف، نقل، قبول.",keys:["avoid","mitigate","transfer","accept"]},
+{tag:"L7 · Security Ops",q:"Explain how SIEM, EDR and SOAR work together in a SOC.",ar:"كيف تشتغل الأدوات الثلاث مع بعض؟",model:["<b>SIEM detects:</b> collects logs from everywhere and correlates them (e.g., 500 failed logins from one IP).","<b>SOAR decides:</b> runs a ready playbook automatically.","<b>EDR acts:</b> on the endpoint, it isolates the device or blocks the process.","This cuts response time from hours to seconds."],arx:"SIEM يكتشف ← SOAR يقرر ← EDR ينفّذ.",keys:["SIEM correlates logs","SOAR playbook","EDR isolates endpoint"]},
+{tag:"L7 · Security Ops",q:"How would segmentation and least privilege have limited the Target 2013 breach?",ar:"كيف كان التقسيم والصلاحيات الأقل بيحدّون من اختراق Target؟",model:["Attackers used a stolen <b>HVAC vendor</b> password and moved through a <b>flat network</b> to the payment systems.","<b>Least privilege</b> would limit the vendor account to HVAC systems only.","<b>Segmentation</b> with firewall rules would block traffic from the HVAC zone to the POS zone, stopping <b>lateral movement</b>."],arx:"الحساب يوصل للتكييف بس، والجدار الناري يمنع منطقة التكييف تكلم منطقة الدفع.",keys:["flat network","least privilege","block HVAC → POS","lateral movement"]},
+{tag:"L8 · Incident Response",q:"What is the difference between an event and an incident? Give an example of each.",ar:"الفرق بين الحدث والحادثة.",model:["An <b>event</b> is anything that happens and is logged; it does not cause harm (e.g., 40 failed logins, all rejected).","An <b>incident</b> actually or almost harms <b>confidentiality, integrity or availability</b>, or breaks policy (e.g., files encrypted by ransomware)."],arx:"الحدث ما فيه ضرر، والحادثة فيها ضرر فعلي أو قريب على CIA.",keys:["event = logged, no harm","incident = threatens CIA","example of each"]},
+{tag:"L8 · Incident Response",q:"Why is EDR network isolation (power ON) usually the first containment step, not powering off?",ar:"ليش العزل والجهاز شغّال أفضل من الإطفاء؟",model:["Isolation <b>stops the spread</b> but keeps <b>memory and disk evidence</b>.","It is <b>easy to undo</b> (one click).","Powering off <b>loses the RAM evidence</b>, and RAM is the most volatile evidence."],arx:"العزل يوقف الانتشار ويحفظ الأدلة وسهل التراجع، والإطفاء يمسح الذاكرة.",keys:["stops spread","keeps evidence","reversible","power off loses RAM"]},
+{tag:"Assignment 1",q:"Name two weaknesses that let the attacker into Marjan Pharmacy.",ar:"من الأسايمنت: الثغرتين.",model:["1. The contractor account <b>m.haddad was never disabled</b> after he left, and it was still a <b>Domain Admin</b>.","2. The internet-facing gateway <b>RDGW-01 had no MFA</b>."],arx:"حساب مقاول ما انقفل وعنده صلاحيات عالية + بوابة بدون MFA.",keys:["old account not disabled","Domain Admin","no MFA"]}]);
+calc("f26c",[
+{q:"A file server costs $30,000 in hardware; the data is worth $50,000 to the company; reputation exposure is $20,000. Asset value?",ar:"اجمع القيم.",a:100000,h:"30,000 + 50,000 + 20,000"},
+{q:"A breach costs $25,000 to fix on that $100,000 asset. EF? (decimal)",ar:"",a:0.25,h:"25,000 ÷ 100,000"},
+{q:"SLE?",ar:"",a:25000,h:"100,000 × 0.25"},
+{q:"The breach happens every 36 months. ARO?",ar:"12 ÷ الشهور",a:0.333,tol:0.005,h:"12 ÷ 36 ≈ 0.33"},
+{q:"ALE (use ARO = 1/3)?",ar:"",a:8333,tol:5,h:"25,000 × 1/3 ≈ 8,333"},
+{q:"A laptop is worth $2,000. Theft: EF 100%, three times in 6 years. ALE?",ar:"",a:1000,h:"SLE = 2,000، ARO = 3 ÷ 6 = 0.5"},
+{q:"ALE before a control = $60,000. After = $15,000. The control costs $30,000/year. Net benefit?",ar:"هل الحماية تستاهل؟",a:15000,h:"(60,000 − 15,000) − 30,000 = 15,000 > 0 → worth it"},
+{q:"ALE before = $4,000. After = $1,000. The control costs $5,000/year. Net benefit?",ar:"",a:-2000,h:"(4,000 − 1,000) − 5,000 = −2,000 → not worth it, Accept"},
+{q:"ALE = $45,000 and ARO = 1.5. SLE?",ar:"مسألة عكسية",a:30000,h:"SLE = ALE ÷ ARO"},
+{q:"SLE = $80,000 and EF = 0.4. Asset value?",ar:"مسألة عكسية",a:200000,h:"AV = SLE ÷ EF"},
+{q:"Personal data breach confirmed Monday 14:00. SDAIA 72-hour deadline: what hour on Thursday? (write 14)",ar:"72 ساعة من الاثنين 14:00 = الخميس الساعة كم؟",a:14,h:"Mon 14:00 + 24 = Tue, + 48 = Wed, + 72 = Thu 14:00"}]);
+
+/* ===== FINAL 2024 ===== */
+const D1=["Prohibits specific applications from running","Evaluates an object's intended actions before execution","Monitors hosts for suspicious activities and anomalies","Combines firewall and advanced filtering functions"];
+const D2=["Hashing","Alice's private key","Bob's public key"];
+const D3=["Enforces access based on predefined rules","Grants access at the discretion of the owner","Assigns permissions based on roles","Uses security labels and policies for strict control"];
+const D4=["Based on unique physical characteristics","Stores data but cannot process it","Includes an embedded microprocessor","Uses meaningful, personalized statements"];
+const D5=["Protects data in cookies by transmitting over HTTPS","Processes data closer to its source to reduce latency","Uses random characters to hide original data","Verifies the integrity of files or data"];
+quiz("fq1",[
+{q:"HIDS",ar:"Host IDS: يراقب الجهاز نفسه",o:D1,a:2,w:"H = Host. يراقب الجهاز ويكشف أي شي غريب"},
+{q:"Behaviour-based malware detection",ar:"الكشف بالسلوك",o:D1,a:1,w:"يشوف وش البرنامج ناوي يسوي قبل ما يشتغل"},
+{q:"Application block list",ar:"قائمة حظر التطبيقات",o:D1,a:0,w:"Block = يمنع برامج معينة تشتغل"},
+{q:"Next-generation firewall (NGFW)",ar:"الجدار الناري الحديث",o:D1,a:3,w:"NGFW = جدار ناري + فلترة متقدمة (أمن المطار 🛫)"},
+{q:"Ensures that a message was not altered",ar:"يتأكد إن الرسالة ما تغيرت",o:D2,a:0,w:"Hash = السلامة (Integrity)"},
+{q:"Verifies the sender of the message",ar:"يتأكد مين المرسل",o:D2,a:1,w:"التوقيع = المرسل يوقّع بمفتاحه الخاص. Alice هي المرسلة",hint:"المرسل يثبت نفسه بشي ما يملكه غيره"},
+{q:"Keeps the message confidential",ar:"يخلي الرسالة سرية",o:D2,a:2,w:"السرية = نشفّر بمفتاح المستلم العام، فما يفكها إلا Bob",hint:"مين المستلم؟ نشفّر بمفتاحه العام"},
+{q:"DAC",ar:"صاحب الملف يقرر",o:D3,a:1,w:"Discretion of the owner = DAC"},
+{q:"MAC",ar:"تصنيفات ثابتة",o:D3,a:3,w:"Security labels = MAC"},
+{q:"RBAC",ar:"حسب الوظيفة",o:D3,a:2,w:"Roles = RBAC"},
+{q:"RuBAC (Rule-based)",ar:"حسب القواعد",o:D3,a:0,w:"Rules = RuBAC"},
+{q:"Biometric authentication",ar:"البصمة",o:D4,a:0,w:"جسمك = physical characteristics"},
+{q:"Smart tokens",ar:"البطاقة الذكية",o:D4,a:2,w:"Smart = فيها معالج صغير (microprocessor)"},
+{q:"Passphrase",ar:"جملة سر",o:D4,a:3,w:"جملة لها معنى = meaningful statements"},
+{q:"Memory card",ar:"بطاقة ذاكرة",o:D4,a:1,w:"Memory = تخزّن بس وما تعالج"},
+{q:"Fog computing",ar:"الحوسبة الضبابية",o:D5,a:1,w:"Fog قريب من الأرض = يعالج البيانات قريب من مصدرها"},
+{q:"Obfuscation",ar:"التمويه",o:D5,a:2,w:"يخفي البيانات بحروف عشوائية"},
+{q:"Secure cookies",ar:"الكوكيز الآمنة",o:D5,a:0,w:"Secure = ترسل عبر HTTPS بس"},
+{q:"Hash function",ar:"دالة الهاش",o:D5,a:3,w:"Hash = يتأكد إن البيانات ما تغيرت (Integrity)"}]);
+function written(id,items){$(id).innerHTML=items.map((x,k)=>`<div class="wq"><div class="tag">${x.tag}</div><p class="qq">${x.q}</p><p class="ar" style="margin:0;color:var(--mute)">${x.ar}</p>${x.pick?`<div class="opts" data-k="${k}">${x.pick.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div><p class="fb ar"></p>`:""}<textarea aria-label="Your practice answer" placeholder="Write your answer here (practice)"></textarea><button class="sh" style="margin-top:8px">Show model answer · الجواب النموذجي</button><div class="model"><div>${x.model.map(l=>`<p class="en">${l}</p>`).join("")}</div><p class="ar" style="margin:8px 0 0">${x.arx}</p><div class="keys">${x.keys.map(t=>`<span>${t}</span>`).join("")}</div></div></div>`).join("");
+$(id).querySelectorAll(".wq").forEach((c,k)=>{const x=items[k];c.querySelector(".sh").onclick=()=>c.querySelector(".model").classList.toggle("on");
+if(x.pick){let done=false;const fb=c.querySelector(".fb");c.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(done)return;const j=+b.dataset.j;if(j===x.pick.a){done=true;b.classList.add("ok");addXP(10);fb.className="fb ar g";fb.textContent="✓ +10 XP · "+x.pick.w}else{b.classList.add("bad");b.disabled=true;fb.className="fb ar r";fb.textContent="✗ "+(x.pick.no||"فكر مرة ثانية")}})}})}
+written("fq2",[
+{tag:"Q2 a · 3 pts",q:"Define the attack surface and name its three components (SANS).",ar:"عرّف سطح الهجوم واذكر أقسامه الثلاثة.",
+model:["<b>Attack surface</b> = all the points where a hacker can attack or enter a system.","1. <b>Network</b> attack surface","2. <b>Software</b> attack surface","3. <b>Human</b> attack surface"],arx:"سطح الهجوم = كل الأبواب اللي يقدر الهاكر يدخل منها. الأقسام: الشبكة، البرامج، البشر.",keys:["all entry points","Network","Software","Human"]},
+{tag:"Q2 b · 3 pts",q:"Explain the difference between signature-based, heuristic-based, and behavior-based malware detection.",ar:"اشرح الفرق بين الأنواع الثلاثة.",
+model:["<b>Signature-based:</b> compares files with a list of <b>known</b> malware. It cannot find new malware.","<b>Heuristic-based:</b> looks at the <b>code</b> for suspicious features, so it can find <b>new versions</b> of malware.","<b>Behavior-based:</b> watches <b>what the program does</b>. If it acts suspiciously, it is blocked, even if it is new."],arx:"التوقيع = يقارن ببصمات معروفة. Heuristic = يحلل شكل الكود. السلوك = يراقب وش يسوي البرنامج.",keys:["known","code","actions"]},
+{tag:"Q2 c · 4 pts",q:"A company sees unusual spikes in bandwidth usage and suspects malware. Which detection method is most effective, and why?",ar:"ارتفاع غريب في استهلاك الإنترنت. أي طريقة أفضل وليش؟",pick:{o:["Signature-based","Heuristic-based","Behavior-based"],a:2,w:"الارتفاع الغريب = تصرف غريب، يعني سلوك",no:"فكر: الشي الغريب هنا هو ملف ولا تصرف؟"},
+model:["<b>Behavior-based.</b>","The bandwidth spike is <b>unusual behavior</b>. Behavior-based detection watches activity and flags anything abnormal.","It does not need a known signature, so it can catch <b>new or unknown</b> malware too."],arx:"لأن المشكلة تصرف غريب (استهلاك عالي)، والكشف بالسلوك يمسك التصرفات الغريبة حتى لو البرنامج جديد.",keys:["Behavior-based","unusual activity","no signature needed","new malware"]}]);
+written("fq3",[
+{tag:"Q3 a · 2 pts",q:"How does RBAC streamline access management in an organization?",ar:"كيف RBAC يسهّل إدارة الصلاحيات؟",
+model:["In RBAC, permissions are given to <b>roles</b> (jobs), not to each person.","A new employee just gets a role and receives all its permissions at once. If they change jobs, we only change the role.","This saves time, reduces mistakes, and makes access easy to check."],arx:"الصلاحيات تنعطى للوظيفة مو للشخص. موظف جديد؟ تعطيه الوظيفة وخلاص. يوفر وقت ويقلل الأخطاء.",keys:["roles not people","new employee = assign role","less mistakes"]},
+{tag:"Q3 b · 2 pts",q:"Zero Trust with micro-segmentation and MFA. How do they improve security?",ar:"Zero Trust مع تقسيم دقيق و MFA. كيف يحسنون الأمان؟",
+model:["Zero Trust means <b>never trust, always verify</b>.","<b>Micro-segmentation</b> divides the network into small zones, so if a hacker gets in, he cannot move to other parts (no lateral movement).","<b>MFA</b> asks for 2 or more proofs, so a stolen password alone is not enough."],arx:"لا تثق بأحد. التقسيم يحبس الهاكر في منطقة صغيرة. و MFA يخلي الباسورد المسروق ما يكفي.",keys:["never trust, always verify","small zones","no lateral movement","stolen password not enough"]},
+{tag:"Q3 c · 3 pts",q:"Library: students borrow only on weekdays; faculty have extended privileges. Which access control model?",ar:"الطلاب يستعيرون أيام الأسبوع بس، والدكاترة صلاحيات أكثر. أي نموذج؟",pick:{o:["DAC","MAC","RBAC","ABAC"],a:3,w:"فيه شيئين: الدور (طالب أو دكتور) + الوقت (أيام الأسبوع) = ABAC",no:"فيه شرط وقت (weekdays). أي نموذج يتعامل مع الوقت؟"},
+model:["<b>ABAC (Attribute-Based Access Control).</b>","Access depends on <b>more than one attribute</b>: the user's role (student or faculty) <b>and</b> the time (weekdays).","RBAC alone only looks at the role, so it cannot handle the weekday rule."],arx:"ABAC لأن القرار يعتمد على الدور والوقت مع بعض. RBAC لحاله ما يعرف يتعامل مع شرط الأيام.",keys:["ABAC","role + time","RBAC alone is not enough"]},
+{tag:"Q3 d · 3 pts",q:"Files are tagged with security levels; rights are predefined and cannot be changed by employees or owners. Which model?",ar:"ملفات لها مستويات سرية، والصلاحيات ثابتة وما أحد يغيرها. أي نموذج؟",pick:{o:["DAC","MAC","RBAC","ABAC"],a:1,w:"labels + ما أحد يغيّر = MAC",no:"فخ! ركّز على: security level + cannot be altered by owners"},
+model:["<b>MAC (Mandatory Access Control).</b>","Each file has a <b>security label</b> (level), and access is set by a <b>central authority</b>.","Users and owners <b>cannot change</b> the permissions, which gives strict control."],arx:"MAC لأن كل ملف له تصنيف، والصلاحيات تحددها جهة عليا، وما أحد يقدر يغيرها حتى صاحب الملف.",keys:["MAC","security labels","central authority","owners cannot change"]}]);
+written("fq4",[
+{tag:"Q4 a · 2 pts",q:"Eve and Mallory try to forge a message with the same hash as Alice's. Why is this infeasible if the hash is collision-free?",ar:"ليش مستحيل يزورون رسالة لها نفس الهاش؟",
+model:["A collision-free hash means it is practically <b>impossible to find two different messages with the same hash</b>.","There are too many possible hash values, so it would take <b>millions of years</b> of trying.","Also, any small change in the message <b>changes the hash completely</b>."],arx:"لأن ما فيه رسالتين مختلفتين يطلع لهم نفس الهاش. التجربة تاخذ ملايين السنين، وأي تغيير صغير يغير الهاش كامل.",keys:["no two messages = same hash","too many tries","small change = new hash"]},
+{tag:"Q4 b · 2 pts",q:"Two employees use the same password and there is no salt. What problems happen, and how does salt help?",ar:"موظفين نفس الباسورد وبدون Salt. وش المشكلة وكيف الـ Salt يحلها؟",
+model:["<b>Problem:</b> same password gives the <b>same hash</b>. If a hacker cracks one, he gets both. He can also use <b>rainbow tables</b> (ready lists of hashes).","<b>Salt</b> adds a <b>random value</b> to each password before hashing, so the two hashes become <b>different</b>.","Now rainbow tables do not work, and each password must be cracked alone."],arx:"بدون Salt: نفس الباسورد = نفس الهاش، فتكسر واحد تاخذ الثاني. الـ Salt يضيف قيمة عشوائية فيصير الهاش مختلف.",keys:["same hash","rainbow tables","random value","different hashes"]},
+{tag:"Q4 c-i · 2 pts",q:"E-commerce company: scalable infrastructure, full control over the application stack, minimal hardware management. Which cloud model?",ar:"شركة تبغى توسع، وتحكم كامل في البرامج، وبدون إدارة أجهزة. أي نموذج سحابي؟",pick:{o:["SaaS","PaaS","IaaS"],a:2,w:"تحكم كامل في الـ OS والبرامج + المزود يهتم بالأجهزة = IaaS",no:"اللي يبغى تحكم كامل يحتاج يتحكم حتى في الـ OS"},
+model:["<b>IaaS (Infrastructure as a Service).</b>","The provider manages the <b>hardware</b> and it can <b>scale</b> easily.","The company still has <b>full control</b> over the operating system and applications."],arx:"IaaS: المزود يدير الأجهزة ويتوسع حسب الضغط، والشركة تتحكم كامل في النظام والبرامج.",keys:["IaaS","provider = hardware","company = full control","scalable"]}]);
+const RS=["Client","Shared","Cloud Provider"];
+quiz("fq4t",[
+{q:"Data",ar:"البيانات",o:RS,a:0,w:"Client: بيانات الشركة مسؤوليتها هي"},
+{q:"Endpoints",ar:"الأجهزة الطرفية",o:RS,a:0,w:"Client: أجهزة موظفي الشركة"},
+{q:"Identity Management",ar:"إدارة الهويات",o:RS,a:0,w:"Client: الشركة تدير مستخدميها وصلاحياتهم"},
+{q:"Application",ar:"التطبيق",o:RS,a:0,w:"Client: الشركة تبني وتشغّل التطبيق"},
+{q:"Network Control",ar:"التحكم بالشبكة",o:RS,a:0,w:"Client في IaaS: الشركة تضبط الجدار الناري وقواعد الشبكة. (بعض الجداول تكتبها Shared، فاكتب Client وقل إن المزود يحمي الشبكة الفيزيائية)"},
+{q:"Operating System",ar:"نظام التشغيل",o:RS,a:0,w:"Client: في IaaS الشركة تثبت النظام وتحدّثه"},
+{q:"Physical Infrastructure",ar:"البنية التحتية الفيزيائية",o:RS,a:2,w:"Cloud Provider: المزود يملك مراكز البيانات والأجهزة"}]);
+
+paint();
+}
+</script>
+</body>
+</html>
