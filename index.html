@@ -620,9 +620,23 @@ terms("t2a",[
 ["NGFW · Next-Gen","Filtering + proxy + threat intelligence, all in one. Complete, but expensive and complex.","يجمع كل شي مع معلومات عن التهديدات. شامل، بس غالي ومعقد.",""]]);
 terms("t2b",[
 ["Network Segmentation","Split the network into separate zones.","تقسيم الشبكة لمناطق منفصلة. لو منطقة انخترقت، الباقي ما يتأثر تلقائياً.","Payments ≠ Guest Wi-Fi ≠ HVAC/IoT"],
-["DMZ","A buffer zone for public servers, away from the inside network.","منطقة عازلة للسيرفرات العامة، بعيدة عن الشبكة الداخلية الحساسة.","Your public website lives here."],
-["Lateral movement","A hacker moving from one machine to another inside your network.","الهاكر يتنقل من جهاز لجهاز داخل شبكتك.","Segmentation is the control that stops it."],
+["DMZ","A buffer zone for public servers, away from the inside network.","منطقة عازلة للسيرفرات العامة، بعيدة عن الشبكة الداخلية الحساسة.","Your public website lives here.","<p>🏠 <b>DMZ = مجلس الضيوف</b></p><p>الضيف يدخل <b>المجلس</b> اللي عند الباب، بس ما يدخل <b>داخل البيت</b> عند العايلة. والسيرفر العام (الموقع، الإيميل) هو المجلس: الكل من الإنترنت يوصله، بس ما يوصل للشبكة الداخلية.</p><ul><li><b>Internet</b> ← 🧱 جدار ← <b>DMZ</b> (المجلس) ← 🧱 جدار ← <b>Internal</b> (داخل البيت)</li><li>لو الهاكر اخترق الموقع، يبقى <b>محبوس في المجلس</b> وما يتنقل للداخل (<b>lateral movement</b>).</li></ul><p>🔗 <b>الربط:</b> DMZ نوع من <b>Segmentation</b> (تقسيم الشبكة)، و<b>الجدار الناري</b> هو الباب بين المناطق. و<b>Flat network</b> = بيت بدون مجلس، الضيف يدخل لين غرفة النوم.<br><span dir=ltr>DMZ = public zone · Segmentation keeps the hacker there · Firewall is the door.</span></p><p>🧠 <b>في الاختبار:</b> شفت <b>public server / website</b> = <b>DMZ</b>.</p>"],
+["Lateral movement","A hacker moving from one machine to another inside your network.","الهاكر يتنقل من جهاز لجهاز داخل شبكتك.","Segmentation is the control that stops it.","<p>🚪 <b>Lateral movement = الحرامي يتنقل بين الغرف</b></p><ul><li><b>Flat network</b> = بيت بدون أبواب، يوصل لكل غرفة.</li><li><b>Segmentation</b> + <b>الجدار الناري</b> = أبواب مقفلة بين الغرف، تمنعه يتنقل.</li><li><b>DMZ</b> = يبقى محبوس في المجلس.</li></ul><p>📌 <b>Target 2013:</b> دخل من التكييف (HVAC) وتنقّل لين أنظمة الدفع (POS).</p><p>🧠 <b>في الاختبار:</b> «What does segmentation stop?» = <b>Lateral movement</b>.<br><span dir=ltr>Flat = easy to move · Segmented = stuck.</span></p><p>🎮 <b>جرّبها:</b> أنت الهاكر، اضغط على الأجهزة.</p><div class=\"lm\"></div>"],
 ["Flat network","No zones. Everything can talk to everything.","شبكة بدون تقسيم. كل شي يكلم كل شي.","This is what Target had in 2013."]]);
+(function(){const el=document.querySelector(".lm");if(!el)return;
+const Z=[["❄️","HVAC","IoT"],["💻","Office PC","Office"],["🖨️","Printer","Office"],["💳","POS","Payments"]];
+let seg=false,at=0,won={},paid=false;
+function draw(msg,c){el.innerHTML=`<div class="simtabs"><button data-m="0" class="${seg?"":"on"}">Flat · بدون تقسيم</button><button data-m="1" class="${seg?"on":""}">Segmented · مع تقسيم</button></div><div class="slots" style="grid-template-columns:1fr 1fr" dir="ltr">${Z.map((z,k)=>`<button class="slot${k===at?" f":""}" data-k="${k}" style="flex-direction:column">${z[0]} ${z[1]}<small style="color:var(--mute)">${seg?"Zone: "+z[2]:"No zones"}</small>${k===at?"💀":""}</button>`).join("")}</div><p class="fb ar ${c||""}">${msg}</p><button data-r="1">↺ Reset · من جديد</button>`}
+const start=()=>{at=0;draw("💀 الهاكر دخل من جهاز التكييف. اضغط على أي جهاز عشان يتنقل له، وحاول توصل لأنظمة الدفع 💳.")};
+function check(){if(won.f&&won.s&&!paid){paid=true;addXP(20)}}
+el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.m){seg=b.dataset.m==="1";start();return}
+if(b.dataset.r){start();return}
+const k=+b.dataset.k;if(k===at)return;
+if(seg&&Z[k][2]!==Z[at][2]){draw(`🧱 الجدار الناري منع الهاكر! هو محبوس في منطقة ${Z[at][2]}، وما يقدر يروح لـ ${Z[k][1]}. هذا اللي يسويه الـ Segmentation.`,"g");won.s=1;check();return}
+at=k;if(k===3){draw("☠️ وصل لأنظمة الدفع وسرق البطاقات! الشبكة Flat فتنقّل بسهولة = Lateral movement. جرّب الحين Segmented.","r");won.f=1;check()}
+else draw(`☠️ تنقّل لـ ${Z[k][1]}. كمّل لين توصل 💳 POS.`,"r")};
+start()})();
 const FW=["Packet Filtering","Application Proxy","NGFW"];
 quiz("g2",[
 {q:"Fast and cheap, but can't track connections.",ar:"سريع ورخيص بس ما يتابع الاتصالات.",o:FW,a:0,w:"stateless = Packet filtering"},
@@ -1150,7 +1164,7 @@ const H=["Authentication factors","Authorization models","Firewall types","Segme
 const GO={"Something you KNOW":"f-q1","EDR":"f-q1","Threat domains":"f-q2","4 vulnerability types":"f-q2","Something you HAVE":"f-q1","Something you ARE":"f-q1","Authentication factors":"f-q1","DAC":"f-q1","NGFW":"f-q1","Firewall types":"f-q1","For confidentiality":"f-q1","For authenticity":"f-q1","Digital signature":"f-q1","3 properties":"f-q1","Key pairs":"f-q1","Which key?":"f-q1","Digital signatures":"f-q1","Signature vs Behavior":"f-q2"};
 const go=id=>{const t=document.getElementById(id);if(!t)return;t.scrollIntoView({behavior:"smooth",block:"start"});t.classList.add("flash24");setTimeout(()=>t.classList.remove("flash24"),2000)};
 const chip=k=>{const s=document.createElement("span");s.className="star24";s.textContent="⭐ 2024";const id=GO[k]||"f-q3";s.title="جا في فاينل 2024، اضغط عشان تروح للسؤال";s.setAttribute("role","link");s.tabIndex=0;s.onclick=e=>{e.stopPropagation();go(id)};s.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(id)}};return s};
-document.querySelectorAll(".term h4").forEach(h=>{const t=h.textContent.trim();const m=T.find(x=>t===x||t.startsWith(x+" ")||t.startsWith(x+"\u00a0"));if(m){h.appendChild(chip(m));h.closest(".term").classList.add("hot24")}});
+document.querySelectorAll(".term h4").forEach(h=>{const t=h.textContent.replace(/[?؟]/g,"").trim();const m=T.find(x=>t===x||t.startsWith(x+" ")||t.startsWith(x+"\u00a0"));if(m){h.appendChild(chip(m));h.closest(".term").classList.add("hot24")}});
 document.querySelectorAll("h3.part").forEach(h=>{if(h.closest("#final-2024"))return;const m=H.find(x=>h.textContent.includes(x));if(m)h.appendChild(chip(m))});
 document.querySelectorAll(".menu a").forEach(a=>{if(a.textContent.startsWith("⭐ Final 2026"))a.textContent=a.textContent.replace("⭐","📄");if(H.some(x=>a.textContent.includes(x)))a.append(" ⭐")});
 const first=document.querySelector("section.stage .wrap");
