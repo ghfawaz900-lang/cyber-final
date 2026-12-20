@@ -1032,6 +1032,24 @@ const first=document.querySelector("section.stage .wrap");
 if(first){const d=document.createElement("div");d.className="legend24 ar";d.innerHTML="⭐ <b>2024</b> = هذا الموضوع جا في فاينل 2024. ركّز عليه!";const sh=first.querySelector(".shead");sh?sh.after(d):first.prepend(d)}
 })();
 </script>
+<!-- TODO LIST -->
+<style>#todo{border-bottom:1px solid var(--line)}#todo .wrap{padding-top:26px;padding-bottom:26px}#todo h2{font-size:clamp(24px,3vw,32px);margin:0}#todo .bar{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:12px 0 4px}#todo .bar i{display:block;height:100%;width:0;background:var(--grn);transition:width .3s}#todo .pc{font-family:"Chakra Petch",sans-serif;color:var(--mute);font-size:14px}#todo ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}#todo li{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;user-select:none}#todo li .ck{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:16px;color:transparent}#todo li.on{border-color:var(--grn)}#todo li.on .ck{background:var(--grn);border-color:var(--grn);color:#0b1220}#todo li.on .t{text-decoration:line-through;color:var(--mute)}#todo li .t{flex:1;font-size:16px}#todo li .t small{display:block;color:var(--mute);font-size:13px}#todo li a{flex:none;font-size:13px;color:var(--cy);border:1px solid var(--line);border-radius:20px;padding:3px 10px;text-decoration:none}#todo .done{display:none;margin-top:12px;color:var(--grn);font-size:17px}#todo .done.on{display:block}</style>
+<script>
+(function(){
+const L=[["L4 · Crypto II","التشفير 2","#stage-7"],["L5 · Threat Landscape","التهديدات","#stage-8"],["L6 · Risk Management","إدارة المخاطر","#stage-5"],["L7 · Security Operations","العمليات الأمنية","#stage-1"],["L8 · Incident Response","الرد على الحوادث","#stage-6"],["Lab 4 · Risk calculations","اللاب 4","#stage-9"],["Assignment 1","الواجب 1","#stage-10"]];
+let d={};try{d=JSON.parse(localStorage.getItem("cyberTodo")||"{}")||{}}catch(e){}
+const s=document.createElement("section");s.id="todo";
+s.innerHTML=`<div class="wrap"><h2>✅ My study list</h2><p class="ar" style="margin:4px 0 0;color:var(--mute)">قائمة المهام: كل ما تخلص شي اضغط عليه وحط ✓</p><div class="bar"><i></i></div><div class="pc"></div><ul>${L.map((x,k)=>`<li data-k="${k}" role="checkbox" tabindex="0"><span class="ck">✓</span><span class="t">${x[0]}<small class="ar">${x[1]}</small></span><a href="${x[2]}">افتح ↓</a></li>`).join("")}</ul><div class="done ar">🏆 خلصت كل المهام! جاهز للفاينل</div></div>`;
+const hero=document.querySelector(".hero");const first=document.querySelector("section.stage");
+if(hero)hero.after(s);else if(first)first.before(s);else return;
+const paint=()=>{let n=0;s.querySelectorAll("li").forEach(li=>{const on=!!d[li.dataset.k];li.classList.toggle("on",on);li.setAttribute("aria-checked",on);if(on)n++});s.querySelector(".bar i").style.width=(n/L.length*100)+"%";s.querySelector(".pc").textContent=`${n} / ${L.length} done`;s.querySelector(".done").classList.toggle("on",n===L.length)};
+const tog=li=>{d[li.dataset.k]=!d[li.dataset.k];try{localStorage.setItem("cyberTodo",JSON.stringify(d))}catch(e){}paint()};
+s.querySelectorAll("li").forEach(li=>{li.onclick=e=>{if(e.target.closest("a"))return;tog(li)};li.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();tog(li)}}});
+s.querySelectorAll("li a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=document.querySelector(a.getAttribute("href"));if(t)t.scrollIntoView({behavior:"smooth"})}));
+paint();
+})();
+</script>
 </body>
+
 
 </html>
