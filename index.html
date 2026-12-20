@@ -43,7 +43,7 @@ nav .wrap{display:flex;align-items:center;gap:14px;height:60px}
 <details class="dd"><summary>L4 · Crypto II ▾</summary><div class="menu"><a href="#w4-keys">Key pairs</a><a href="#w4-sim">▶ Key simulation</a><a href="#w4-which">▶ Which key?</a><a href="#w4-sig">Signatures &amp; PKI</a><a href="#w4-quantum">Quantum threat</a><a href="#w4-boss">🏆 Boss</a></div></details>
 <details class="dd"><summary>L5 · Threats ▾</summary><div class="menu"><a href="#w5-domains">Domains &amp; vulnerabilities</a><a href="#w5-sim">▶ Attack simulation</a><a href="#w5-se">Social engineering</a><a href="#w5-actors">Malware &amp; actors</a><a href="#w5-kill">Kill Chain &amp; ATT&amp;CK</a><a href="#w5-boss">🏆 Boss</a></div></details>
 <details class="dd"><summary>L6 · Risk ▾</summary><div class="menu"><a href="#w6-learn">Process &amp; strategies</a><a href="#w6-formulas">SLE · ARO · ALE formulas</a><a href="#w6-rmf">NIST RMF · VA/PT · CVSS</a><a href="#w6-blitz">▶ Concept blitz</a><a href="#w6-calc">▶ Calculator challenge</a><a href="#w6-order">▶ Order NIST RMF</a><a href="#w6-boss">🏆 Boss: CVSS 6.5</a><a href="#stage-9">🧮 Lab 4</a></div></details>
-<details class="dd"><summary>L7 · Security Ops ▾</summary><div class="menu"><a href="#stage-1">1 · Access Control</a><a href="#stage-2">2 · Firewalls &amp; Segmentation</a><a href="#fw-speed">⏱️ Firewall speed run</a><a href="#stage-3">3 · VPN &amp; PKI</a><a href="#stage-4">4 · SOC Tools</a></div></details>
+<details class="dd"><summary>L7 · Security Ops ▾</summary><div class="menu"><a href="#stage-1">1 · Access Control</a><a href="#l7-mech">· The 4 mechanisms</a><a href="#l7-authn">· Authentication factors</a><a href="#l7-authz">· Authorization models</a><a href="#l7-guard">▶ Hospital guard</a><a href="#l7-boss1">🏆 Boss: the badge</a><a href="#stage-2">2 · Firewalls &amp; Segmentation</a><a href="#fw-speed">⏱️ Firewall speed run</a><a href="#stage-3">3 · VPN &amp; PKI</a><a href="#stage-4">4 · SOC Tools</a></div></details>
 <details class="dd"><summary>L8 · Incident Response ▾</summary><div class="menu"><a href="#w12-learn">Basics &amp; roles</a><a href="#w12-event">▶ Event or incident?</a><a href="#w12-sev">▶ Severity P1–P4</a><a href="#w12-frame">Frameworks</a><a href="#w12-chain">▶ Attack chain</a><a href="#w12-evidence">Evidence &amp; containment</a><a href="#w12-vol">▶ Order of volatility</a><a href="#w12-contain">▶ Containment</a><a href="#w12-boss">🏆 Boss</a><a href="#w12-erad">▶ Eradication</a><a href="#w12-comm">Communication &amp; SITREP</a><a href="#stage-10">📝 Assignment 1</a></div></details>
 <details class="dd"><summary>Exams ▾</summary><div class="menu"><a href="#stage-10">📝 Assignment 1</a><a href="#stage-9">🧮 Lab 4</a><a href="#f26-short">⭐ Final 2026: short answers</a><a href="#f26-calc">⭐ Final 2026: calculations</a><a href="#f-q1">2024 · Q1 Matching</a><a href="#f-q2">2024 · Q2</a><a href="#f-q3">2024 · Q3</a><a href="#f-q4">2024 · Q4</a></div></details>
 <a href="#finish">Finish</a></div>
@@ -294,11 +294,18 @@ reset(0);
 <section class="stage" id="stage-1"><div class="wrap">
 <div class="shead"><div><small>LECTURE 7 · Week 8 · STAGE 1 · Slides 3–8</small><h2>Access Control</h2><div class="ar">التحكم بالوصول: مين يدخل، ومين يطلع، وكيف نتأكد</div></div><span class="badge" id="b1">Not cleared</span></div>
 <div class="story"><p>🏥 A new hospital janitor's badge opens the <b>pharmacy</b>, the <b>ICU server room</b> and the <b>CEO's office</b>, after only one week. Nobody knows who allowed it.</p><p class="ar">عامل نظافة جديد في مستشفى، بطاقته تفتح الصيدلية وغرفة سيرفرات العناية المركزة ومكتب المدير، وله أسبوع بس. وما أحد يعرف مين سمح له. خلّ القصة في بالك، بنحلها في آخر المرحلة.</p></div>
-<h3 class="part"><i>LEARN</i> The 4 mechanisms · الآليات الأربع</h3><div class="terms" id="t1a"></div>
-<h3 class="part"><i>LEARN</i> Authentication factors · عوامل الإثبات</h3><div class="terms" id="t1b"></div>
-<h3 class="part"><i>LEARN</i> Authorization models · نماذج الصلاحيات</h3><div class="terms" id="t1c"></div>
-<h3 class="part"><i>PLAY</i> Hospital guard · حارس المستشفى</h3><div class="game" id="g1"></div>
-<h3 class="part"><i>BOSS</i> The badge that opened everything · البطاقة اللي تفتح كل شي</h3><div class="game" id="boss1"></div>
+<h3 class="part" id="l7-mech"><i>LEARN</i> The 4 mechanisms · الآليات الأربع</h3><div class="terms" id="t1a"></div>
+<h3 class="part" id="l7-authn"><i>LEARN</i> Authentication factors · عوامل الإثبات</h3><div class="terms" id="t1b"></div>
+<h3 class="part" id="l7-authz"><i>LEARN</i> Authorization models · نماذج الصلاحيات</h3><div class="terms" id="t1c"></div>
+<!--hooks-moved-into-cards--><template><p><b>اربطها بالحرف الأول عشان ما تنساها:</b> <b>D</b>AC = <b>D</b>ecide بنفسي (على كيفي) · <b>M</b>AC = <b>M</b>ilitary (الجيش) · <b>R</b>BAC = <b>R</b>ole (وظيفتك) · <b>A</b>BAC = <b>A</b>ttributes (شروط كثيرة)</p></template>
+<template>
+<div class="hook h0"><div class="em">🏠</div><h4>DAC · صاحب البيت</h4><p class="ar" style="margin:0">بيتك وأنت <b>تعطي المفتاح</b> لمن تبغى، مثل ما تشارك ملف في Google Drive. ما أحد يراقبك.</p><ul><li><b>Owner decides</b> · المالك يقرر</li><li><b>Flexible</b> · مرن</li><li><b>Messy + hard to audit</b> · فوضوي وصعب تدقيقه</li></ul></div>
+<div class="hook h2"><div class="em">🎖️</div><h4>MAC · الجيش</h4><p class="ar" style="margin:0">الملف مكتوب عليه <b>Top Secret</b>، وما تفتحه إلا إذا رتبتك تسمح. حتى صاحب الملف ما يقدر يغيّر.</p><ul><li><b>System labels decide</b> · النظام والتصنيف يقرر</li><li><b>Military + government</b> · جيش وحكومة</li><li><b>Strict</b> · صارم جداً</li></ul></div>
+<div class="hook h1"><div class="em">👔</div><h4>RBAC · بطاقة الوظيفة</h4><p class="ar" style="margin:0">كل <b>الممرضات</b> نفس الصلاحيات، وكل <b>الأطباء</b> نفس الصلاحيات. منصبك يقرر، مو اسمك.</p><ul><li><b>Job role decides</b> · الوظيفة تقرر</li><li><b>Most used in companies</b> · الأكثر استخدام</li><li><b>Easy to manage</b> · سهل الإدارة</li></ul></div>
+<div class="hook"><div class="em">🧩</div><h4 style="color:var(--grn)">ABAC · الشروط</h4><p class="ar" style="margin:0">تدخل إذا: <b>طبيب + وقت مناوبتك + داخل المستشفى</b>. كل الشروط لازم تنطبق.</p><ul><li><b>Attributes decide</b> · الصفات والشروط تقرر</li><li><b>Most flexible</b> · الأكثر مرونة</li><li><b>Most complex</b> · الأكثر تعقيد</li></ul></div>
+</template>
+<h3 class="part" id="l7-guard"><i>PLAY</i> Hospital guard · حارس المستشفى</h3><div class="game" id="g1"></div>
+<h3 class="part" id="l7-boss1"><i>BOSS</i> The badge that opened everything · البطاقة اللي تفتح كل شي</h3><div class="game" id="boss1"></div>
 <div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
 <li><b>Identification ≠ Authentication</b>: تقول "أنا علي" ما يثبت شي. الإثبات = Authentication.</li>
 <li><b>MFA = نوعين مختلفين</b>. Password + PIN مو MFA، لأن الاثنين KNOW.</li>
@@ -311,6 +318,41 @@ reset(0);
 <section class="stage" id="stage-2"><div class="wrap">
 <div class="shead"><div><small>LECTURE 7 · Week 8 · STAGE 2 · Slides 9–12</small><h2>Firewalls &amp; Segmentation</h2><div class="ar">الجدران النارية وتقسيم الشبكة: مين يكلم مين</div></div><span class="badge" id="b2">Not cleared</span></div>
 <h3 class="part"><i>LEARN</i> Firewall types · أنواع الجدران النارية</h3><div class="terms" id="t2a"></div>
+<button type="button" id="layBtn" class="laybtn" aria-expanded="false" aria-controls="layBox">🧱 اعرض كل الطبقات (7 ← 1)</button>
+<div class="layers" id="layBox" hidden>
+<p class="ar lhd"><b>الطبقات من فوق لتحت (7 ← 1):</b> احفظها بجملة <b>All People Seem To Need Data Processing</b></p>
+<div class="lfilt ar" role="group" aria-label="اختار جدار عشان تشوف طبقاته"><span>وريني طبقات:</span><button type="button" data-f="" class="on" aria-pressed="true">الكل</button><button type="button" data-f="c0" aria-pressed="false">Packet</button><button type="button" data-f="c1" aria-pressed="false">Proxy</button><button type="button" data-f="c2" aria-pressed="false">NGFW</button></div>
+<div class="lr"><b class="ln">7</b><span class="lnm">Application<small class="ar">التطبيق: محتوى الرسالة نفسها (موقع، إيميل)</small></span><span class="lfw"><i class="c1">Proxy</i><i class="c2">NGFW</i></span></div>
+<div class="lr"><b class="ln">6</b><span class="lnm">Presentation<small class="ar">العرض: شكل البيانات والتشفير</small></span><span class="lfw"><i class="c2">NGFW</i></span></div>
+<div class="lr"><b class="ln">5</b><span class="lnm">Session<small class="ar">الجلسة: فتح الاتصال وقفله</small></span><span class="lfw"><i class="c2">NGFW</i></span></div>
+<div class="lr"><b class="ln">4</b><span class="lnm">Transport<small class="ar">النقل: رقم البورت (TCP / UDP)</small></span><span class="lfw"><i class="c0">Packet</i><i class="c2">NGFW</i></span></div>
+<div class="lr"><b class="ln">3</b><span class="lnm">Network<small class="ar">الشبكة: عنوان IP، يعني العنوان على الظرف</small></span><span class="lfw"><i class="c0">Packet</i><i class="c2">NGFW</i></span></div>
+<div class="lr dim"><b class="ln">2</b><span class="lnm">Data Link<small class="ar">ربط البيانات: الأجهزة في نفس الشبكة (MAC)</small></span><span class="lfw"></span></div>
+<div class="lr dim"><b class="ln">1</b><span class="lnm">Physical<small class="ar">الفيزيائية: الأسلاك والإشارة</small></span><span class="lfw"></span></div>
+<p class="ar lsum"><b>الخلاصة:</b> <b style="color:var(--blu)">Packet = 3 و 4</b> (العنوان والبورت بس) · <b style="color:var(--amb)">Proxy = 7</b> (يقرأ المحتوى) · <b style="color:var(--red)">NGFW = طبقات متعددة</b> (multiple layers)</p>
+</div>
+<script>(function(){var b=document.getElementById('layBtn'),x=document.getElementById('layBox');if(!b||!x)return;
+b.addEventListener('click',function(){var o=x.hidden;x.hidden=!o;b.setAttribute('aria-expanded',o);b.classList.toggle('on',o);b.textContent=o?'🧱 اخفِ الطبقات':'🧱 اعرض كل الطبقات (7 ← 1)';});
+x.addEventListener('click',function(e){var t=e.target.closest('.lfilt button');if(!t)return;var f=t.dataset.f;x.querySelectorAll('.lfilt button').forEach(function(k){k.classList.toggle('on',k===t);k.setAttribute('aria-pressed',k===t);});x.querySelectorAll('.lr').forEach(function(r){r.classList.toggle('off',!!f&&!r.querySelector('.lfw .'+f));});});})();</script>
+<style>
+.layers{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px}
+.layers .lhd{margin:0 0 10px;font-size:16px}
+.lr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel2);margin-top:6px}
+.lr.dim{opacity:.45}
+.lr .ln{font-family:"Chakra Petch";font-size:22px;color:var(--cy);text-align:center}
+.lr .lnm{font-family:"Chakra Petch";font-size:17px}
+.lr .lnm small{display:block;font-family:"IBM Plex Sans Arabic";font-size:14px;color:var(--mute)}
+.lfw{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lfw i{font-style:normal;font-family:"Chakra Petch";font-size:13px;border:1px solid;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.lfw .c0{color:var(--blu)}.lfw .c1{color:var(--amb)}.lfw .c2{color:var(--red)}
+.layers .lsum{margin:12px 0 0;font-size:16px}
+.laybtn{margin-top:12px;border-color:var(--cy);color:var(--cy)}.laybtn.on{background:var(--cy);color:var(--bg)}
+.lfilt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}.lfilt span{color:var(--mute);font-size:14px}
+.lfilt button{font-family:"Chakra Petch","IBM Plex Sans Arabic";font-size:14px;padding:6px 14px;border-radius:20px}
+.lfilt button.on{border-color:var(--cy);color:var(--cy)}.lfilt button[data-f=c0].on{border-color:var(--blu);color:var(--blu)}.lfilt button[data-f=c1].on{border-color:var(--amb);color:var(--amb)}.lfilt button[data-f=c2].on{border-color:var(--red);color:var(--red)}
+.lr{transition:opacity .2s}.lr.off{opacity:.2}
+</style>
+
 <h3 class="part" id="fw-speed"><i>SPEED</i> Firewall speed run · سباق الحفظ</h3>
 <style>
 .hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px}
@@ -539,10 +581,10 @@ terms("t1b",[
 ["Something you ARE","Fingerprint, face, iris. Always with you, but can never be reset.","شي فيك. دايماً معك، بس لو انسرق ما تقدر تغيّره.",""],
 ["MFA","Use 2 or more DIFFERENT types together.","تستخدم نوعين مختلفين أو أكثر. لو الهاكر سرق باسوردك، لسا يحتاج جوالك.","This one control blocks most account takeovers."]]);
 terms("t1c",[
-["DAC · Discretionary","The owner decides who gets access.","صاحب الملف يقرر. مرن، بس فوضوي وصعب تدقيقه.","Example: sharing your Google Doc."],
-["MAC · Mandatory","A central boss gives fixed labels like «Secret». Users can't change them.","جهة عليا تحط تصنيف ثابت، والمستخدم ما يقدر يغيّر.","Used in military and government."],
-["RBAC · Role-Based","Access by your job role, not by you as a person.","الصلاحية حسب الوظيفة. الأكثر استخدام في الشركات.","All nurses get the «Nurse» access."],
-["ABAC · Attribute-Based","Access by time, device, location.","الصلاحية حسب الوقت والجهاز والمكان. الأكثر مرونة والأكثر تعقيد.","Only 8 AM–5 PM, on a work laptop, inside the hospital."]]);
+["DAC · Discretionary","The owner decides who gets access.","صاحب الملف يقرر. مرن، بس فوضوي وصعب تدقيقه.","Example: sharing your Google Doc.","<p>🏠 <b>D</b>AC = <b>D</b>ecide بنفسي · صاحب البيت</p><p>بيتك وأنت <b>تعطي المفتاح</b> لمن تبغى، مثل ما تشارك ملف في Google Drive. ما أحد يراقبك.</p><ul><li><b>Owner decides</b> · المالك يقرر</li><li><b>Flexible</b> · مرن</li><li><b>Messy + hard to audit</b> · فوضوي وصعب تدقيقه</li></ul>"],
+["MAC · Mandatory","A central boss gives fixed labels like «Secret». Users can't change them.","جهة عليا تحط تصنيف ثابت، والمستخدم ما يقدر يغيّر.","Used in military and government.","<p>🎖️ <b>M</b>AC = <b>M</b>ilitary · الجيش</p><p>الملف مكتوب عليه <b>Top Secret</b>، وما تفتحه إلا إذا رتبتك تسمح. حتى صاحب الملف ما يقدر يغيّر.</p><ul><li><b>System labels decide</b> · النظام والتصنيف يقرر</li><li><b>Military + government</b> · جيش وحكومة</li><li><b>Strict</b> · صارم جداً</li></ul>"],
+["RBAC · Role-Based","Access by your job role, not by you as a person.","الصلاحية حسب الوظيفة. الأكثر استخدام في الشركات.","All nurses get the «Nurse» access.","<p>👔 <b>R</b>BAC = <b>R</b>ole · بطاقة الوظيفة</p><p>كل <b>الممرضات</b> نفس الصلاحيات، وكل <b>الأطباء</b> نفس الصلاحيات. منصبك يقرر، مو اسمك.</p><ul><li><b>Job role decides</b> · الوظيفة تقرر</li><li><b>Most used in companies</b> · الأكثر استخدام</li><li><b>Easy to manage</b> · سهل الإدارة</li></ul>"],
+["ABAC · Attribute-Based","Access by time, device, location.","الصلاحية حسب الوقت والجهاز والمكان. الأكثر مرونة والأكثر تعقيد.","Only 8 AM–5 PM, on a work laptop, inside the hospital.","<p>🧩 <b>A</b>BAC = <b>A</b>ttributes · الشروط</p><p>تدخل إذا: <b>طبيب + وقت مناوبتك + داخل المستشفى</b>. كل الشروط لازم تنطبق.</p><ul><li><b>Attributes decide</b> · الصفات والشروط تقرر</li><li><b>Most flexible</b> · الأكثر مرونة</li><li><b>Most complex</b> · الأكثر تعقيد</li></ul>"]]);
 const M=["Identification","Authentication","Authorization","Accountability"],F=["KNOW · شي تعرفه","HAVE · شي تملكه","ARE · شي فيك"],AZ=["DAC","MAC","RBAC","ABAC"];
 quiz("g1",[
 {q:"A nurse types her username «sara.nurse».",ar:"ممرضة تكتب اسم المستخدم.",o:M,a:0,w:"كتابة الاسم = ادعاء بدون إثبات = Identification"},
@@ -559,7 +601,7 @@ quiz("g1",[
 {q:"Army files labeled «Top Secret». Soldiers can't change access.",ar:"ملفات جيش «سري للغاية» وما أحد يغيّر.",o:AZ,a:1,w:"تصنيفات ثابتة من جهة عليا = MAC"},
 {q:"All nurses get the same access because their job is «Nurse».",ar:"كل الممرضين نفس الصلاحية لأن وظيفتهم ممرض.",o:AZ,a:2,w:"حسب الوظيفة = RBAC، الأشهر في الشركات"},
 {q:"Doctors open records only 8 AM–5 PM, on a hospital laptop, inside the hospital.",ar:"فقط من 8 لـ 5، ومن جهاز المستشفى، وداخل المستشفى.",o:AZ,a:3,w:"وقت + جهاز + مكان = ABAC"},
-{q:"Most flexible, but most complex to manage?",ar:"الأكثر مرونة والأكثر تعقيد؟",o:AZ,a:3,w:"ABAC"}],()=>part(1,"q",2));
+{q:"Most flexible, but most complex to manage?",ar:"الأكثر مرونة والأكثر تعقيد؟",o:AZ,a:3,w:"ABAC"}].map(r=>({...r,hide:true})),()=>part(1,"q",2));
 (function(){const el=$("boss1");const LOG=[["07:02","Nurse Sara","Ward 3",0],["07:40","Janitor Fahad (week 1)","Hallway B",0],["08:15","Janitor Fahad (week 1)","Pharmacy",1],["09:00","Dr. Khalid","Surgery room",0],["11:30","Janitor Fahad (week 1)","ICU server room",1],["13:05","Nurse Sara","Pharmacy",0],["14:20","Janitor Fahad (week 1)","CEO office",1],["15:10","Dr. Khalid","Ward 3",0]];
 function start(){let f=0,h=3;el.innerHTML=`<div class="ghud"><span>Review the badge logs (Accountability)</span><span id="bh">❤️❤️❤️</span></div><p class="ar" style="margin:0">أنت تراجع سجلات البطاقات. اضغط على الـ 3 دخولات المشبوهة:</p><table class="log"><tr><th>Time</th><th>Who</th><th>Door</th></tr>${LOG.map((r,k)=>`<tr class="r" data-k="${k}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table><p class="fb ar"></p>`;
 const fb=el.querySelector(".fb");el.querySelectorAll("tr.r").forEach(tr=>tr.onclick=()=>{if(tr.dataset.d)return;tr.dataset.d=1;const r=LOG[tr.dataset.k];
@@ -573,8 +615,8 @@ start()})();
 /* ===== STAGE 2 ===== */
 terms("t2a",[
 ["Firewall","A guard that decides which traffic can pass.","حارس يقرر أي بيانات تمر وأي بيانات تنمنع.",""],
-["Packet Filtering · L3/L4","Checks only addresses and ports. Fast and cheap, but stateless and easy to spoof.","يشيك العنوان والمنفذ بس. سريع ورخيص، بس ما يتذكر الاتصالات وسهل ينخدع.","Stateless = doesn't remember connections · ما يتذكر"],
-["Application Proxy · L7","Opens and reads the content. Deep check, but slow and heavy.","يفتح المحتوى ويقرأه. فحص عميق، بس بطيء ويستهلك موارد.","Can filter content, like blocking bad files inside web traffic."],
+["Packet Filtering · L3/L4","Checks only addresses and ports. Fast and cheap, but stateless and easy to spoof.","يشيك العنوان والمنفذ بس. سريع ورخيص، بس ما يتذكر الاتصالات وسهل ينخدع. يشتغل على طبقة 3 (الشبكة: عنوان IP) وطبقة 4 (النقل: رقم البورت).","Stateless = doesn't remember connections · ما يتذكر","<p>📮 <b>Packet Filtering = ساعي البريد</b></p><p>يشوف <b>الظرف من برّا</b> بس، وما يفتحه أبداً:</p><ul><li><b>L3 = الحي والشارع</b> = عنوان IP (Network)</li><li><b>L4 = رقم الشقة</b> = رقم البورت (Transport)</li></ul><p>وعشان ما يفتح الظرف: <b>سريع ورخيص</b>. بس لو أحد كتب عنوان مزوّر على الظرف ينخدع (<b>spoofed</b>)، وما يتذكر الرسائل اللي قبل (<b>stateless</b>).</p><p>🧠 <b>احفظها:</b> برّا الظرف = <b>3 و4</b> · داخل الصندوق = <b>7</b>.<br><span dir=ltr>Outside the envelope = L3/L4 · Inside the box = L7.</span></p>"],
+["Application Proxy · L7","Opens and reads the content. Deep check, but slow and heavy.","يفتح المحتوى ويقرأه. فحص عميق، بس بطيء ويستهلك موارد. يشتغل على طبقة 7 (التطبيق: محتوى الرسالة نفسها مثل الموقع والإيميل).","Can filter content, like blocking bad files inside web traffic.","<p>🛃 <b>Application Proxy = موظف الجمارك</b></p><p><b>يفتح الصندوق</b> ويقرأ اللي داخله: محتوى الموقع، الإيميل، الملف. وهذا <b>L7 = Application</b>.</p><ul><li><b>Deep inspection</b> · فحص عميق: يشوف المحتوى نفسه</li><li><b>Content filtering</b> · يمسك الملف الخبيث داخل الصندوق</li><li><b>Slow + heavy</b> · بطيء: يفتح كل صندوق</li></ul><p>🔗 <b>الربط:</b> ساعي البريد <b>3 و4</b> (برّا)، والجمارك <b>7</b> (داخل). واجمعهم: <b>3 + 4 = 7</b>، وNGFW يسوي الاثنين مع بعض.<br><span dir=ltr>Packet = outside (3, 4) · Proxy = inside (7) · NGFW = both.</span></p>"],
 ["NGFW · Next-Gen","Filtering + proxy + threat intelligence, all in one. Complete, but expensive and complex.","يجمع كل شي مع معلومات عن التهديدات. شامل، بس غالي ومعقد.",""]]);
 terms("t2b",[
 ["Network Segmentation","Split the network into separate zones.","تقسيم الشبكة لمناطق منفصلة. لو منطقة انخترقت، الباقي ما يتأثر تلقائياً.","Payments ≠ Guest Wi-Fi ≠ HVAC/IoT"],
