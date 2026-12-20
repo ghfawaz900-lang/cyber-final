@@ -1049,7 +1049,19 @@ s.querySelectorAll("li a").forEach(a=>a.addEventListener("click",e=>{e.preventDe
 paint();
 })();
 </script>
+<!-- NAV TODO -->
+<style>.navtodo{color:var(--grn)!important;border:1px solid var(--grn);border-radius:20px;padding:3px 10px!important;text-decoration:none;white-space:nowrap}.navtodo b{font-family:"Chakra Petch",sans-serif}</style>
+<script>
+(function(){
+const links=document.querySelector("nav .links");const sec=document.getElementById("todo");if(!links||!sec)return;
+const a=document.createElement("a");a.href="#todo";a.className="navtodo";links.prepend(a);
+const upd=()=>{const t=sec.querySelectorAll("li").length;const n=sec.querySelectorAll("li.on").length;a.innerHTML=`✅ Tasks <b>${n}/${t}</b>`};
+a.addEventListener("click",e=>{e.preventDefault();sec.scrollIntoView({behavior:"smooth"})});
+sec.addEventListener("click",()=>setTimeout(upd,0));sec.addEventListener("keydown",()=>setTimeout(upd,0));upd();
+})();
+</script>
 </body>
+
 
 
 </html>
