@@ -395,6 +395,8 @@ x.addEventListener('click',function(e){var t=e.target.closest('.lfilt button');i
 <div class="shead"><div><small>LECTURE 7 · Week 8 · STAGE 3 · Slides 13–15</small><h2>VPNs &amp; PKI in practice</h2><div class="ar">الـ VPN والشهادات الرقمية في الواقع</div></div><span class="badge" id="b3">Not cleared</span></div>
 <h3 class="part"><i>LEARN</i> VPN · النفق السري</h3><div class="terms" id="t3a"></div>
 <h3 class="part"><i>LEARN</i> PKI in practice · الشهادات في الواقع</h3><div class="terms" id="t3b"></div>
+<style>.pk{display:flex;flex-direction:column;gap:8px;margin-top:4px}.pkb{max-width:82%;align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}.pkb.r{align-self:flex-end;border-color:var(--cy)}.pkb.g{border-color:var(--grn);background:rgba(61,220,132,.08)}.pkb.x{border-color:var(--red);background:rgba(255,77,109,.1)}.pkb small{display:block;font-family:"Chakra Petch";font-size:13px;color:var(--mute);margin-bottom:2px}.pkb .ar{color:var(--mute);margin-top:4px}.pkr{display:inline-block;margin-inline-start:6px;border:1px solid var(--amb);color:var(--amb);border-radius:20px;padding:0 8px;font-size:12px}@media(max-width:560px){.pkb{max-width:95%}}</style>
+<h3 class="part" id="pki-sim"><i>PLAY</i> Certificate check simulation · محاكاة فحص الشهادة</h3><div class="game" id="g3sim"></div>
 <h3 class="part"><i>PLAY</i> Build the tunnel · ابنِ النفق</h3><div class="game" id="g3o"></div>
 <h3 class="part"><i>BOSS</i> VPN &amp; PKI quiz · زعيم المرحلة</h3><div class="game" id="g3"></div>
 <div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
@@ -408,7 +410,11 @@ x.addEventListener('click',function(e){var t=e.target.closest('.lfilt button');i
 <!-- STAGE 4 -->
 <section class="stage" id="stage-4"><div class="wrap">
 <div class="shead"><div><small>LECTURE 7 · Week 8 · STAGE 4 · Slides 16–20</small><h2>The SOC toolchain</h2><div class="ar">أدوات مركز العمليات الأمنية: SIEM و EDR و SOAR</div></div><span class="badge" id="b4">Not cleared</span></div>
-<h3 class="part"><i>LEARN</i> The three tools · الأدوات الثلاث</h3><div class="terms" id="t4a"></div>
+<h3 class="part"><i>LEARN</i> The three tools · الأدوات الثلاث</h3>
+<style>.sflow{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}.sfr{display:flex;align-items:stretch;gap:6px}.sfn{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:14px;color:var(--mute)}.sfn b{display:block;font-family:"Chakra Petch";font-size:18px;color:var(--cy)}.sfa{align-self:center;color:var(--cy);font-size:24px;line-height:1;flex:none}.sfr>.sfn{flex:0 0 120px;align-self:center}.sfr>.term{flex:1 1 0;background:var(--panel2)}.sflow>.term{background:var(--panel2);border-color:var(--cy)}.sfd{text-align:center;color:var(--cy);font-size:15px;margin:6px 0}.sfsub{display:flex;flex-direction:column;margin-left:auto;width:calc((100% - 228px)/3)}.sfsub>.term{background:var(--panel2)}.sfoot{margin:10px 0 0;font-size:15px;text-align:center;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}@media(max-width:700px){.sfr{flex-direction:column}.sfr>.sfn{flex:none;align-self:stretch}.sfsub{width:auto;margin-left:0}.sfa{transform:rotate(90deg)}}</style>
+<div class="sflow" aria-label="How the SOC tools connect"><div class="sfr" dir="ltr" id="t4c">
+<div class="sfn"><b>📥 Logs</b>Firewall · badges · servers<br>السجلات</div></div>
+<p class="sfoot ar">👥 <b>SOC</b> = الفريق اللي يشغّل السلسلة كلها · <span dir="ltr">SOC = the team, SIEM → SOAR → EDR = its tools</span></p></div><div class="terms" id="t4a" style="margin-top:12px"></div>
 <h3 class="part"><i>PLAY</i> Order the pipeline · رتّب السلسلة</h3><div class="game" id="g4o"></div>
 <h3 class="part"><i>PLAY</i> SOC console · شاشة المراقبة</h3><div class="game" id="g4"></div>
 <h3 class="part"><i>FINAL BOSS</i> Stop Target with the full toolchain · أوقف Target</h3><div class="game" id="boss4"></div>
@@ -664,7 +670,7 @@ sim()})();
 terms("t3a",[
 ["VPN","A secret encrypted tunnel through the internet.","نفق سري مشفّر عبر الإنترنت. يحمي السرية (C) والسلامة (I) للبيانات وهي تتنقل.","In transit = while moving · وهي تتنقل"],
 ["Site-to-site VPN","Connects two whole networks.","يربط شبكتين كاملتين.","Branch office ↔ headquarters · فرع ↔ المقر"],
-["Remote-access VPN","Connects one person's device to the company network.","يربط جهاز شخص واحد بشبكة الشركة.","Working from home · الشغل من البيت"],
+["Remote-access VPN","Connects one person's device to the company network.","يربط جهاز شخص واحد بشبكة الشركة.","Working from home · الشغل من البيت","<p>🔑 <b>Remote-access = مفتاح الشركة معك في جيبك</b></p><ul><li><b>Remote-access</b> = <b>شخص واحد</b> (من البيت أو المقهى) ↔ شبكة الشركة.</li><li><b>Site-to-site</b> = جسر ثابت بين <b>شبكتين كاملتين</b> (فرع ↔ المقر).</li><li>داخل النفق: <b>Hybrid</b>، asymmetric في البداية وsymmetric للبيانات.</li><li>الدخول: <b>شهادة</b> بدل باسورد مشترك، ومعها <b>MFA</b>.</li></ul>"],
 ["Symmetric encryption","One shared key. Fast.","مفتاح واحد مشترك. سريع، فيُستخدم لتشفير البيانات نفسها داخل النفق.",""],
 ["Asymmetric encryption","Public + private key. Slow.","مفتاح عام ومفتاح خاص. بطيء، فيُستخدم بس في البداية عشان الثقة وتبادل مفتاح الجلسة.",""],
 ["Hybrid","Asymmetric to agree on a key, then symmetric for the data.","الاثنين مع بعض: asymmetric في البداية، وبعدها symmetric للبيانات.","The exact pattern from Week 4."]]);
@@ -674,6 +680,31 @@ terms("t3b",[
 ["Certificate-based VPN auth","The device shows a certificate instead of a shared password.","الجهاز يقدّم شهادة بدل الباسورد المشترك. أصعب تنسرق أو تنخدع بالتصيد.",""],
 ["802.1X","No valid certificate, no network at all.","ما تدخل الشبكة أصلاً بدون شهادة صالحة. هذي سلسلة الثقة على مستوى الشركة كاملة.",""],
 ["Code signing","The publisher signs software with a private key; your OS checks it before installing.","الشركة توقّع البرنامج بمفتاحها الخاص، ونظامك يتأكد من التوقيع قبل التثبيت.","Prevents tampering like SolarWinds (Week 1)."]]);
+(function(){const el=$("g3sim");if(!el)return;
+const L="💻 Employee laptop",V="🖥️ VPN server",H="🕵️ Hacker";
+const SC=[[
+["",L,"Hi, I want to connect to the company VPN.","هلا، أبي أدخل VPN الشركة."],
+["r",V,"Where is your certificate? 🪪","وين شهادتك؟ 🪪"],
+["",L,"Here it is: my digital ID card, signed by the Company CA.","تفضل، هذي هويتي الرقمية، وموقّعة من الـ CA حق الشركة."],
+["r",V,"One minute, I'm checking it… ⏳","دقيقة، بشيك عليها… ⏳"],
+["r g",V,"✓ Signed by a CA I trust (I check the CA's signature with the CA's public key)<br>✓ Not expired<br>✓ The name matches this laptop","موقّعة من جهة أثق فيها · ما انتهت · الاسم مطابق للجهاز"],
+["r",V,"Looks real. But anyone can copy a certificate. Prove the private key is yours: sign this random number.","الشهادة سليمة، بس أي أحد يقدر ينسخها. أثبت إن المفتاح الخاص عندك: وقّع هالرقم العشوائي."],
+["",L,"Signed with my private key 🔴. It never leaves this laptop.","وقّعته بمفتاحي الخاص 🔴، وهو ما يطلع من جهازي أبداً."],
+["r g",V,"✓ Checked with the public key 🟢 inside your certificate. It's really you!","تحققت بالمفتاح العام 🟢 اللي داخل شهادتك. أنت فعلاً أنت!"],
+["r",V,"Now let's agree on a session key with asymmetric crypto.","الحين نتفق على مفتاح جلسة بالتشفير اللاتماثلي (بطيء، بس مرة وحدة)."],
+["g",L,"🔒 Tunnel open! All data now uses the fast symmetric key. This is Hybrid.","النفق انفتح! كل البيانات تتشفر بالمفتاح المتماثل السريع. هذا هو Hybrid."]],[
+["",H,"Hi, I want to connect to the company VPN.","هلا، أبي أدخل VPN الشركة."],
+["r",V,"Where is your certificate? 🪪","وين شهادتك؟ 🪪"],
+["",H,"Here it is! (I made it myself and signed it with «Hacker CA».)","تفضل! (سويتها بنفسي ووقّعتها بـ «Hacker CA»)"],
+["r",V,"One minute, I'm checking it… ⏳","دقيقة، بشيك عليها… ⏳"],
+["r x",V,"✗ Signed by «Hacker CA»: not in my list of trusted CAs.","موقّعة من جهة ما أعرفها، ومو في قائمة الجهات الموثوقة."],
+["r x",V,"🚫 Rejected. No valid certificate, no access.","مرفوض. بدون شهادة صالحة ما تدخل."],
+["g",H,"🧠 And if he stole a real certificate? He still fails: he doesn't have the private key to sign the random number.","ولو سرق شهادة حقيقية؟ برضو يفشل، لأن المفتاح الخاص مو عنده عشان يوقّع الرقم. عشان كذا الشهادة أصعب تنسرق من الباسورد."]]];
+const R=[["VPN · طلب دخول","Authentication · نفس فكرة 802.1X","CA · هي اللي وقّعت الشهادة","PKI · الفحص","CA · الثقة","Asymmetric · إثبات المفتاح الخاص","Private key 🔴","Public key 🟢 · من الشهادة","Asymmetric · تبادل المفتاح","Symmetric · Hybrid"],["VPN · طلب دخول","Authentication · نفس فكرة 802.1X","Fake CA · جهة مزورة","PKI · الفحص","CA · قائمة الجهات الموثوقة","Access control · نفس فكرة 802.1X","Private key · الحماية الأخيرة"]];let m=0,i=1,got={};
+function draw(){const s=SC[m];el.innerHTML=`<div class="simtabs"><button data-m="0" class="${m?"":"on"}">✅ Real employee · موظف حقيقي</button><button data-m="1" class="${m?"on":""}">🕵️ Fake certificate · شهادة مزورة</button></div><div class="ghud"><span>Step ${i} / ${s.length}</span></div><div class="gbar"><span style="width:${i/s.length*100}%"></span></div><div class="pk">${s.slice(0,i).map((x,k)=>`<div class="pkb ${x[0]}"><small>${x[1]} <span class="pkr">${R[m][k]}</span></small><div>${x[2]}</div><div class="ar">${x[3]}</div></div>`).join("")}</div>${i<s.length?`<button data-n="1" style="margin-top:12px">Next · التالي ▶</button>`:`<button data-r="1" style="margin-top:12px">↺ Again · من جديد</button>`}`;
+if(i===s.length&&!got[m]){got[m]=1;addXP(10)}}
+el.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m){m=+b.dataset.m;i=1;draw()}else if(b.dataset.n){i++;draw()}else if(b.dataset.r){i=1;draw()}};
+draw()})();
 order("g3o",[["Device shows its certificate","أول شي: الجهاز يقدّم هويته (الشهادة)"],["Server checks the CA signature","بعدها: السيرفر يتأكد إن الشهادة موقّعة من جهة موثوقة"],["Asymmetric crypto agrees on a session key","بعد الثقة: يتفقون على مفتاح جلسة بالتشفير اللاتماثلي"],["Symmetric key encrypts all the traffic","آخر شي: كل البيانات تتشفر بالمفتاح المتماثل السريع"]],"رتّب خطوات بناء نفق الـ VPN من 1 إلى 4:",()=>part(3,"o",2));
 quiz("g3",[
 {q:"A branch office connects to headquarters.",ar:"فرع يتصل بالمقر الرئيسي.",o:["Site-to-site VPN","Remote-access VPN"],a:0,w:"شبكة كاملة مع شبكة = Site-to-site"},
@@ -688,14 +719,14 @@ quiz("g3",[
 
 /* ===== STAGE 4 ===== */
 terms("t4a",[
-["SOC","Security Operations Center: the team that watches and responds.","مركز العمليات الأمنية: الفريق اللي يراقب ويرد على الهجمات.",""],
-["SIEM","Collects logs from everything in one place and connects the dots.","يجمع السجلات من كل مكان (جدار ناري، سيرفرات، بطاقات دخول) ويربطها ببعض.","SIEM DETECTS · يكتشف"],
-["Correlation","Linking events from many sources to see a pattern.","ربط أحداث من مصادر كثيرة عشان يبان نمط.","1 failed login = nothing. 500 from one IP on 10 accounts = brute force."],
-["EDR","An agent on each laptop/server that watches behavior live.","برنامج على كل جهاز يراقب التصرفات لحظة بلحظة، ويقدر يعزل الجهاز.","EDR ACTS · ينفّذ"],
-["Signature vs Behavior","Signature = matches known malware. Behavior = catches weird actions.","التوقيع يمسك البرامج المعروفة بس. السلوك يمسك أي تصرف غريب حتى لو البرنامج جديد.","A normal process suddenly encrypting hundreds of files = ransomware."],
-["SOAR","Runs automatic playbooks to respond in seconds.","يشغّل خطوات رد جاهزة تلقائياً، فينزّل وقت الرد من ساعات لثواني.","SOAR DECIDES · يقرر"],
-["Playbook","Pre-written steps for a known incident.","خطوات مكتوبة مسبقاً لحادثة معروفة.",""],
-["Isolate endpoint","Cut the infected device off the network.","فصل الجهاز المصاب عن الشبكة.",""]]);
+["SOC","Security Operations Center: the team that watches and responds.","مركز العمليات الأمنية: الفريق اللي يراقب ويرد على الهجمات.","","<p>🏢 <b>SOC = غرفة أمن المول</b></p><ul><li>الشاشات اللي تجمع كل الكاميرات = <b>SIEM</b></li><li>الحارس الموجود عند كل محل = <b>EDR</b></li><li>دفتر التعليمات الجاهز (لو صار كذا سوّ كذا) = <b>SOAR</b> + <b>Playbook</b></li></ul><p>🔗 <b>الربط:</b> SIEM يكتشف ← SOAR يقرر ← EDR ينفّذ.<br><span dir=ltr>SOC = the team · SIEM, EDR, SOAR = its tools.</span></p>"],
+["SIEM","Collects logs from everything in one place and connects the dots.<br>🧩 <b>Correlation</b> = connecting the dots.","يجمع السجلات من كل مكان (جدار ناري، سيرفرات، بطاقات دخول) ويربطها ببعض.<br>🧩 <b>Correlation</b> = ربط أحداث من مصادر كثيرة عشان يبان نمط.","SIEM DETECTS · يكتشف<br>Correlation: 1 failed login = nothing · 500 from one IP on 10 accounts = brute force","<p>📺 <b>SIEM = شاشات كل الكاميرات في مكان واحد</b></p><ul><li>يجمع السجلات: <b>الجدار الناري</b> (المرحلة 2) و<b>Accountability</b> وبطاقات الدخول (المرحلة 1).</li><li>يربطها ببعض = <b>Correlation</b> 🧩، مثل تركيب قطع البزل: قطعة وحدة (محاولة فاشلة) ما تقول شي، بس لما تجمع القطع من مصادر كثيرة يبان <b>نمط</b> = هجوم.</li><li>يكتشف بس، وبعدها يسلّم لـ <b>SOAR</b>.</li></ul><p>🧠 <span dir=ltr>SIEM = collect + correlate + DETECT.</span></p>"],
+["EDR","An agent on each laptop/server that watches behavior live.","برنامج على كل جهاز يراقب التصرفات لحظة بلحظة، ويقدر يعزل الجهاز.","EDR ACTS · ينفّذ","<p>💂 <b>EDR = حارس داخل كل جهاز</b></p><ul><li>يراقب <b>السلوك</b> على الجهاز نفسه (مثل HIDS).</li><li>يمسك البرامج الجديدة بـ <b>Behavior</b>، مو بس <b>Signature</b>.</li><li>هو اللي ينفّذ <b>Isolate endpoint</b> لما SOAR يقرر.</li></ul><p>🧠 <span dir=ltr>EDR = watch the device + ACT (isolate).</span></p>"],
+["Signature vs Behavior","Signature finds known malware only. Behavior finds new (zero-day) malware by watching strange actions.","التوقيع يمسك الفيروسات المعروفة بس. السلوك يمسك الجديدة بمراقبة التصرفات الغريبة. الكلمات المهمة بالاختبار: known · new · actions.","A normal process suddenly encrypting hundreds of files = ransomware.","<p>🕵️ <b>Signature = صورة المطلوب · Behavior = تصرف مشبوه</b></p><ul><li><b>Signature</b>: يعرف بس المجرم اللي صورته عنده (antivirus القديم). الجديد يفوته.</li><li><b>Behavior</b>: أي أحد يتصرف غلط ينمسك، حتى لو جديد. هذا اللي يسويه <b>EDR</b>.</li></ul><p>🧠 <span dir=ltr>Known malware = Signature · New malware = Behavior = EDR.</span></p>"],
+["SOAR","Runs automatic playbooks to respond in seconds.","يشغّل خطوات رد جاهزة تلقائياً، فينزّل وقت الرد من ساعات لثواني.","SOAR DECIDES · يقرر","<p>🤖 <b>SOAR = المساعد اللي يطبّق دفتر التعليمات تلقائي</b></p><ul><li>ياخذ التنبيه من <b>SIEM</b>.</li><li>يشغّل الـ <b>Playbook</b> في ثواني بدل ساعات.</li><li>يأمر <b>EDR</b> يعزل الجهاز (<b>Isolate endpoint</b>).</li><li>بس للحوادث <b>المعروفة</b>، والجديدة تحتاج إنسان.</li></ul><p>🧠 <span dir=ltr>SIEM detects → SOAR decides → EDR acts.</span></p>"],
+["Playbook","Pre-written steps for a known incident.","خطوات مكتوبة مسبقاً لحادثة معروفة.","","<p>📖 <b>Playbook = وصفة طبخ جاهزة</b></p><ul><li>خطوات مكتوبة قبل لحادثة <b>معروفة</b> (مثل الفدية).</li><li><b>SOAR</b> هو اللي يشغّلها تلقائي.</li><li>مثال خطوة فيها: <b>Isolate endpoint</b> عن طريق EDR.</li></ul><p>🧠 <span dir=ltr>Playbook = the recipe · SOAR = the cook.</span></p>"],
+["Isolate endpoint","Cut the infected device off the network.","فصل الجهاز المصاب عن الشبكة.","","<p>🚑 <b>Isolate = غرفة العزل في المستشفى</b></p><ul><li><b>EDR</b> يفصل الجهاز عن الشبكة، والجهاز <b>يظل شغال</b> عشان الأدلة في RAM (L8).</li><li>يوقف <b>Lateral movement</b> زي Segmentation، بس على جهاز واحد.</li><li>غالباً خطوة في <b>Playbook</b> يشغّله <b>SOAR</b>.</li></ul><p>🧠 <span dir=ltr>Isolate = EDR ACTS · keep it powered on.</span></p>"]]);
+(function(){const c=$("t4c"),a=$("t4a");if(!c||!a)return;const k=[...a.children];const s=k.find(x=>x.querySelector("h4").firstChild.textContent.trim()==="SOC");if(s){c.parentNode.insertBefore(s,c);c.insertAdjacentHTML("beforebegin",'<div class="sfd ar">⬇ يشغّل الأدوات · <span dir="ltr">runs the tools</span></div>')}["SIEM","SOAR","EDR"].forEach(n=>{const t=k.find(x=>x.querySelector("h4").firstChild.textContent.trim()===n);if(!t)return;c.insertAdjacentHTML("beforeend",'<span class="sfa" aria-hidden="true">➜</span>');c.appendChild(t)});const sv=k.find(x=>x.querySelector("h4").firstChild.textContent.trim()==="Signature vs Behavior");if(sv){c.insertAdjacentHTML("afterend",'<div class="sfsub" dir="ltr"><div class="sfd ar">⬇ EDR يكشف بالسلوك · <span dir="ltr">detects by behavior</span></div></div>');c.nextElementSibling.appendChild(sv)}})();
 order("g4o",[["SIEM DETECTS","أول شي: نكتشف ونربط التنبيهات من كل المصادر"],["SOAR DECIDES","بعد الاكتشاف: نشغّل خطة الرد الجاهزة"],["EDR ACTS","آخر شي: ننفّذ على الجهاز (عزل، إيقاف العملية)"]],"رتّب سلسلة الرد في الـ SOC:",()=>part(4,"o",3));
 const T=["SIEM","EDR","SOAR"];
 quiz("g4",[
