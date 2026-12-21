@@ -44,7 +44,7 @@ nav .wrap{display:flex;align-items:center;gap:14px;height:60px}
 <details class="dd"><summary>L5 · Threats ▾</summary><div class="menu"><a href="#w5-domains">Domains &amp; vulnerabilities</a><a href="#w5-sim">▶ Attack simulation</a><a href="#w5-se">Social engineering</a><a href="#w5-actors">Malware &amp; actors</a><a href="#w5-kill">Kill Chain &amp; ATT&amp;CK</a><a href="#w5-boss">🏆 Boss</a></div></details>
 <details class="dd"><summary>L6 · Risk ▾</summary><div class="menu"><a href="#w6-learn">Process &amp; strategies</a><a href="#w6-formulas">SLE · ARO · ALE formulas</a><a href="#w6-rmf">NIST RMF · VA/PT · CVSS</a><a href="#w6-blitz">▶ Concept blitz</a><a href="#w6-calc">▶ Calculator challenge</a><a href="#w6-order">▶ Order NIST RMF</a><a href="#w6-boss">🏆 Boss: CVSS 6.5</a><a href="#stage-9">🧮 Lab 4</a></div></details>
 <details class="dd"><summary>L7 · Security Ops ▾</summary><div class="menu"><a href="#stage-1">1 · Access Control</a><a href="#l7-mech">· The 4 mechanisms</a><a href="#l7-authn">· Authentication factors</a><a href="#l7-authz">· Authorization models</a><a href="#l7-guard">▶ Hospital guard</a><a href="#l7-boss1">🏆 Boss: the badge</a><a href="#stage-2">2 · Firewalls &amp; Segmentation</a><a href="#fw-speed">⏱️ Firewall speed run</a><a href="#stage-3">3 · VPN &amp; PKI</a><a href="#stage-4">4 · SOC Tools</a></div></details>
-<details class="dd"><summary>L8 · Incident Response ▾</summary><div class="menu"><a href="#w12-learn">1 · Event or incident?</a><a href="#w12-sevlearn">2 · Severity P1–P4</a><a href="#w12-team">3 · Team &amp; first hour</a><a href="#w12-frame">4 · Frameworks</a><a href="#w12-chainlearn">5 · Attack chain</a><a href="#w12-evidence">6 · Evidence</a><a href="#w12-containlearn">7 · Containment</a><a href="#w12-eradlearn">8 · Eradication</a><a href="#w12-comm">9 · Communication</a><a href="#w12-boss">🏆 10 · Boss</a><a href="#stage-10">📝 Assignment 1</a></div></details>
+<details class="dd"><summary>L8 · Incident Response ▾</summary><div class="menu"><a href="#w12-learn">1 · Event or incident?</a><a href="#w12-sevlearn">2 · Severity P1–P4</a><a href="#w12-frame">3 · Frameworks</a><a href="#w12-chainlearn">4 · Attack chain</a><a href="#w12-evidence">5 · Evidence</a><a href="#w12-containlearn">6 · Containment</a><a href="#w12-eradlearn">7 · Eradication</a><a href="#w12-comm">8 · Communication</a><a href="#w12-team">9 · Team &amp; first hour</a><a href="#w12-boss">🏆 10 · Boss</a><a href="#stage-10">📝 Assignment 1</a></div></details>
 <details class="dd"><summary>Exams ▾</summary><div class="menu"><a href="#stage-10">📝 Assignment 1</a><a href="#stage-9">🧮 Lab 4</a><a href="#f26-short">⭐ Final 2026: short answers</a><a href="#f26-calc">⭐ Final 2026: calculations</a><a href="#f-q1">2024 · Q1 Matching</a><a href="#f-q2">2024 · Q2</a><a href="#f-q3">2024 · Q3</a><a href="#f-q4">2024 · Q4</a></div></details>
 <a href="#finish">Finish</a></div>
 <span class="xp">XP <b id="xp">0</b></span>
@@ -438,9 +438,7 @@ x.addEventListener('click',function(e){var t=e.target.closest('.lfilt button');i
 <div class="terms" id="t6a2"></div>
 <h3 class="part" id="w12-sev"><i>PLAY</i> 2 · Severity P1–P4 · العب</h3>
 <div class="game" id="g6s"></div>
-<h3 class="part" id="w12-team"><i>LEARN</i> 3 · Team &amp; first hour · الفريق وأول ساعة</h3>
-<div class="terms" id="t6a3"></div>
-<h3 class="part" id="w12-frame"><i>LEARN</i> 4 · Frameworks · الأطر الثلاثة</h3>
+<h3 class="part" id="w12-frame"><i>LEARN</i> 3 · Frameworks · الأطر الثلاثة</h3>
 <div class="story"><p class="ar" style="font-size:17px"><b>الفكرة كلها في سطر:</b> الثلاثة يشرحون نفس الشي، <b>وش تسوي لما يصير اختراق</b>. الفرق بس في <b>الأسماء وعدد الخطوات</b>.</p>
 <p class="ar">اقرأ الجدول <b>سطر سطر من فوق لتحت</b>. كل سطر خطوة وحدة، وتشوف اسمها في كل إطار.</p>
 <style>.fwt td small{display:block;font-size:13px;color:var(--mute);margin-top:2px}</style><div style="overflow-x:auto"><table class="log fwt" dir="rtl" style="min-width:560px"><tr><th>Step · الخطوة</th><th>SANS (6)</th><th>NIST Rev. 2 (4)</th><th>NIST Rev. 3</th></tr>
@@ -454,14 +452,14 @@ x.addEventListener('click',function(e){var t=e.target.closest('.lfilt button');i
 <p class="ar">1. <b>SANS = 6 خطوات</b> (PICERL): <span dir="ltr">Please I Can't Eat Raw Lemons</span> 🍋</p>
 <p class="ar">2. <b>Rev. 2 = 4 مراحل</b>، لأن الاحتواء والإزالة والاسترجاع صاروا <b>مرحلة وحدة</b>.</p>
 <p class="ar">3. <b>Rev. 3 = كلمات CSF 2.0</b>، وتغيّر لأن الاسترجاع صار ياخذ <b>أسابيع أو شهور</b>.</p></div>
-<h3 class="part" id="w12-frameplay"><i>PLAY</i> 4 · Frameworks · العب</h3>
+<h3 class="part" id="w12-frameplay"><i>PLAY</i> 3 · Frameworks · العب</h3>
 <div class="game" id="g6po"></div><div class="game" id="g6f"></div>
-<h3 class="part" id="w12-chainlearn"><i>LEARN</i> 5 · Attack chain &amp; ATT&amp;CK · خطوات الهجوم</h3>
+<h3 class="part" id="w12-chainlearn"><i>LEARN</i> 4 · Attack chain &amp; ATT&amp;CK · خطوات الهجوم</h3>
 <div class="story"><p class="ar">هذي سجلات الـ 32 دقيقة قبل التشفير. أول شي رتّب خطوات الهاكر، بعدين اربط كل خطوة بكود MITRE ATT&amp;CK.</p></div>
 <div class="story" dir="rtl"><p class="ar"><b>وش هي أكواد ATT&amp;CK؟</b> كل خطوة يسويها الهاكر لها كود في MITRE ATT&amp;CK. هذي الستة اللي في سجلات Najd بالترتيب:</p><table class="log" dir="rtl"><tr><th>الوقت</th><th>Code</th><th>وش سوّى الهاكر؟</th></tr><tr><td>01:41</td><td dir="ltr">T1078 · Valid Accounts</td><td>دخل بحساب حقيقي وباسورد صحيح، بدون MFA</td></tr><tr><td>01:52</td><td dir="ltr">T1021.002 · SMB/Admin Shares</td><td>تنقّل لسيرفرات ثانية بصلاحيات الأدمن</td></tr><tr><td>01:58</td><td dir="ltr">T1569.002 · Service Execution</td><td>ثبّت خدمة PsExec عشان يشغّل أوامره</td></tr><tr><td>02:03</td><td dir="ltr">T1490 · Inhibit System Recovery</td><td>مسح النسخ الاحتياطية (shadow copies)</td></tr><tr><td>02:07</td><td dir="ltr">T1070.001 · Clear Windows Event Logs</td><td>مسح السجلات عشان يخفي آثاره</td></tr><tr><td>02:13</td><td dir="ltr">T1486 · Data Encrypted for Impact</td><td>شفّر الملفات (الفدية)</td></tr></table><p class="ar">🧠 <b>القصة:</b> دخل ← تنقّل ← شغّل ← مسح النسخ ← مسح الآثار ← شفّر.</p></div>
-<h3 class="part" id="w12-chain"><i>PLAY</i> 5 · Reconstruct the attack chain · العب</h3>
+<h3 class="part" id="w12-chain"><i>PLAY</i> 4 · Reconstruct the attack chain · العب</h3>
 <div class="game" id="g6co"></div><div class="game" id="g6c"></div>
-<h3 class="part" id="w12-evidence"><i>LEARN</i> 6 · Evidence: order of volatility &amp; chain of custody · الأدلة</h3>
+<h3 class="part" id="w12-evidence"><i>LEARN</i> 5 · Evidence: order of volatility &amp; chain of custody · الأدلة</h3>
 <div class="ovx" dir="rtl">
 <style>.ovx{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 18px;line-height:1.7}.ovx h4{margin:14px 0 6px;font-size:18px}.ovx h4:first-child{margin-top:0}.ovx .en{direction:ltr;text-align:left;color:var(--mute);font-size:14px;display:block}.ovx table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}.ovx th{color:var(--mute);font-weight:600;text-align:right;padding:6px;border-bottom:1px solid var(--line)}.ovx td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.ovx td.e{direction:ltr;text-align:left}.ovx .n{font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--cy)}.ovx .tip2{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}.ovx .bt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ovx .bt button{font:inherit;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 14px}.ovx tr.gone td{opacity:.35;text-decoration:line-through}.ovx .st{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}.ovx .k{background:var(--grn);color:#0b1220}.ovx .l{background:var(--red);color:#fff}</style>
 <h4>1️⃣ وش يعني Order of volatility؟</h4>
@@ -482,9 +480,9 @@ x.addEventListener('click',function(e){var t=e.target.closest('.lfilt button');i
 </div>
 <div class="terms" id="t6c1"></div>
 <script>(function(){const rows=[...document.querySelectorAll('#ovT tr[data-v]')];const m=document.getElementById('ovMsg');const set=mode=>{rows.forEach(r=>{const lost=mode==='off'&&r.dataset.v==='1';r.classList.toggle('gone',lost);r.lastElementChild.innerHTML=mode?(lost?'<span class="st l">lost</span>':'<span class="st k">kept</span>'):''});m.style.color=mode==='off'?'var(--red)':mode==='iso'?'var(--grn)':'';m.textContent=mode==='off'?'❌ طفّيته: أول 3 أدلة راحت، ومنها الرام اللي فيها برنامج الهاكر!':mode==='iso'?'✅ عزلته: الهاكر انقطع عن الشبكة، وكل الأدلة باقية. هذا الجواب الصح.':'اضغط زر وشوف وش يصير للأدلة في الجدول فوق.'};document.getElementById('ovIso').onclick=()=>set('iso');document.getElementById('ovOff').onclick=()=>set('off');document.getElementById('ovRst').onclick=()=>set('')})();</script>
-<h3 class="part" id="w12-vol"><i>PLAY</i> 6 · Order of volatility · العب</h3>
+<h3 class="part" id="w12-vol"><i>PLAY</i> 5 · Order of volatility · العب</h3>
 <div class="game" id="g6v"></div>
-<h3 class="part" id="w12-containlearn"><i>LEARN</i> 7 · Containment · الاحتواء</h3>
+<h3 class="part" id="w12-containlearn"><i>LEARN</i> 6 · Containment · الاحتواء</h3>
 <div class="ovx" dir="rtl">
 <style>.ovx{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 18px;line-height:1.7}.ovx h4{margin:14px 0 6px;font-size:18px}.ovx h4:first-child{margin-top:0}.ovx .en{direction:ltr;text-align:left;color:var(--mute);font-size:14px;display:block}.ovx table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}.ovx th{color:var(--mute);font-weight:600;text-align:right;padding:6px;border-bottom:1px solid var(--line)}.ovx td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.ovx td.e{direction:ltr;text-align:left}.ovx .n{font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--cy)}.ovx .tip2{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}.ovx .bt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ovx .bt button{font:inherit;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 14px}.ovx tr.gone td{opacity:.35;text-decoration:line-through}.ovx .st{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}.ovx .k{background:var(--grn);color:#0b1220}.ovx .l{background:var(--red);color:#fff}</style><h4>Containment choices: كيف توقف الهجوم بدون ما تخرب الأدلة؟</h4>
 <table><tr><th>الخيار</th><th>الأدلة</th><th>ترجع عنه؟</th></tr>
@@ -494,16 +492,18 @@ x.addEventListener('click',function(e){var t=e.target.closest('.lfilt button');i
 <div class="tip2">⭐ <b>الجواب الذهبي:</b> اعزل الجهاز، وخلّ الكهربا شغالة.<span class="en"><b>Isolate the host, keep the power ON.</b></span><br>🔗 <b>الربط:</b> ليش ما نطفيه؟ لأن الرام رقم <b>2</b> في جدول Order of volatility فوق، يعني تختفي لما تطفيه.</div>
 </div>
 <div class="terms" id="t6c2"></div>
-<h3 class="part" id="w12-contain"><i>PLAY</i> 7 · Containment choices · العب</h3>
+<h3 class="part" id="w12-contain"><i>PLAY</i> 6 · Containment choices · العب</h3>
 <div class="game" id="g6k"></div>
-<h3 class="part" id="w12-eradlearn"><i>LEARN</i> 8 · Eradication · إزالة الهاكر</h3>
+<h3 class="part" id="w12-eradlearn"><i>LEARN</i> 7 · Eradication · إزالة الهاكر</h3>
 <div class="terms" id="t6c3"></div>
-<h3 class="part" id="w12-erad"><i>PLAY</i> 8 · Eradication · العب</h3>
+<h3 class="part" id="w12-erad"><i>PLAY</i> 7 · Eradication · العب</h3>
 <div class="game" id="g6r"></div>
-<h3 class="part" id="w12-comm"><i>LEARN</i> 9 · Communication &amp; SITREP · التواصل والتقرير</h3>
+<h3 class="part" id="w12-comm"><i>LEARN</i> 8 · Communication &amp; SITREP · التواصل والتقرير</h3>
 <div class="terms" id="t6d"></div>
-<h3 class="part" id="w12-commplay"><i>PLAY</i> 9 · Communication &amp; SITREP · العب</h3>
+<h3 class="part" id="w12-commplay"><i>PLAY</i> 8 · Communication &amp; SITREP · العب</h3>
 <div class="game" id="g6mo"></div><div class="game" id="g6so"></div><div class="game" id="g6m"></div>
+<h3 class="part" id="w12-team"><i>LEARN</i> 9 · Team &amp; first hour · الفريق وأول ساعة</h3>
+<div class="terms" id="t6a3"></div>
 <h3 class="part" id="w12-boss"><i>BOSS</i> 10 · Najd, 02:13 to 02:38 · ليلة الهجوم (كل الشابتر)</h3>
 <div class="game" id="boss6"></div>
 <div class="traps"><h4>⚠️ Exam traps · فخاخ الاختبار</h4><ul class="ar">
@@ -1295,6 +1295,20 @@ a.addEventListener("click",e=>{e.preventDefault();sec.scrollIntoView({behavior:"
 sec.addEventListener("click",()=>setTimeout(upd,0));sec.addEventListener("keydown",()=>setTimeout(upd,0));upd();
 })();
 </script>
+<!-- ASSIGNMENT 1 MARKS -->
+<style>.asg1{display:inline-block;margin-inline-start:8px;font-size:12px;font-family:"Chakra Petch",sans-serif;font-weight:600;color:#7ec8ff;border:1px solid #7ec8ff;border-radius:20px;padding:1px 8px;vertical-align:middle;white-space:nowrap;cursor:pointer;letter-spacing:0}.term.hotasg{box-shadow:inset 0 3px 0 #7ec8ff}.legasg{margin:10px 0 14px;padding:8px 14px;border:1px dashed #7ec8ff;border-radius:12px;color:#7ec8ff;font-size:14px}</style>
+<script>
+(function(){
+const st=document.getElementById("stage-6");if(!st)return;
+const T={"Event":"A1","Incident":"A1","Severity P1–P4":"A3","Order of volatility":"A4","Containment":"B1","Practical rule":"B1","Eradication":"B2","Notification clocks":"A5","PDPL · SDAIA · 72h":"A5","Every update says 3 things":"C","SITREP":"C"};
+const H={"w12-learn":"A1","w12-event":"A1","w12-sevlearn":"A3","w12-sev":"A3","w12-chainlearn":"A2","w12-chain":"A2","w12-evidence":"A4","w12-vol":"A4","w12-containlearn":"B1","w12-contain":"B1","w12-eradlearn":"B2","w12-erad":"B2","w12-comm":"A5 · C","w12-commplay":"A5 · C"};
+const chip=q=>{const s=document.createElement("span");s.className="asg1";s.textContent="📝 Assignment "+q;s.title="جا في الأسايمنت: سؤال "+q+" (اضغط عشان تروح له)";s.onclick=e=>{e.stopPropagation();const t=document.getElementById("stage-10");if(t)t.scrollIntoView({behavior:"smooth"})};return s};
+st.querySelectorAll(".term h4").forEach(h=>{const t=h.childNodes[0]&&h.childNodes[0].textContent?h.childNodes[0].textContent.replace(/[?؟]/g,"").trim():"";const q=T[t];if(q){h.appendChild(chip(q));h.closest(".term").classList.add("hotasg")}});
+Object.entries(H).forEach(([id,q])=>{const h=document.getElementById(id);if(h)h.appendChild(chip(q))});
+const sh=st.querySelector(".shead");if(sh){const d=document.createElement("div");d.className="legasg ar";d.innerHTML="📝 <b>Assignment</b> = هذا الموضوع جا في Assignment 1، والحرف والرقم هو رقم السؤال. اضغط على العلامة وتروح للأسايمنت.";sh.after(d)}
+})();
+</script>
 <script data-goatcounter="https://fawaz-cyber.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
+
 </html>
